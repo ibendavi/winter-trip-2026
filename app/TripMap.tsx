@@ -153,7 +153,7 @@ export default function TripMap() {
       <div ref={mapElement} className="leaflet-map trip-map-canvas" aria-label="Detailed map of the trip" />
       <div className="trip-legend" aria-label="Map legend">
         <span><i className="legend-line" /> Driving route</span>
-        <span><i className="legend-line dashed" /> Local touring</span>
+        <span><i className="legend-line dashed" /> Day trips and options</span>
         <span><i className="trip-pin trip-pin-stay trip-pin-pick" /> Top-pick stay</span>
         <span><i className="trip-pin trip-pin-stay" /> Alternative stay</span>
         <span><i className="trip-pin trip-pin-sight" /> Sight</span>
@@ -161,7 +161,8 @@ export default function TripMap() {
       </div>
       <p className="map-disclaimer">
         Road lines follow real highways (OpenStreetMap routing, simplified). Tap a pin for details and a link. Lodging pins are approximate
-        spots near each address, and the airport-area hotel pin is a placeholder. Check winter hours before relying on any stop.
+        spots near each address, and the two rental-house pins show only the neighborhood. The dashed line on Jan 1 is the I-10 alternative.
+        Check winter hours before relying on any stop.
       </p>
     </div>
   );

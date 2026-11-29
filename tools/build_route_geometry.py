@@ -13,42 +13,52 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "app", "route-geometry.ts")
 
 P = {
     "phx": (33.4342, -112.0116),
-    "aj": (33.4151, -111.5496),
-    "canyonlake": (33.5329, -111.4245),
+    "base": (33.3709, -111.4474),  # Gold Canyon, the three-night base east of Phoenix
+    "dutchman": (33.4627, -111.4813),
     "tortilla": (33.5256, -111.3714),
-    "bta": (33.2790, -111.1590),
-    "globe": (33.3942, -110.7865),
+    "coonbluff": (33.5478, -111.6455),
+    "tontobasin": (33.8314, -111.2946),  # routing point on SR 188, forces the SR 87 approach
     "tonto": (33.6446, -111.1118),
-    "chandler": (33.3062, -111.8413),
+    "globe": (33.3787, -110.7889),
+    "bta": (33.2790, -111.1590),
+    "gilabend": (32.9478, -112.7168),
     "ajo": (32.3717, -112.8607),
     "orpi": (31.9546, -112.8003),
+    "sanxavier": (32.1073, -110.9999),
     "tucson": (32.2217, -110.9265),
     "tumacacori": (31.5688, -111.0522),
-    "tubac": (31.6130, -111.0476),
-    "patagonia": (31.5440, -110.7508),
-    "tombstone": (31.7129, -110.0676),
-    "bisbee": (31.4482, -109.9284),
+    "tubac": (31.6118, -111.0466),
+    "titan": (31.9026, -110.9993),
+    "gatespass": (32.2231, -111.1009),
+    "desertmuseum": (32.2440, -111.1682),
     "kartchner": (31.8366, -110.3453),
+    "tombstone": (31.7133, -110.0675),
+    "bisbee": (31.4415, -109.9172),
+    "whitewater": (31.5613, -109.7189),
+    "sabino": (32.3103, -110.8227),
+    "biosphere": (32.5789, -110.8514),
+    "florence": (33.0314, -111.3873),
     "picacho": (32.6366, -111.4010),
-    "biosphere": (32.5800, -110.8500),
-    "sanxavier": (32.1073, -110.9999),
+    "casagrande": (32.9970, -111.5326),
+    "phxhotel": (33.4133, -112.0091),
 }
 
 LEGS = [
     # id, day label, kind, waypoints
-    ("l1", "Dec 21 · Phoenix airport to Apache Junction", "main", ["phx", "aj"]),
-    ("s1", "Dec 22 · Apache Trail to Canyon Lake and Tortilla Flat", "spur", ["aj", "canyonlake", "tortilla"]),
-    ("l2", "Dec 22 · Apache Junction to Globe via Boyce Thompson", "main", ["aj", "bta", "globe"]),
-    ("s2", "Dec 23 · Globe to Tonto National Monument", "spur", ["globe", "tonto"]),
-    ("l3", "Dec 23 · Globe to Chandler", "main", ["globe", "chandler"]),
-    ("l4", "Dec 24 · Chandler to the airport to Ajo", "main", ["chandler", "phx", "ajo"]),
+    ("l1", "Dec 21 · Phoenix airport to Lost Dutchman and Gold Canyon", "main", ["phx", "dutchman", "base"]),
+    ("s1", "Dec 22 · Apache Trail to Tortilla Flat", "spur", ["base", "tortilla"]),
+    ("s2", "Dec 22 · To the Lower Salt River for wild horses", "spur", ["base", "coonbluff"]),
+    ("l2", "Dec 23 · Tonto loop: SR 87 and SR 188 out, Globe and US-60 back", "main", ["base", "tontobasin", "tonto", "globe", "bta", "base"]),
+    ("l3", "Dec 24 · Gold Canyon to the airport to Ajo", "main", ["base", "phx", "gilabend", "ajo"]),
     ("s3", "Dec 25 · Ajo to Organ Pipe Cactus National Monument", "spur", ["ajo", "orpi"]),
-    ("l5", "Dec 26 · Ajo to Tucson", "main", ["ajo", "tucson"]),
-    ("s4", "Dec 27 · Tucson to Mission San Xavier", "spur", ["tucson", "sanxavier"]),
-    ("l6", "Dec 29 · Tucson to Bisbee via Tumacacori, Patagonia, and Tombstone", "main", ["tucson", "tumacacori", "tubac", "patagonia", "tombstone", "bisbee"]),
-    ("l7", "Dec 30 · Bisbee to Tucson via Kartchner Caverns", "main", ["bisbee", "kartchner", "tucson"]),
-    ("s5", "Dec 31 · Tucson to Biosphere 2", "spur", ["tucson", "biosphere"]),
-    ("l8", "Jan 1 · Tucson to Phoenix via Picacho Peak", "main", ["tucson", "picacho", "phx"]),
+    ("l4", "Dec 26 · Ajo to Tucson by Mission San Xavier", "main", ["ajo", "sanxavier", "tucson"]),
+    ("s4", "Dec 27 · Tumacácori, Tubac and the Titan Missile Museum", "spur", ["tucson", "tumacacori", "tubac", "titan", "tucson"]),
+    ("s5", "Dec 28 · Gates Pass and the Desert Museum", "spur", ["tucson", "gatespass", "desertmuseum"]),
+    ("l5", "Dec 29 · Tucson to Bisbee by Kartchner Caverns and Tombstone", "main", ["tucson", "kartchner", "tombstone", "bisbee"]),
+    ("l6", "Dec 30 · Bisbee to Tucson by Whitewater Draw", "main", ["bisbee", "whitewater", "tombstone", "tucson"]),
+    ("s6", "Dec 31 · Tucson to Sabino Canyon", "spur", ["tucson", "sabino"]),
+    ("l7", "Jan 1 · Tucson to Phoenix by Biosphere 2 and Florence", "main", ["tucson", "biosphere", "florence", "phxhotel"]),
+    ("s7", "Jan 1 alternative · I-10 by Picacho Peak and Casa Grande Ruins", "spur", ["tucson", "picacho", "casagrande", "phxhotel"]),
 ]
 
 
@@ -57,11 +67,14 @@ def simplify(points, tol):
         return points
     (x1, y1), (x2, y2) = points[0], points[-1]
     dx, dy = x2 - x1, y2 - y1
-    norm = math.hypot(dx, dy) or 1e-12
+    norm = math.hypot(dx, dy)
     idx, dmax = 0, 0.0
     for i in range(1, len(points) - 1):
         x0, y0 = points[i]
-        d = abs(dy * x0 - dx * y0 + x2 * y1 - y2 * x1) / norm
+        if norm < 1e-9:  # a loop that returns to its start: measure from the shared end point
+            d = math.hypot(x0 - x1, y0 - y1)
+        else:
+            d = abs(dy * x0 - dx * y0 + x2 * y1 - y2 * x1) / norm
         if d > dmax:
             idx, dmax = i, d
     if dmax > tol:

@@ -20,8 +20,11 @@ PLACES = [
     ("apachejct", "Apache Junction", "sonoran", 33.4151, -111.5496, 1710),
     ("globe", "Globe", "sonoran", 33.3942, -110.7865, 3500),
     ("ajo", "Ajo and Organ Pipe", "sonoran", 32.3717, -112.8607, 1750),
+    ("kittpeak", "Kitt Peak summit", "sonoran", 31.9583, -111.5967, 6880),
     ("tucson", "Tucson", "sonoran", 32.2217, -110.9265, 2400),
+    ("tubac", "Tubac and Tumacácori", "sonoran", 31.5688, -111.0522, 3270),
     ("kartchner", "Kartchner Caverns", "sonoran", 31.8366, -110.3453, 4000),
+    ("tombstone", "Tombstone", "sonoran", 31.7129, -110.0676, 4540),
     ("bisbee", "Bisbee", "sonoran", 31.4482, -109.9284, 5300),
 ]
 

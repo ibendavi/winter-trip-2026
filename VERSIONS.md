@@ -1,5 +1,13 @@
 # Version manifest
 
+## 20261129 revision (branch arizona2: warm desert loop, version 2)
+
+- Canonical artifact: `https://ibendavi.github.io/winter-trip-2026/arizona2/`
+- Canonical source: this project folder, branch `arizona2`
+- Complete editable source: yes
+- Predecessor: version 1, still live at `https://ibendavi.github.io/winter-trip-2026/arizona/` (branch `sonoran-roundtrip`, commit `5081be1`), and archived locally in `versions/20261129_161441/` (`source/` and rendered `site/`)
+- Material differences: one base east of Phoenix (Gold Canyon, three nights) instead of three one-night stops; Canyon Lake removed (closed for dam work) and the Salt River horses added; the Tonto day as a loop that avoids US-60 closures; South Puerto Blanco Drive removed from Organ Pipe (closed Nov 18); the old Dec 29 split into an I-19 day trip (with the Titan Missile Museum) and a Kartchner, Tombstone, Bisbee overnight with Kartchner before the Queen Mine; San Xavier and the Desert Museum re-ordered around masses and the raptor flight; one Tucson rental house for six nights; Biosphere 2 moved to the Jan 1 drive, luminarias added; new sections "What changed" and "By location" (128 items: things to do, where to eat, events, special activities); a moon table; five stays with availability read on Nov 29; El Niño section updated for the Nov 12, Nov 19 and Nov 27 NOAA products; booking steps ordered by scarcity; 18 photos (8 new, 2 dropped); weather for three more places (Tubac, Tombstone, Kitt Peak); new map geometry; `noindex` on the page
+
 ## 20261101b revision (branch sonoran-roundtrip: warm desert loop)
 
 - Canonical artifact: none published; this lives on branch `sonoran-roundtrip` (the live site still shows the Utah version from `main`)

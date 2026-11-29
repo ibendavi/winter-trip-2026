@@ -224,6 +224,60 @@ export const placeWeather: Record<string, PlaceWeather> = {
       }
     }
   },
+  "kittpeak": {
+    "label": "Kitt Peak summit",
+    "option": "sonoran",
+    "lat": 31.9583,
+    "lon": -111.5967,
+    "elevationFt": 6880,
+    "normal": {
+      "high": 47.2,
+      "low": 27.3,
+      "coldest": 18.8,
+      "precip": 0.5,
+      "snow": 0.2,
+      "wetDays": 1.7,
+      "snowDays": 0.1
+    },
+    "analog": {
+      "high": 41.2,
+      "low": 22.5,
+      "coldest": 14.5,
+      "precip": 0.3,
+      "snow": 0.5,
+      "wetDays": 1.7,
+      "snowDays": 0.3
+    },
+    "analogYears": {
+      "1982": {
+        "high": 37.3,
+        "low": 20.7,
+        "coldest": 14.2,
+        "precip": 0.3,
+        "snow": 1.2,
+        "wetDays": 2,
+        "snowDays": 1
+      },
+      "1997": {
+        "high": 42.9,
+        "low": 22.7,
+        "coldest": 13.8,
+        "precip": 0.6,
+        "snow": 0.0,
+        "wetDays": 3,
+        "snowDays": 0
+      },
+      "2015": {
+        "high": 43.4,
+        "low": 23.9,
+        "coldest": 15.5,
+        "precip": 0.0,
+        "snow": 0.1,
+        "wetDays": 0,
+        "snowDays": 0
+      }
+    }
+  },
   "tucson": {
     "label": "Tucson",
     "option": "sonoran",
@@ -278,6 +332,60 @@ export const placeWeather: Record<string, PlaceWeather> = {
       }
     }
   },
+  "tubac": {
+    "label": "Tubac and Tumac\u00e1cori",
+    "option": "sonoran",
+    "lat": 31.5688,
+    "lon": -111.0522,
+    "elevationFt": 3270,
+    "normal": {
+      "high": 61.2,
+      "low": 36.9,
+      "coldest": 28.3,
+      "precip": 0.6,
+      "snow": 0.0,
+      "wetDays": 2.1,
+      "snowDays": 0
+    },
+    "analog": {
+      "high": 54.5,
+      "low": 33.5,
+      "coldest": 25.9,
+      "precip": 0.5,
+      "snow": 0.0,
+      "wetDays": 2,
+      "snowDays": 0
+    },
+    "analogYears": {
+      "1982": {
+        "high": 49.9,
+        "low": 31.8,
+        "coldest": 25.7,
+        "precip": 0.4,
+        "snow": 0.1,
+        "wetDays": 2,
+        "snowDays": 0
+      },
+      "1997": {
+        "high": 56.3,
+        "low": 33.3,
+        "coldest": 25.1,
+        "precip": 0.9,
+        "snow": 0.0,
+        "wetDays": 3,
+        "snowDays": 0
+      },
+      "2015": {
+        "high": 57.5,
+        "low": 35.5,
+        "coldest": 26.9,
+        "precip": 0.1,
+        "snow": 0.0,
+        "wetDays": 1,
+        "snowDays": 0
+      }
+    }
+  },
   "kartchner": {
     "label": "Kartchner Caverns",
     "option": "sonoran",
@@ -327,6 +435,60 @@ export const placeWeather: Record<string, PlaceWeather> = {
         "coldest": 26.5,
         "precip": 0.0,
         "snow": 0.0,
+        "wetDays": 0,
+        "snowDays": 0
+      }
+    }
+  },
+  "tombstone": {
+    "label": "Tombstone",
+    "option": "sonoran",
+    "lat": 31.7129,
+    "lon": -110.0676,
+    "elevationFt": 4540,
+    "normal": {
+      "high": 56.1,
+      "low": 33.7,
+      "coldest": 25.7,
+      "precip": 0.5,
+      "snow": 0.4,
+      "wetDays": 1.7,
+      "snowDays": 0.4
+    },
+    "analog": {
+      "high": 48.4,
+      "low": 28.9,
+      "coldest": 20.3,
+      "precip": 0.5,
+      "snow": 1.7,
+      "wetDays": 1.7,
+      "snowDays": 0.3
+    },
+    "analogYears": {
+      "1982": {
+        "high": 43.4,
+        "low": 26.5,
+        "coldest": 16.1,
+        "precip": 0.8,
+        "snow": 4.2,
+        "wetDays": 3,
+        "snowDays": 1
+      },
+      "1997": {
+        "high": 49.8,
+        "low": 29.3,
+        "coldest": 20.6,
+        "precip": 0.6,
+        "snow": 0.6,
+        "wetDays": 2,
+        "snowDays": 0
+      },
+      "2015": {
+        "high": 52.0,
+        "low": 31.0,
+        "coldest": 24.1,
+        "precip": 0.0,
+        "snow": 0.2,
         "wetDays": 0,
         "snowDays": 0
       }

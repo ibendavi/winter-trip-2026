@@ -1,5 +1,29 @@
 # Decisions
 
+## 2026-11-29 (branch `arizona2`): version 2 of the Arizona plan, live at /arizona2/
+
+- Request: review the Arizona plan critically (nothing is booked, so anything may change), add things to do, restaurants, events and special activities for each location, and publish the result at `/arizona2/`. Version 1 stays untouched at `/arizona/` (branch `sonoran-roundtrip`). The "adjusted plan" was taken to be the live `/arizona/` page; no other plan file was found.
+- Party: six travelers (Zahi, Ayelet, Shelly, Maia, Romy, Tal). Shelly and Maia land Dec 24, as before. Romy's arrival date was not given: the page says her flight is not set. Do NOT publish anyone's age on the public page.
+- Method: six research passes on Nov 29, 2026 (east of Phoenix; Ajo and Organ Pipe; Tucson sights and events; Tucson food and lodging; I-19, Tombstone, Bisbee, Kartchner; logistics and climate). Notes with sources are in `research/20261129/` (local only, excluded from git). Each fact there is tagged verified, pattern, or unverified; items that were not verified for the exact dates carry a "Confirm" tag on the page.
+- Structural decisions and their reasons:
+  - One base in Gold Canyon for Dec 21-23 instead of Apache Junction, Globe, and Tempe. Check-ins drop from 8 to 5. Globe is about 10 F colder and Besh Ba Gowah's museum building is closed.
+  - Canyon Lake is closed Sep 8, 2026 to Feb 28, 2027 (dam drawdown) and the Dolly Steamboat is not sailing. Dec 22 is the Apache Trail to Tortilla Flat plus the Lower Salt River horses; the Desert Belle on Saguaro Lake (12:00 only, Dec 21-24) is the boat option.
+  - Dec 23 is a loop (SR 87 and SR 188 out, US-60 back after 2 pm) because ADOT's US-60 Superior-Miami bridge project has full closures on some Tue-Thu 9 am to 2 pm; December dates are unannounced.
+  - Organ Pipe: South Puerto Blanco Drive and Senita Basin are closed by the park order effective Nov 18, 2026 (800 ft border strip). Christmas Day uses Ajo Mountain Drive, Arch Canyon and the Desert View Trail. Everything in Ajo is closed Dec 25, so the day is self-catered from Phoenix.
+  - Dec 29 of version 1 (six stops, 166 miles) is split: an I-19 day trip on Sun Dec 27 (Tumacacori weekend demo, Tubac Presidio closed Mondays, Titan Missile Museum added), and Kartchner plus Tombstone on the way to Bisbee on Tue Dec 29.
+  - Kartchner comes BEFORE the Queen Mine (the cave bars clothing worn in another cave or mine). Seats read from the state system on Nov 29: Big Room sold out for six on Dec 27-31; Rotunda/Throne has 13 seats at 9:00 on Dec 29.
+  - San Xavier moved to Sat Dec 26 (Sunday masses, no Sunday docent tours); Desert Museum moved to Mon Dec 28 morning (Raptor Free Flight is once a day at 10:30, Thu-Mon).
+  - Tucson: one rental house for six nights, kept through the Bisbee night (cheaper than two resort rooms; fallback if weather cancels Bisbee).
+  - Jan 1: Biosphere 2 on the AZ-77/79 route north, luminarias at the Desert Botanical Garden that evening. Picacho's Hunter Trail is a 4 to 5 hour cable route, not a short climb; the Calloway Trail and the First Day Hike are the I-10 alternative.
+  - Vehicle: extended-length SUV or 12-passenger van (a minivan is rated for 5 bags).
+- Full moon is Dec 23, 2026 (computed locally; matches the published phase times). "Dark skies" at Christmas was wrong in version 1; evenings are dark from Dec 27 to 29 onward.
+- Climate: NOAA Nov 12 discussion has Nino-3.4 at +2.5 C and historic-event odds about 60%; the Nov 19 outlook favors wetter than normal (50-60% at Ajo, about 50% Phoenix and Tucson, 40-50% Globe and Cochise) with temperature at equal chances; week 3-4 (Dec 12-25) leans colder and wetter. Federal funding lapses Dec 11: a shutdown would close gated NPS sites (Tonto, Tumacacori).
+- Not adopted: Chiricahua (now a national park, Oct 20, 2026) stays an optional clear-day trip because it is high, cold and 2 h 20 min from Tucson; Kitt Peak stays optional (28-44 F summit); the Tombstone Monument Ranch night is listed as an alternative to Bisbee.
+- Could not be read and still open: holiday-week rates for most hotels, Ajo and Copper Queen availability (phone only), Kitt Peak seats, Jan 1 hours for Biosphere 2 and Phoenix restaurants, ADOT's December US-60 schedule. The day cards and booking steps say who to phone.
+- Deploy: `main`'s pages.yml gained a third build (branch `arizona2` at BASE_PATH `/winter-trip-2026/arizona2`). Do NOT delete or rename branches `sonoran-roundtrip` or `arizona2` while their paths are live. To publish later edits to this branch: push it, then `gh workflow run pages.yml --ref main`.
+- The page sets `robots: noindex, nofollow` because it is public and states the family's travel dates. Version 1 and the Utah root do not have this.
+- Checked 2026-11-29 with the gstack browse tool at 1280 and 390 px wide: no console errors, no broken images, no horizontal scroll, 14 day cards, 14 changes, 6 guide blocks (128 items), 20 stay cards, 18 photos, 14 route lines. Not checked: every link target, the live-forecast widget (no forecast exists yet), print.
+
 ## 2026-11-01 (branch `sonoran-roundtrip`): site rebuilt for the Phoenix loop
 
 - User asked for the Phoenix to Tucson round trip as a new branch on the existing website repo. `main` keeps the Utah site; this branch replaces its content with the Sonoran loop from `PLAN-sonoran-roundtrip.md`. GitHub Pages deploys only from `main`, so the branch is not published. Nothing pushed yet.

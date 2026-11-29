@@ -1,9 +1,23 @@
 import LiveForecast from './LiveForecast';
 import TripMap from './TripMap';
-import { daylight, days, photos, stayBlocks, weatherKeys, type Day, type Link } from './trip-data';
+import {
+  changes,
+  daylight,
+  days,
+  guides,
+  photos,
+  revised,
+  skyNights,
+  stayBlocks,
+  weatherKeys,
+  type Day,
+  type GuideItem,
+  type Link,
+} from './trip-data';
 import { placeWeather, weatherAnalogWinters, weatherNormalWinters, type PlaceWeather } from './weather-data';
 
 const siteBasePath = process.env.BASE_PATH ?? '/winter-trip-2026';
+const versionOneUrl = 'https://ibendavi.github.io/winter-trip-2026/arizona/';
 
 function mapsUrl(nav: NonNullable<Day['navigate']>) {
   const params = new URLSearchParams({ api: '1', origin: nav.from, destination: nav.to, travelmode: 'driving' });
@@ -29,95 +43,100 @@ function elNinoNote(place: PlaceWeather) {
 }
 
 const ninoStats = [
-  ['Niño-3.4 index in the Oct 8 update', '+2.1 °C'],
-  ['Chance of a strong-to-very strong El Niño through Jan–Mar 2027', '> 83%'],
-  ['Chance Nov–Jan is a record event, stronger than any since 1950', '70%'],
-  ['Typical high at Phoenix, Ajo, and Tucson in the three big El Niño winters', '55–58 °F'],
+  ['Niño-3.4 index in NOAA’s Nov 12 update (it was +2.1 °C in October)', '+2.5 °C'],
+  ['Chance of a strong-to-very strong El Niño through Jan–Mar 2027', '> 79%'],
+  ['Chance this event beats every El Niño since 1950 (it was 70% in October)', '≈ 60%'],
+  ['Odds of a wetter than normal Dec–Feb at Ajo and Organ Pipe, Nov 19 outlook', '50–60%'],
 ];
 
 const ninoRows: Array<[string, string, string, string]> = [
-  ['Apache Trail and Tortilla Flat', 'Dec 21–22', 'Rain or ice and rockfall on the road, and a possibly closed gravel stretch beyond Tortilla Flat. The paved road to Canyon Lake and Tortilla Flat is low risk when dry.', 'Skip the trail and do Boyce Thompson and Globe only.'],
-  ['Globe and Tonto', 'Dec 22–23', 'Cold mornings at about 3,500 ft, with rain or a dusting of snow possible.', 'Drop Tonto and drive straight to the Phoenix area on Dec 23.'],
-  ['Phoenix airport nights', 'Dec 23, Jan 1', 'Low risk. Phoenix averaged 58 °F, with almost no extra rain, in the three big El Niño Decembers.', 'None needed.'],
-  ['Gila Bend to Ajo', 'Dec 24', 'Low risk. Wind and blowing dust are the usual problems.', 'None needed.'],
-  ['Organ Pipe', 'Dec 25–26', 'Unpaved roads can run with water after rain, and a border closure order restricts some roads.', 'Walk near the visitor center and the Ajo plaza, and call the park first.'],
-  ['Ajo to Tucson', 'Dec 26', 'Low risk, except flooded washes on State Route 86 after heavy rain.', 'Check 511 and use AZ-85, I-8, and I-10 if State Route 86 is closed.'],
-  ['Tucson', 'Dec 26–28, 30–31', 'Cold more than wet: highs averaged 55 °F in the three big El Niño Decembers, and 51 °F in 1982.', 'Swap museum days with outdoor days.'],
-  ['Tubac, Tombstone, Bisbee', 'Dec 29–30', 'The high, cold stop at 4,500 to 5,300 ft: highs about 47 °F in the big El Niños, with a little snow. Ice is possible on State Route 82 near Sonoita.', 'Do Tumacacori and Tombstone as a day trip from Tucson and skip the Bisbee night.'],
-  ['Tucson to Phoenix', 'Jan 1', 'Low risk. I-10 is a major road.', 'None needed.'],
+  ['Gold Canyon, the Apache Trail, the Salt River', 'Dec 21–22', 'Rain makes the canyon road slick and the river muddy. Low risk when dry.', 'Boyce Thompson Arboretum, Goldfield, or Organ Stop Pizza and the Mesa lights.'],
+  ['The Tonto loop', 'Dec 23', 'The coldest day of the first leg: Globe averaged 50 °F in the three big El Niños, and rain or a dusting of snow is possible. US-60 may also close from 9 am to 2 pm for bridge work.', 'Stay low: the Salt River, the noon Desert Belle cruise, the arboretum.'],
+  ['Phoenix to Ajo', 'Dec 24', 'Low risk. Wind, dust, and two work zones on State Route 85.', 'None needed.'],
+  ['Organ Pipe', 'Dec 25', 'The wettest corner of the route in NOAA’s outlook. The Ajo Mountain Drive is gravel and crosses washes.', 'Walk the Desert View and visitor center trails, or swap Dec 25 with the morning of Dec 26.'],
+  ['Ajo to Tucson', 'Dec 26', 'Flooded dips on State Route 86 after heavy rain. Kitt Peak, if you add it, is 28 to 44 °F.', 'Use State Route 85, I-8 and I-10 if State Route 86 is closed.'],
+  ['Tucson and I-19', 'Dec 27–28, 31', 'Cold more than wet: highs averaged 55 °F in the three big El Niños.', 'Indoors: Titan Missile Museum, Pima Air & Space hangars, Colossal Cave at 70 °F, the Flandrau planetarium, basketball or hockey.'],
+  ['Tombstone and Bisbee', 'Dec 29–30', 'The high, cold stop at 4,500 to 5,500 ft: highs about 47 to 48 °F in the three big El Niños, with a little snow. Ice is possible on Mule Pass above Bisbee.', 'Cancel the Bisbee rooms and day-trip to Kartchner and Tombstone. The Tucson house is still yours that night.'],
+  ['Tucson to Phoenix', 'Jan 1', 'Low risk. I-10 south of Phoenix is a 55 mph work zone.', 'Take I-10 instead of the Florence road in bad weather.'],
 ];
 
 const ninoDates = [
-  ['Oct 15 (done)', 'Seasonal outlook: Southwest wetter, Southwest temperatures at equal chances, northern Rockies drier. Arizona is not named.'],
-  ['Nov 12', 'NOAA’s next ENSO update. Book flights, the rental, and lodging with free cancellation soon after.'],
-  ['Nov 19', 'NOAA’s November seasonal outlook, with a shorter lead for Dec–Feb. Check whether Arizona moves off the Southwest wet tilt.'],
+  ['Nov 19 (done)', 'NOAA’s winter outlook: wetter than normal favored across southern Arizona, temperature at equal chances.'],
   ['Dec 5', 'The 16-day forecast reaches Dec 21. The live forecast on this page starts filling in.'],
-  ['Dec 17', 'NOAA’s December outlook, and a first look at the 8 to 14 day outlook for Dec 21 to 31. Use it to settle which days are slack.'],
-  ['Dec 20', 'Last look before you leave Menlo. If a storm hits Arizona on Dec 21 to 23, do the Apache Trail on a later dry day or skip it.'],
+  ['Dec 10', 'NOAA’s next El Niño update.'],
+  ['Dec 11', 'Federal funding runs out. In a shutdown, expect Tonto and Tumacácori to be shut behind their gates and Organ Pipe to stay open without staff. State parks are not affected.'],
+  ['Dec 14–18', 'ADOT announces any closures of US-60 between Miami and Superior for Dec 22 to 24.'],
+  ['Dec 17', 'NOAA’s December outlook, and a first look at the 8 to 14 day outlook for Dec 21 to 31. Decide whether the Bisbee night stands.'],
+  ['Dec 20', 'Last look before you leave Menlo Park.'],
 ];
 
 const bookingSteps: Array<[string, string]> = [
-  ['This week', 'Book the Kartchner Caverns tour for Dec 30 first, because holiday slots sell out. Hold lodging with free cancellation: the Sonoran Desert Inn in Ajo (very few rooms), the Copper Queen in Bisbee, a Tucson base, and the Apache Junction, Globe, and airport-area nights. Holiday week fills first.'],
-  ['By mid-November', 'Book flights: you SFO to PHX and Ayelet and Tal to PHX on Dec 21; Shelly and Maia to PHX on Dec 24; everyone home from PHX on Jan 2. Book one six-person vehicle round trip from PHX, which avoids a one-way fee.'],
-  ['Before Dec 21', 'Call Organ Pipe (520-387-6849) about Ajo Mountain Drive and the border closures, the Queen Mine (520-432-2071), and Tonto National Monument. Check 511 for the Apache Trail. An America the Beautiful pass usually covers the national park site fees, so compare it with the per-vehicle fees.'],
-  ['Dec 5 and Dec 17', 'Check the live forecast on this page, then NOAA’s outlook, and set the slack-day plan.'],
+  ['Today', 'Book six seats on the 9:00 am Rotunda and Throne Room tour at Kartchner Caverns for Tue Dec 29 ($180; 13 seats were left on Nov 29). Book flights, with Shelly and Maia landing in Phoenix by about 1 pm on Dec 24. Reserve an extended-length SUV or a 12-passenger van at the Phoenix Rental Car Center on a free-cancellation rate, and name every driver.'],
+  ['This week', 'Phone Ajo for Dec 24 and 25: the Mesquite Suite at the Sonoran Desert Inn, 520-373-0804. Book the Tucson house for Dec 26 to Jan 1 before more of them lose a night. Hold three rooms in Bisbee for Dec 29 (Letson Loft had exactly three left), the Gold Canyon base for Dec 21 to 23, and the airport hotel for Jan 1, all on terms you can cancel.'],
+  ['By Dec 5', 'Order Christmas tamales from Carolina’s (602-252-1503). Reserve New Year’s Eve dinner. Buy the America the Beautiful pass ($80) as a digital pass on Recreation.gov: it covers Organ Pipe, four adults at Tonto and Tumacácori, Sabino Canyon parking and the Salt River sites, and pays for itself on this route.'],
+  ['By Dec 14', 'Buy the dated tickets: Titan Missile Museum (Dec 27, 2:00 or 2:30 pm), Queen Mine (Dec 30, 9:00 am), Las Noches de las Luminarias (Jan 1), ZooLights, a Sabino Canyon shuttle time (Dec 31), and basketball or hockey if you want them. O.K. Corral gunfight tickets are sold online only from the day before.'],
+  ['Dec 11 to 20', 'Watch four things: whether Congress extends federal funding past Dec 11; ADOT’s US-60 closure notice for Dec 22 to 24; NOAA’s Dec 17 outlook; and the live forecast on this page. Then decide whether the Bisbee night stands.'],
+  ['Before each stop', 'Phone ahead wherever this page says Confirm: the Ajo Chamber about Christmas Eve, Organ Pipe about the Dec 25 evening program, Biosphere 2 about Jan 1, and any restaurant you are counting on.'],
 ];
 
 const planCards: Array<{ title: string; items: string[] }> = [
   {
-    title: 'Time zones',
+    title: 'Vehicle and driving',
     items: [
-      'Arizona stays on Mountain Standard Time all year and does not observe daylight saving time, so in winter it matches Pacific time.',
-      'Every stop on this route is in Arizona, so there is no time-zone change.',
+      'Six people with 13 days of luggage need an extended-length SUV (8 seats, 7 bags) or a 12-passenger van. A minivan is rated for 5 bags.',
+      'Rental contracts often forbid unpaved roads. The exposure here is the Ajo Mountain Drive: read the “prohibited use” clause.',
+      'Fuel up at Gila Bend, at Ajo or Why before State Route 86, and before the Tonto loop. Download offline maps: coverage drops at Organ Pipe, on State Route 86 and around Roosevelt Lake.',
+      'State Routes 85 and 86 are open range. Avoid them after dark, or drive slowly.',
+      'Work zones reported in late November: State Route 85 near Gila Bend and Ajo, the San Pedro bridge on State Route 82, I-10 in Tucson, and I-10 south of Phoenix at 55 mph. Check az511.gov each morning.',
     ],
   },
   {
-    title: 'Driving',
+    title: 'Border Patrol checkpoints',
     items: [
-      'One round-trip rental from PHX, with a six-seat vehicle.',
-      'Fuel up at Gila Bend, before State Route 86 from Ajo, and before the Apache Trail. Services are thin.',
-      'Cell coverage is patchy at Organ Pipe, on State Route 86, and in the Apache Trail canyons. Download offline maps.',
-      'Watch for wildlife at dusk, and never drive into a running wash.',
-      'Expect a Border Patrol checkpoint on I-19 near Tubac and a Border Patrol presence near the border. Carry passports or photo IDs.',
+      'They stop traffic heading away from the border: State Route 85 north of the monument, State Route 86 before Three Points, I-19 north of Tubac, State Route 90 south of Benson, and State Route 80 north of Tombstone.',
+      'It is usually a short stop. Adults carry a driver’s license. Anyone who is not a US citizen must carry a green card, or a passport with their entry record.',
     ],
   },
   {
     title: 'Pack for the desert',
     items: [
-      'Layers that work from 30 °F nights to 55–60 °F days, and a warmer layer, hat, and gloves for Bisbee.',
-      'Sun protection, because the desert sun is strong even in December.',
-      'A headlamp: the sun sets by 5:30 pm everywhere.',
-      'Water and snacks for Organ Pipe and the Apache Trail.',
+      'Layers from 30 °F nights to 55–65 °F days, and a warm jacket, hat and gloves for Bisbee, the Queen Mine and any night under the stars.',
+      'A full change of clothes and shoes for the Queen Mine, separate from what you wear into Kartchner the day before.',
+      'Closed-toe shoes for the mine and the trails, and a headlamp each: the sun sets by 5:30 pm.',
+      'Sun protection, six gallons of water for Organ Pipe, and a cooler for the Christmas food.',
+      'Something bright on trails outside the parks: it is hunting season on forest and state land.',
     ],
   },
   {
-    title: 'Rules worth knowing',
+    title: 'Rules and risks',
     items: [
-      'Organ Pipe: the visitor center is closed Dec 25, but the monument is open 24 hours. A border closure order covers some roads, so call first.',
-      'Tumacacori, Kartchner Caverns, and Boyce Thompson Arboretum are closed on Dec 25.',
-      'Kartchner tours need advance reservations.',
-      'Stay out of washes and slot canyons when rain is forecast upstream.',
+      'Kartchner: no phones, cameras, bags or water in the cave, and nothing worn in another cave or mine.',
+      'Organ Pipe’s own advice: a gallon of water per person, no hitchhikers, and if you meet people in distress, keep your distance and report the place to 911.',
+      'National park sites take cards only. Lost Dutchman takes cash or a swiped card.',
+      'A federal shutdown after Dec 11 closes the gated park sites (Tonto, Tumacácori). State parks, Biosphere 2 and the towns are not affected.',
+      'The Arizona Bowl on Jan 2 tightens Tucson rooms and downtown parking from Dec 31.',
+      'Stay out of washes when rain is forecast upstream, and never drive into running water.',
     ],
   },
 ];
 
 const sources: Array<[string, string]> = [
-  ['NOAA ENSO diagnostic discussion, Oct 8 2026', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'],
-  ['NOAA seasonal outlook discussion, Oct 15 2026', 'https://www.cpc.ncep.noaa.gov/products/predictions/long_range/fxus05.html'],
-  ['NOAA seasonal outlook maps', 'https://www.cpc.ncep.noaa.gov/products/predictions/long_range/'],
+  ['NOAA El Niño discussion, Nov 12 2026', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'],
+  ['NOAA seasonal outlook discussion, Nov 19 2026', 'https://www.cpc.ncep.noaa.gov/products/predictions/long_range/fxus05.html'],
+  ['NOAA week 3–4 outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/WK34/'],
   ['NOAA 8 to 14 day outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/814day/'],
   ['NWS Phoenix forecast', 'https://www.weather.gov/psr/'],
   ['NWS Tucson forecast', 'https://www.weather.gov/twc/'],
-  ['Organ Pipe alerts and conditions', 'https://home.nps.gov/orpi/planyourvisit/conditions.htm'],
-  ['Organ Pipe hours and seasons', 'https://home.nps.gov/orpi/planyourvisit/hours.htm'],
-  ['Tumacacori hours', 'https://www.nps.gov/tuma/planyourvisit/hours.htm'],
+  ['Organ Pipe alerts and closures', 'https://www.nps.gov/orpi/planyourvisit/conditions.htm'],
+  ['Canyon Lake closure, Tonto National Forest', 'https://www.fs.usda.gov/r03/tonto/alerts/canyon-lake-drawdown-public-safety-closure'],
   ['Tonto National Monument hours', 'https://www.nps.gov/tont/planyourvisit/hours.htm'],
-  ['Kartchner Caverns State Park', 'https://azstateparks.com/kartchner'],
-  ['Boyce Thompson Arboretum', 'https://btarboretum.org/visit'],
-  ['Lost Dutchman State Park', 'https://azstateparks.com/lost-dutchman'],
-  ['Arizona road conditions (511)', 'https://az511.com/'],
+  ['Kartchner Caverns tour reservations', 'https://azstateparks.com/reserve/kartchner/tours/'],
+  ['Arizona State Parks First Day Hikes', 'https://azstateparks.com/fdh'],
+  ['Arizona road conditions (511)', 'https://www.az511.gov/'],
+  ['ADOT US-60 bridge project', 'https://azdot.gov/US60QueenCreekBridgeProject'],
   ['Phoenix Sky Harbor airport', 'https://www.skyharbor.com/'],
-  ['NPS passes', 'https://www.nps.gov/planyourvisit/passes.htm'],
+  ['America the Beautiful pass', 'https://www.nps.gov/planyourvisit/passes.htm'],
+  ['Version 1 of this plan', versionOneUrl],
 ];
 
 function DayCard({ day, index }: { day: Day; index: number }) {
@@ -165,6 +184,29 @@ function DayCard({ day, index }: { day: Day; index: number }) {
   );
 }
 
+function GuideList({ title, items }: { title: string; items: GuideItem[] }) {
+  return (
+    <div className="guide-col">
+      <h4>{title}</h4>
+      <ul>
+        {items.map((item) => (
+          <li key={item.name}>
+            <strong>
+              {item.url ? (
+                <a href={item.url} target="_blank" rel="noreferrer">{item.name} ↗</a>
+              ) : (
+                item.name
+              )}
+              {item.confirm && <span className="guide-tag">Confirm</span>}
+            </strong>
+            <span>{item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Home() {
   const weatherPlaces = weatherKeys.filter((key) => placeWeather[key]).map((key) => ({ key, ...placeWeather[key] }));
 
@@ -172,12 +214,19 @@ export default function Home() {
     <main>
       <a className="skip-link" href="#main-content">Skip to the trip</a>
 
+      <p className="version-strip">
+        <span>Version 2 · revised {revised}</span>
+        <a href={versionOneUrl}>Compare with version 1 ↗</a>
+      </p>
+
       <section className="hero">
         <nav className="topline" aria-label="Trip navigation">
           <a href="#top" className="wordmark">Ben-David winter break</a>
           <div className="nav-links">
             <a href="#map">Map</a>
             <a href="#itinerary">Itinerary</a>
+            <a href="#changes">Changes</a>
+            <a href="#guide">Do and eat</a>
             <a href="#stays">Stays</a>
             <a href="#weather">Weather</a>
             <a href="#elnino">El Niño</a>
@@ -187,19 +236,19 @@ export default function Home() {
         </nav>
 
         <div className="hero-copy" id="top">
-          <p className="kicker">Winter break 2026 · Phoenix to Tucson</p>
+          <p className="kicker">Winter break 2026 · Phoenix to Tucson · version 2</p>
           <h1>The warm<br />desert loop.</h1>
           <p className="lede">
-            Thirteen days in the Arizona low desert: the Superstition Mountains and the Apache Trail, Globe and the Tonto
-            cliff dwellings, Organ Pipe Cactus National Monument, Tucson, Tombstone, Bisbee, and Kartchner Caverns.
-            Six travelers from Dec 24, one rental, one airport.
+            Thirteen days in the Arizona low desert: three nights under the Superstition Mountains, Christmas at Organ Pipe
+            Cactus National Monument, six nights in a Tucson house with a night out in Bisbee, and luminarias in Phoenix on
+            the last evening. Six travelers from Dec 24, one rental, one airport.
           </p>
         </div>
 
         <div className="hero-facts" aria-label="Trip at a glance">
           <div><strong>12</strong><span>nights on the road</span></div>
-          <div><strong>≈ 1,050</strong><span>miles of driving</span></div>
-          <div><strong>6</strong><span>stays to book</span></div>
+          <div><strong>≈ 1,250</strong><span>miles of driving</span></div>
+          <div><strong>5</strong><span>check-ins, down from 8</span></div>
           <div><strong>PHX ↔ PHX</strong><span>fly in, fly out</span></div>
         </div>
       </section>
@@ -208,21 +257,48 @@ export default function Home() {
         <section className="brief-section" aria-labelledby="brief-heading">
           <div className="section-label">The shape of it</div>
           <div className="brief-copy">
-            <h2 id="brief-heading">Warm days, dark skies, one airport.</h2>
+            <h2 id="brief-heading">The same loop, checked against the real December.</h2>
             <p>
-              Ayelet found the Utah plan too cold, so this version stays in the Arizona low desert: highs near 60 °F in a normal
-              winter and about 55 to 58 °F in the three big El Niño winters. You spend Dec 18 to 20 with the grandparents, then fly from SFO
-              on Dec 21 to meet Ayelet and Tal in Phoenix. The first three days circle east of the airport, through the Superstitions,
-              the Apache Trail, Globe, and Tonto. Shelly and Maia land in Phoenix on Dec 24 and all six drive to Ajo and Organ Pipe for
-              Christmas, then to Tucson with one night in Bisbee. Everyone flies home from Phoenix on Jan 2.
+              This is version 2 of the Arizona plan. On {revised} every stop was checked against its hours, closures and
+              ticket availability for your dates. The route is still a loop from Phoenix, but the days are regrouped: one base
+              east of Phoenix instead of three one-night stops, the overloaded Dec 29 split in two, and several stops replaced
+              because they are closed this winter. You fly from SFO on Dec 21 and meet Ayelet and Tal in Phoenix. Shelly and
+              Maia land on Dec 24 (Romy’s flight is not set on this page yet), and all six drive to Ajo for Christmas. Everyone
+              flies home from Phoenix on Jan 2.
             </p>
           </div>
           <div className="constraint-grid">
             <div><strong>6</strong><span>travelers after Dec 24</span></div>
-            <div><strong>2¾h</strong><span>longest single leg</span></div>
-            <div><strong>0</strong><span>ski days</span></div>
-            <div><strong>3</strong><span>flexible or slack days</span></div>
+            <div><strong>5</strong><span>check-ins, down from 8</span></div>
+            <div><strong>3¼h</strong><span>longest transfer day</span></div>
+            <div><strong>2</strong><span>free or swappable days</span></div>
           </div>
+        </section>
+
+        <section className="changes-section" id="changes" aria-labelledby="changes-heading">
+          <header className="nino-header">
+            <div>
+              <p className="route-number">What changed</p>
+              <p className="kicker">Version 1 → version 2</p>
+            </div>
+            <h2 id="changes-heading">Fourteen changes, each with its reason.</h2>
+            <p className="route-deck">
+              Nothing is booked yet, so the plan was free to move. Each change below comes from something checked
+              on {revised}: a closure, a schedule, a sold-out tour, or the clock.
+            </p>
+          </header>
+          <ol className="change-list">
+            {changes.map((change) => (
+              <li className="change-item" key={change.title}>
+                <h3>{change.title}</h3>
+                <div className="change-body">
+                  <p><strong>Before</strong>{change.before}</p>
+                  <p><strong>Now</strong>{change.now}</p>
+                  <p><strong>Why</strong>{change.why}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="map-section map-section-wide" id="map" aria-labelledby="map-heading">
@@ -243,14 +319,14 @@ export default function Home() {
             <h2 id="itinerary-heading">The itinerary.</h2>
             <p className="route-deck">
               Each day lists the drive, the night’s stay, typical weather, and the official links. Typical weather is a 30-year
-              average, not a forecast: the live forecast fills in from Dec 5.
+              average, not a forecast: the live forecast fills in from Dec 5. Drive times are free-flow estimates, rounded up.
             </p>
           </header>
 
           <div className="route-stats" aria-label="Route statistics">
-            <div><span>Planning distance</span><strong>≈ 1,050 mi</strong></div>
-            <div><span>Longest single leg</span><strong>2¾ hr</strong></div>
-            <div><span>Full-family bases</span><strong>Ajo · Tucson · Bisbee</strong></div>
+            <div><span>Planning distance</span><strong>≈ 1,250 mi</strong></div>
+            <div><span>Longest driving day</span><strong>190 mi loop, Dec 23</strong></div>
+            <div><span>Bases</span><strong>Gold Canyon · Ajo · Tucson</strong></div>
             <div><span>Airports</span><strong>SFO · PHX</strong></div>
           </div>
 
@@ -268,22 +344,61 @@ export default function Home() {
           <aside className="compressed-plan">
             <div>
               <p className="kicker">If a storm is forecast for Dec 29</p>
-              <h3>Stay low, and skip Bisbee.</h3>
+              <h3>Keep the house, skip Bisbee.</h3>
             </div>
-            <p>Bisbee is the one high, cold stop. If rain or snow is forecast, do Tumacacori and Tombstone as a day trip from Tucson and skip the Bisbee night. Dec 28, Dec 31, and Jan 1 are flexible or slack days, so a bad-weather day can move without losing a stop.</p>
+            <p>Bisbee is the one high, cold stop. If rain or snow is forecast, cancel the Bisbee rooms and do Kartchner and Tombstone as a day trip from Tucson: the cave is 70 °F in any weather. Dec 28 and Dec 31 are the flexible days, so a bad-weather day can move without losing a stop.</p>
           </aside>
+        </section>
+
+        <section className="guide-section" id="guide" aria-labelledby="guide-heading">
+          <header className="nino-header">
+            <div>
+              <p className="route-number">By location</p>
+              <p className="kicker">Do · eat · events · extras</p>
+            </div>
+            <h2 id="guide-heading">What to do, eat, and catch at each stop.</h2>
+            <p className="route-deck">
+              More than fits in the days, so you can choose. Items marked Confirm come from standing hours, a listing or
+              last year’s schedule: check them before you rely on them. Everything else was confirmed for your dates
+              on {revised}.
+            </p>
+          </header>
+
+          <nav className="guide-jump" aria-label="Jump to a location">
+            {guides.map((guide) => (
+              <a key={guide.id} href={`#${guide.id}`}>{guide.area}</a>
+            ))}
+          </nav>
+
+          {guides.map((guide) => (
+            <div className="guide-block" id={guide.id} key={guide.id}>
+              <div className="guide-head">
+                <div>
+                  <p className="kicker">{guide.dates}</p>
+                  <h3>{guide.area}</h3>
+                </div>
+                <p>{guide.intro}</p>
+              </div>
+              <div className="guide-columns">
+                <GuideList title="Things to do" items={guide.todo} />
+                <GuideList title="Where to eat" items={guide.eat} />
+                <GuideList title="Events on your dates" items={guide.events} />
+                <GuideList title="Special activities" items={guide.special} />
+              </div>
+            </div>
+          ))}
         </section>
 
         <section className="stays-section" id="stays" aria-labelledby="stays-heading">
           <header className="nino-header">
             <div>
               <p className="route-number">Where to sleep</p>
-              <p className="kicker">Six stays · top pick and alternatives</p>
+              <p className="kicker">Five stays · top pick and alternatives</p>
             </div>
             <h2 id="stays-heading">Places to spend the night.</h2>
             <p className="route-deck">
-              A top pick for each stop, with alternatives if it is full. Picks come from public listings and search results, and none has been
-              confirmed for December 2026. The two airport-area nights are not researched. Check before booking, and book with free cancellation.
+              A top pick for each stop, with alternatives if it is full. Availability and prices are what could be read
+              on {revised}; where a booking site hid its rates, the card says so. Book with free cancellation.
             </p>
           </header>
 
@@ -360,9 +475,9 @@ export default function Home() {
             <div>
               <p className="kicker">What the history says</p>
               <ul className="nino-list">
-                <li>Typical days are mild: highs near 60 °F at Phoenix, Ajo, and Tucson, with lows in the upper 30s to low 40s. Apache Junction is about 61 °F. The higher stops run cooler: Kartchner Caverns about 58 °F, Globe about 56 °F, and Bisbee at 5,300 ft the coldest at about 54 °F.</li>
-                <li>Over this exact window in the three biggest El Niño winters, highs ran about 4 to 8 degrees below normal (Phoenix 58 °F, Apache Junction 56, Ajo 58, Tucson 55, Kartchner 50, Globe 50, Bisbee 47), with almost no extra rain at the low stops. 1982–83 was the coldest of the three (Tucson 51 °F, Globe 48, Bisbee 42). The low desert sits above the 50 °F target and the 3,500 to 5,300 ft stops sit right at it. Late December is early in the El Niño storm season.</li>
-                <li>Plan for cool nights first, then for a possible storm. Snow totals here are model estimates over 13 days, and a single storm can matter more than the average.</li>
+                <li>Typical days are mild: highs near 61 to 63 °F at Phoenix, Gold Canyon, Ajo, Tucson and Tubac, with lows in the upper 30s to low 40s. The higher stops run cooler: Kartchner Caverns about 58 °F, Globe and Tombstone about 56, Bisbee about 54, and the Kitt Peak summit about 47.</li>
+                <li>Over this exact window in the three biggest El Niño winters, highs ran 5 to 8 degrees below normal (Phoenix and Ajo 58 °F, Gold Canyon 56, Tucson and Tubac 55, Kartchner and Globe 50, Tombstone 48, Bisbee 47, Kitt Peak 41), with almost no extra rain at the low stops. 1982–83 was the coldest of the three. The low desert stays above the 50 °F target; Tombstone, Bisbee and Globe sit at it, and Kitt Peak is well below.</li>
+                <li>This model runs a few degrees cold. Station normals for December are 66 to 67 °F at Phoenix, Tucson and Ajo, 61 at Tombstone, 56 at Bisbee and 50 on Kitt Peak.</li>
               </ul>
             </div>
             <div>
@@ -384,13 +499,37 @@ export default function Home() {
             </div>
           </div>
 
+          <div className="sky-block">
+            <p className="kicker">Moon and dark sky, night by night</p>
+            <div className="sky-table" role="table" aria-label="Moonrise and dark sky by night">
+              <div className="sky-row sky-head" role="row">
+                <div role="columnheader">Night</div>
+                <div role="columnheader">Where you are</div>
+                <div role="columnheader">Fully dark by</div>
+                <div role="columnheader">Moonrise</div>
+                <div role="columnheader">Moon lit</div>
+                <div role="columnheader">What it means</div>
+              </div>
+              {skyNights.map((night) => (
+                <div className="sky-row" role="row" key={night.date}>
+                  <div role="rowheader">{night.date}</div>
+                  <div role="cell">{night.place}</div>
+                  <div role="cell">{night.dark}</div>
+                  <div role="cell">{night.moonrise}</div>
+                  <div role="cell">{night.lit}</div>
+                  <div role="cell">{night.note}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <p className="weather-method">
             Typical means the average of the Dec 21 to Jan 2 windows in {weatherNormalWinters}. The big El Niños are {weatherAnalogWinters.join(', ')}, the
             three events NOAA compares this one with; with only three winters, treat the differences as hints, not predictions.
             Numbers come from ERA5-based reanalysis (a model of past weather on a grid about 10 to 25 km wide, adjusted to each stop’s
-            elevation), not station records, so canyon bottoms and high passes are approximate, and the model tends to run a few degrees
-            colder than station normals. Wet days have at least 0.04 inches of precipitation, and snow is a model estimate.
-            Sunrise and sunset are calculated for the stated time zone.
+            elevation), not station records, so canyon bottoms and summits are approximate. Wet days have at least 0.04 inches of
+            precipitation, and snow is a model estimate. Sun and moon times are calculated for each place in Arizona time and are
+            good to a few minutes.
           </p>
         </section>
 
@@ -398,12 +537,12 @@ export default function Home() {
           <header className="nino-header">
             <div>
               <p className="route-number">The forecast</p>
-              <p className="kicker">NOAA Climate Prediction Center · Oct 8 and Oct 15, 2026</p>
+              <p className="kicker">NOAA Climate Prediction Center · Nov 12, Nov 19 and Nov 27, 2026</p>
             </div>
-            <h2 id="nino-heading">A very strong El Niño is building. Here is how it touches southern Arizona.</h2>
+            <h2 id="nino-heading">El Niño kept strengthening. The outlook now tilts southern Arizona wet.</h2>
             <p className="route-deck">
-              NOAA says El Niño is still strengthening. Dec 21 to Jan 2 falls in the Nov–Jan window where
-              it gives 70% odds of a record-strength event. The odds describe a three-month average, not these 13 days.
+              NOAA’s November update puts the event at +2.5 °C and still growing. Its winter outlook favors a wetter than normal
+              December to February on your whole route. These are odds for three months, not a forecast for 13 days.
             </p>
           </header>
 
@@ -415,18 +554,19 @@ export default function Home() {
 
           <div className="nino-grid">
             <div>
-              <p className="kicker">What the outlook says for the West</p>
+              <p className="kicker">What NOAA says now</p>
               <ul className="nino-list">
-                <li>The Oct 15 outlook favors wetter than normal for much of the West Coast and the Southwest, and says nothing about Arizona by name. In the three big El Niño Decembers in this exact window, Phoenix, Ajo, and Tucson were no wetter than normal. The wet signal is a season-long tilt, and late December is early.</li>
-                <li>The western third of the country leans warmer, but the Southwest is at equal chances for temperature. The three big El Niño winters ran 4 to 8 degrees colder than normal here, and that cold, not rain, is the bigger effect on this trip.</li>
-                <li>Southern Arizona is not the dry side (that is the northern Rockies, too cold for this trip). In an earlier comparison for this project, Texas and the southern plains were the most affected places in this window: Dallas had almost twice its normal rain, and El Paso ran 8 degrees colder.</li>
+                <li>The Nov 19 outlook for December to February favors a wetter than normal winter: 50 to 60 percent odds over Gila Bend, Ajo and Organ Pipe, about 50 percent at Phoenix and Tucson, and 40 to 50 percent at Globe, Tombstone and Bisbee. Temperature is at equal chances across Arizona.</li>
+                <li>The nearer outlook is cooler. The week 3–4 outlook issued Nov 27, for Dec 12 to 25, leans colder than normal (33 to 50 percent odds) and wetter across Arizona, and a winter storm crosses the state on Dec 1 and 2.</li>
+                <li>The autumn has already been wet. An atmospheric river on Oct 30 to Nov 1 set moisture records for the date, with 1 to 2 inches of rain in the low deserts and 3 to 6 inches in higher terrain.</li>
+                <li>In the three big El Niño winters, this exact window was 5 to 8 degrees colder than normal here, with almost no extra rain at the low stops. Pack for cold first, rain second.</li>
               </ul>
             </div>
             <div>
               <p className="kicker">How to use it</p>
               <div className="prose-stack">
-                <p>A strong El Niño tilts the storm track south. It does not schedule storms, and most winter precipitation arrives in a few large systems with dry stretches between them.</p>
-                <p>So the useful question is which days lose the least when a storm lands. This plan keeps the one high stop (Bisbee) to a single night, keeps Tucson as a five-night base, and leaves Dec 28, Dec 31, and Jan 1 flexible.</p>
+                <p>A strong El Niño tilts the storm track south. It does not schedule storms, and most winter rain arrives in a few large systems with dry stretches between them.</p>
+                <p>So the plan is built to lose little when a storm lands: one high stop (Bisbee) for a single cancellable night, a Tucson house that is yours for all six nights, two flexible days (Dec 28 and Dec 31), and a warm indoor option within an hour of every base.</p>
               </div>
             </div>
           </div>
@@ -464,10 +604,10 @@ export default function Home() {
               <p className="route-number">The plan</p>
               <p className="kicker">Bookings · rules · packing</p>
             </div>
-            <h2 id="plan-heading">What to book, and what to know.</h2>
+            <h2 id="plan-heading">What to book, in the order it runs out.</h2>
             <p className="route-deck">
-              The bookings with the earliest deadlines come first. Everything here is a planning note, so confirm hours,
-              prices, and rules with the official sites linked throughout.
+              Nothing is booked yet and Christmas week is three weeks away, so the scarce things come first. Confirm hours
+              and prices with the official sites linked throughout.
             </p>
           </header>
 
@@ -495,8 +635,8 @@ export default function Home() {
           <div className="photo-atlas photo-atlas-utah">
             <header className="atlas-header">
               <p className="kicker">The route in pictures</p>
-              <h3 id="photos-heading">From the Superstitions to Bisbee.</h3>
-              <p>Twelve views follow the road in order. All are licensed photographs with credits and source links.</p>
+              <h3 id="photos-heading">From the Superstitions to Biosphere 2.</h3>
+              <p>Eighteen views follow the road in order. All are licensed photographs with credits and source links.</p>
             </header>
             <div className="atlas-grid">
               {photos.map((photo) => (
@@ -523,7 +663,7 @@ export default function Home() {
           <div>
             <p className="kicker">Planning sources</p>
             <h2 id="sources-heading">Use live official conditions, not this page, on travel day.</h2>
-            <p>Mileage and drive times are rounded planning estimates without major weather delays. This Phoenix to Tucson itinerary was assembled in November 2026 for travel from Dec 21, 2026 to Jan 2, 2027, replacing an earlier Utah version. The forecast section reflects NOAA products issued Oct 8 and Oct 15, 2026 and will be out of date after the next releases. Lodging and hours come from public listings and search results in November 2026 and can change; the day cards say which items were not checked.</p>
+            <p>Mileage and drive times are rounded free-flow estimates without weather or holiday traffic. This is version 2 of the Phoenix to Tucson itinerary, revised on {revised} for travel from Dec 21, 2026 to Jan 2, 2027. Hours, closures, prices and seat counts were read from official and venue sites on that date and will change; items marked Confirm were not verified for your exact dates. The forecast section reflects NOAA products issued Nov 12, Nov 19 and Nov 27, 2026. This page asks search engines not to list it, but anyone with the link can read it.</p>
           </div>
           <div className="source-links">
             {sources.map(([label, href]) => (
@@ -535,7 +675,7 @@ export default function Home() {
 
       <footer>
         <div>
-          <p className="kicker">The warm desert loop</p>
+          <p className="kicker">The warm desert loop · version 2</p>
           <p>A working family plan for winter break 2026.</p>
         </div>
         <a href="#top">Back to top ↑</a>
