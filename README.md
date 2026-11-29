@@ -23,6 +23,7 @@ Run these from the project folder (Python 3 with Pillow for the image):
 
 - `py -3 tools/build_weather.py` writes `app/weather-data.ts` (30 winters of typical Dec 21 to Jan 2 weather from Open-Meteo's ERA5 archive). It is rate-limited and resumable through `tools/.cache/`.
 - `py -3 tools/build_route_geometry.py` writes `app/route-geometry.ts` (road-following map lines from the OSRM public router).
+- `py -3 tools/sun_moon.py` prints the sunrise, full-dark and moonrise table behind `skyNights` in `app/trip-data.ts`.
 - `py -3 tools/geocode_probe.py "Place, AZ" ...` looks up coordinates for pins.
 - `py -3 tools/fetch_commons_photo.py "Commons file title=name.jpg" ...` downloads a credited photo into `public/photos/`.
 - `py -3 tools/build_og.py` writes `public/og.png`.
