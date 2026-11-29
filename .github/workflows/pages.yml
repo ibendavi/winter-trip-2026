@@ -45,6 +45,22 @@ jobs:
         run: |
           mkdir -p out/arizona
           cp -R arizona-src/out/. out/arizona/
+      - name: Check out the revised Arizona version
+        uses: actions/checkout@v4
+        with:
+          ref: arizona2
+          path: arizona2-src
+      - name: Build the revised Arizona version at /arizona2/
+        working-directory: arizona2-src
+        env:
+          BASE_PATH: /winter-trip-2026/arizona2
+        run: |
+          npm ci
+          npm run build:pages
+      - name: Add the revised Arizona version to the site
+        run: |
+          mkdir -p out/arizona2
+          cp -R arizona2-src/out/. out/arizona2/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
