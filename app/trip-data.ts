@@ -72,7 +72,7 @@ export const days: Day[] = [
     drive: '≈ 86 mi loop with Jerome · about 2¼ hr',
     stay: 'Sedona · night 3 of 4',
     group: 'All six',
-    description: 'A day of short walks and indoor stops, 1,000 ft lower than Sedona. Be at Montezuma Castle at 9:00 for the cliff dwelling, then see Montezuma Well. Eat lunch in Old Town Cottonwood or at Page Springs Cellars on Oak Creek. In the afternoon choose Tuzigoot, the hilltop pueblo covered by the same ticket, or the Arizona Copper Art Museum in Clarkdale. Shop for Christmas on the way back: the supermarkets are shut tomorrow.',
+    description: 'A day of short walks and indoor stops, 1,000 ft lower than Sedona. Be at Montezuma Castle at 9:00 for the cliff dwelling, then see Montezuma Well. Eat lunch in Old Town Cottonwood or at Page Springs Cellars on Oak Creek. In the afternoon choose Tuzigoot, the hilltop pueblo covered by the same ticket, or the Arizona Copper Art Museum in Clarkdale. Shop for two days on the way back: the supermarkets are shut tomorrow.',
     detail: 'Buy the America the Beautiful pass at Montezuma Castle: it covers this ticket and every federal site that follows. Jerome fits only before 2 pm, when its state historic park closes for Christmas Eve (so do Slide Rock, Dead Horse Ranch and Fort Verde), and it runs about 9 °F colder than Sedona. Out of Africa Wildlife Park in Camp Verde is the full-day alternative (9:30 to 5, $42.95). The castle’s 9:00 opening comes from one reading of the park’s data; older guides say 8:00. Reserve tonight’s dinner in the first week of December, or collect tamales from Tamaliza before it closes at 4. If the federal government shuts down after Dec 11, Montezuma Castle and Tuzigoot will be closed: do Out of Africa, Jerome and Cottonwood.',
     weather: 'cottonwood',
     navigate: { from: 'West Sedona, AZ', to: 'West Sedona, AZ', via: ['Montezuma Castle National Monument, Camp Verde, AZ', 'Old Town Cottonwood, AZ', 'Tuzigoot National Monument, Clarkdale, AZ'] },
@@ -90,7 +90,7 @@ export const days: Day[] = [
     drive: '≈ 12 to 30 mi around Sedona',
     stay: 'Sedona · night 4 of 4',
     group: 'All six',
-    description: 'Nearly every staffed sight is closed, the shuttle does not run, and the forest trailheads are free: the best hiking day of the stay. Before 8:30 the strong walkers can drive to Cathedral Rock, whose lot is open to cars today only; everyone else walks Fay Canyon and climbs Doe Mountain at 9:30. Take a two-hour jeep tour at 10:30 or 1:00, the one organized outing that runs today. Late in the day, walk to the Amitabha Stupa or along the Baldwin Trail under Cathedral Rock, then cook Christmas dinner at the house.',
+    description: 'Nearly every staffed sight is closed, the shuttle does not run, and the forest trailheads are free: the best hiking day of the stay. Before 8:30 the strong walkers can drive to Cathedral Rock, whose lot is open to cars today only; everyone else walks Fay Canyon and climbs Doe Mountain at 9:30. Take a two-hour jeep tour at 10:30 or 1:00, the one organized outing that runs today. Late in the day, walk to the Amitabha Stupa or along the Baldwin Trail under Cathedral Rock, then cook dinner at the house.',
     detail: 'Book the jeep tour now ($104.95 a person, ages 3 and up). Skip Cathedral Rock, Doe Mountain’s switchbacks and the Devil’s Bridge staircase if anything is wet or icy. Lunch out is possible at Page Springs Cellars (11 to 4; phone ahead for six). After sunset there are about 40 minutes of dark sky, from 6:53 pm until the moon rises at 7:31. Do the laundry and pack tonight: tomorrow’s drive is the longest of the trip.',
     weather: 'sedona',
     navigate: { from: 'West Sedona, AZ', to: 'Fay Canyon Trailhead, Sedona, AZ' },
@@ -268,7 +268,7 @@ export const issues: ReviewItem[] = [
     action: 'The day-by-day below is ordered around this: the Chapel and Tlaquepaque on Dec 23, the monuments on Dec 24, trails and a jeep tour on Dec 25. Recheck the closure list around Dec 20.',
   },
   {
-    title: 'Christmas dinner and groceries need action in the first week of December',
+    title: 'Dinner on Dec 24 and 25, and the groceries, need action in the first week of December',
     found: 'Elote and Hideaway House are closed on Dec 24 and 25, Cowboy Club and Red Rock Cafe on Dec 25. The Chamber’s Christmas Day dining list is still empty. Confirmed open on Dec 25: Page Springs Cellars (11 to 4) and the Asylum in Jerome. Every large grocery chain in Arizona closed on Christmas Day last year.',
     action: 'Reserve Christmas Eve now: Mariposa, three minutes from the house, at 928-862-4444, or Cowboy Club. For Christmas Day, either book lunch at Page Springs Cellars or cook at the house. Shop by Thursday Dec 24.',
   },
@@ -305,11 +305,11 @@ export const issues: ReviewItem[] = [
   {
     title: 'The car: check the class, the drivers and the gravel clause',
     found: 'Six people with two weeks of winter luggage do not fit a minivan, which is rated for five bags. An extended-length SUV (8 seats, 7 bags) or a 12-passenger van does. The Ajo Mountain Drive is gravel, and many rental contracts forbid unpaved roads. The person named on the Costco booking has to be at the counter, so that flight sets the pickup time on Dec 22.',
-    action: 'Check which class the Costco booking is, and change it now if it is a minivan or a standard SUV. Name every driver: the two long days are 240 and 206 miles.',
+    action: 'Check which class the Costco booking is, and change it now if it is a minivan or a standard SUV. Set its return time to about 2 pm on Jan 2: a return later than the pickup hour can be billed as an extra day. Name every driver: the two long days are 240 and 206 miles.',
   },
   {
     title: 'Dec 22: land by noon and drive up in daylight',
-    found: 'Sedona is two hours up I-17, which climbs from 1,100 to over 4,000 ft and is the first road on the route to slow in a winter storm. With the rental pickup and a short stop, a noon landing reaches the house by 4, well before the 5:21 sunset. The morning nonstops exist, as listed on Nov 29: from Columbus, American lands at 8:58 am and Southwest at 11:55; from San Francisco, United lands at 10:10 and American at 11:27. San Jose was not read.',
+    found: 'Sedona is two hours up I-17, which climbs from 1,100 to over 4,000 ft and is the first road on the route to slow in a winter storm. With the rental pickup and a short stop, a noon landing reaches the house by 4, well before the 5:21 sunset. The morning nonstops exist, as listed on Nov 29: from Columbus, American lands at 8:58 am and Southwest at 11:55; from San Francisco, United lands at 10:10 and American at 11:27. San Jose showed only one-stop flights that day.',
     action: 'Book both parties onto morning flights; American and Southwest share Terminal 4. Shop in West Sedona, five minutes from the house, instead of in Phoenix.',
   },
   {
@@ -505,7 +505,7 @@ export const guides: Guide[] = [
       items: [
         { name: 'Hot tub and fire pit', text: 'A six-person hot tub and a fire pit on a fenced patio. The moon is nearly full on all four nights: already up at sunset on Dec 22 and 23, rising at 6:14 pm on Dec 24 and at 7:31 pm on Dec 25. Ask the host whether firewood is supplied and whether a burn restriction applies.' },
         { name: 'Trails from the door', text: 'By the listing’s count the Andante, Thunder Mountain and Sugarloaf trailheads and the Amitabha Stupa are two to four minutes away: a sunrise or sunset walk with no shuttle and no parking space to find.' },
-        { name: 'Christmas in the kitchen', text: 'A full kitchen, with four supermarkets five minutes away. Tamales from Tamaliza on Christmas Eve and a cooked dinner on Christmas Day need no reservation at all.' },
+        { name: 'The kitchen on the closed days', text: 'A full kitchen, with four supermarkets five minutes away. Tamales from Tamaliza on Dec 24 and a cooked dinner on Dec 25 need no reservation at all.' },
         { name: 'Laundry', text: 'A washer and dryer. Wash on Dec 25, before two nights at an inn in Ajo.' },
         { name: 'Beds', text: 'Three bedrooms, each with a king bed and a queen sofa bed, and two bathrooms. For six, either two people share a king or someone takes a sofa bed.' },
       ],

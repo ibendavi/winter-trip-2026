@@ -83,7 +83,7 @@ const bookingSteps: Array<[string, string]> = [
   ['By Dec 5', 'Reserve the dinners that run out: Christmas Eve in Sedona (Mariposa at 928-862-4444, or Cowboy Club), Christmas Day lunch at Page Springs Cellars if you want one, New Year’s Eve at Café Roka (520-432-5153) or Bisbee’s Table (520-432-6788), and Café Roka again for Jan 1. Look for a cancellation at Elote for Dec 22 or 23. Phone Agave Grill in Ajo (520-387-4235) for both nights.'],
   ['By Dec 14', 'Buy the dated tickets: the Titan Missile Museum (Dec 29, 10:00), the Queen Mine (Jan 1), a Sabino Canyon shuttle time (Dec 30), ZooLights, hockey or basketball, and the Blazin’ M show if you choose it. O.K. Corral tickets go on sale online the day before.'],
   ['Dec 11 to 20', 'Watch four things: whether Congress extends federal funding past Dec 11; the Sedona closure list after the Dec 1 to 2 storm; NOAA’s 8 to 14 day outlook from Dec 14; and the live forecast on this page. On Dec 20, recheck the shuttle schedule and ADOT’s holiday notice.'],
-  ['On the trip', 'Buy the America the Beautiful pass ($80) at Montezuma Castle on Dec 24 and hang it in the windshield at trailheads; to have it from the first day, order it from the USGS store now. Shop for Christmas by Dec 24 and for Ajo at Buckeye on Dec 26. Phone ahead wherever this page says Confirm.'],
+  ['On the trip', 'Buy the America the Beautiful pass ($80) at Montezuma Castle on Dec 24 and hang it in the windshield at trailheads; to have it from the first day, order it from the USGS store now. Shop for Dec 25 by Dec 24, and for Ajo at Buckeye on Dec 26. Phone ahead wherever this page says Confirm.'],
 ];
 
 const planCards: Array<{ title: string; items: string[] }> = [
@@ -441,6 +441,8 @@ export default function Home() {
             <p className="route-deck">
               What each listing says, with the price and availability read on {revised} for six guests on your dates.
               Three of your four choices are open. The Tucson house is not, and its replacements are listed with it.
+              At these prices the eleven nights come to about $5,250 with the Midtown house or $4,600 with the
+              east-side one, before tax in Ajo.
             </p>
           </header>
 

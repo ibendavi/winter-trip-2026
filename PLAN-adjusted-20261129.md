@@ -47,7 +47,7 @@ The dates, stays and order above are the family's and are not changed. What happ
 Flights as listed by Google Flights on 2026-11-29 (airlines retime; confirm when booking):
 
 - Sat Jan 2 from PHX. CMH nonstops: Southwest 8:50 am, American 10:01 am, Southwest 1:55 pm, American 4:52 pm (arr 10:35 pm), Southwest 7:15 pm (arr 12:50 am). BOS nonstops: Delta 12:50 pm, American 5:13 pm (arr 11:59 pm), red-eyes JetBlue 10:20 pm, American 10:46 pm, Delta 11:07 pm. BRO: American via DFW at 1:20, 2:17, 3:19, 4:17 and 5:02 pm, all arriving 10:59 pm except the 1:20 (7:31 pm); the 5:02 pm has a 46-minute connection; United via IAH at 1:35 pm (arr 7:51 pm). Harlingen (HRL): Southwest 4:10 pm via DAL (arr 10:25 pm) and 5:25 pm via HOU (arr 11:45 pm).
-- Tue Dec 22 into PHX. From CMH nonstop: American 6:20 am (arr 8:58 am), Southwest 9:35 am (arr 11:55 am). From SFO nonstop: Southwest 5:10 am (arr 8:10), American 5:50 am (arr 9:04), United 7:05 am (arr 10:10), American 8:21 am (arr 11:27), American 11:56 am (arr 3:03 pm). SJC could not be read.
+- Tue Dec 22 into PHX. From CMH nonstop: American 6:20 am (arr 8:58 am), Southwest 9:35 am (arr 11:55 am). From SFO nonstop: Southwest 5:10 am (arr 8:10), American 5:50 am (arr 9:04), United 7:05 am (arr 10:10), American 8:21 am (arr 11:27), American 11:56 am (arr 3:03 pm). SJC showed only one-stop flights (Alaska, Delta).
 
 Lodging as read from the listings on 2026-11-29 (six guests, the family's dates, all fees):
 
