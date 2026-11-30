@@ -75,11 +75,13 @@ export default function TripMap() {
 
       stayBlocks.forEach((block) => {
         block.options.forEach((option) => {
-          const marker = L.marker(option.coords, { icon: pinIcon(option.pick ? 'trip-pin-stay trip-pin-pick' : 'trip-pin-stay') })
-            .bindTooltip(`${option.name}${option.pick ? ' (top pick)' : ''}`, { direction: 'top', offset: [0, -8] })
-            .bindPopup(popupHtml(option.name, `${option.pick ? 'Top pick' : 'Alternative'} · ${block.dates}`, option.blurb, option.url, option.status));
+          const chosen = Boolean(option.pick || option.suggest);
+          const label = option.tag ?? (option.pick ? 'Your choice' : 'Alternative');
+          const marker = L.marker(option.coords, { icon: pinIcon(chosen ? 'trip-pin-stay trip-pin-pick' : 'trip-pin-stay') })
+            .bindTooltip(`${option.name} (${label.toLowerCase()})`, { direction: 'top', offset: [0, -8] })
+            .bindPopup(popupHtml(option.name, `${label} · ${block.dates}`, option.blurb, option.url, option.status));
           marker.addTo(stays);
-          if (option.pick) block.days.forEach((d) => remember(d, option.coords));
+          if (chosen) block.days.forEach((d) => remember(d, option.coords));
         });
       });
 
@@ -153,16 +155,16 @@ export default function TripMap() {
       <div ref={mapElement} className="leaflet-map trip-map-canvas" aria-label="Detailed map of the trip" />
       <div className="trip-legend" aria-label="Map legend">
         <span><i className="legend-line" /> Driving route</span>
-        <span><i className="legend-line dashed" /> Day trips and options</span>
-        <span><i className="trip-pin trip-pin-stay trip-pin-pick" /> Top-pick stay</span>
-        <span><i className="trip-pin trip-pin-stay" /> Alternative stay</span>
+        <span><i className="legend-line dashed" /> Day trips from each stay</span>
+        <span><i className="trip-pin trip-pin-stay trip-pin-pick" /> Your stay, or the suggested one</span>
+        <span><i className="trip-pin trip-pin-stay" /> Other stay</span>
         <span><i className="trip-pin trip-pin-sight" /> Sight</span>
         <span><i className="trip-pin trip-pin-airport" /> Airport</span>
       </div>
       <p className="map-disclaimer">
-        Road lines follow real highways (OpenStreetMap routing, simplified). Tap a pin for details and a link. Lodging pins are approximate
-        spots near each address, and the two rental-house pins show only the neighborhood. The dashed line on Jan 1 is the I-10 alternative.
-        Check winter hours before relying on any stop.
+        Road lines follow real highways (OpenStreetMap routing, simplified). Tap a pin for details and a link. Lodging pins are approximate,
+        and the pins for rental houses show only the neighborhood, not the house. The Tucson lines start from the suggested Midtown house.
+        Sights marked optional or alternative are not in the day-by-day. Check winter hours before relying on any stop.
       </p>
     </div>
   );

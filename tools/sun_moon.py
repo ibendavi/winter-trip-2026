@@ -13,6 +13,7 @@ import sys
 
 MST = dt.timezone(dt.timedelta(hours=-7))
 PLACES = {
+    "Sedona": (34.8697, -111.7610),
     "Ajo": (32.3717, -112.8607),
     "Tucson": (32.2217, -110.9265),
     "Bisbee": (31.4482, -109.9284),

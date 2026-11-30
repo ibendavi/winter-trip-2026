@@ -62,6 +62,168 @@ export const placeWeather: Record<string, PlaceWeather> = {
       }
     }
   },
+  "sedona": {
+    "label": "Sedona",
+    "option": "sonoran",
+    "lat": 34.8697,
+    "lon": -111.761,
+    "elevationFt": 4350,
+    "normal": {
+      "high": 48.4,
+      "low": 29.0,
+      "coldest": 18.5,
+      "precip": 0.9,
+      "snow": 2.2,
+      "wetDays": 2.8,
+      "snowDays": 1.3
+    },
+    "analog": {
+      "high": 40.8,
+      "low": 21.8,
+      "coldest": 9.2,
+      "precip": 1.2,
+      "snow": 4.3,
+      "wetDays": 4,
+      "snowDays": 3
+    },
+    "analogYears": {
+      "1982": {
+        "high": 38.7,
+        "low": 19.1,
+        "coldest": 9.2,
+        "precip": 1.9,
+        "snow": 4.9,
+        "wetDays": 4,
+        "snowDays": 3
+      },
+      "1997": {
+        "high": 43.3,
+        "low": 25.1,
+        "coldest": 9.7,
+        "precip": 1.1,
+        "snow": 5.8,
+        "wetDays": 4,
+        "snowDays": 4
+      },
+      "2015": {
+        "high": 40.5,
+        "low": 21.1,
+        "coldest": 8.8,
+        "precip": 0.8,
+        "snow": 2.2,
+        "wetDays": 4,
+        "snowDays": 2
+      }
+    }
+  },
+  "cottonwood": {
+    "label": "Cottonwood and Camp Verde",
+    "option": "sonoran",
+    "lat": 34.7392,
+    "lon": -112.0099,
+    "elevationFt": 3300,
+    "normal": {
+      "high": 54.3,
+      "low": 33.1,
+      "coldest": 25.1,
+      "precip": 0.7,
+      "snow": 0.2,
+      "wetDays": 2.7,
+      "snowDays": 0.1
+    },
+    "analog": {
+      "high": 47.6,
+      "low": 28.0,
+      "coldest": 16.4,
+      "precip": 1.1,
+      "snow": 0.5,
+      "wetDays": 4,
+      "snowDays": 0.3
+    },
+    "analogYears": {
+      "1982": {
+        "high": 44.3,
+        "low": 24.5,
+        "coldest": 12.8,
+        "precip": 1.7,
+        "snow": 1.4,
+        "wetDays": 4,
+        "snowDays": 1
+      },
+      "1997": {
+        "high": 49.7,
+        "low": 29.1,
+        "coldest": 14.3,
+        "precip": 0.9,
+        "snow": 0.1,
+        "wetDays": 4,
+        "snowDays": 0
+      },
+      "2015": {
+        "high": 48.6,
+        "low": 30.3,
+        "coldest": 22.2,
+        "precip": 0.6,
+        "snow": 0.0,
+        "wetDays": 4,
+        "snowDays": 0
+      }
+    }
+  },
+  "flagstaff": {
+    "label": "Flagstaff",
+    "option": "sonoran",
+    "lat": 35.1983,
+    "lon": -111.6513,
+    "elevationFt": 6900,
+    "normal": {
+      "high": 40.2,
+      "low": 23.2,
+      "coldest": 11.7,
+      "precip": 0.8,
+      "snow": 4.3,
+      "wetDays": 2.7,
+      "snowDays": 2.2
+    },
+    "analog": {
+      "high": 33.6,
+      "low": 16.9,
+      "coldest": 2.2,
+      "precip": 0.9,
+      "snow": 6.1,
+      "wetDays": 3.3,
+      "snowDays": 3.3
+    },
+    "analogYears": {
+      "1982": {
+        "high": 31.4,
+        "low": 16.1,
+        "coldest": 3.8,
+        "precip": 1.2,
+        "snow": 6.9,
+        "wetDays": 4,
+        "snowDays": 4
+      },
+      "1997": {
+        "high": 36.0,
+        "low": 20.1,
+        "coldest": 4.6,
+        "precip": 1.1,
+        "snow": 7.7,
+        "wetDays": 2,
+        "snowDays": 2
+      },
+      "2015": {
+        "high": 33.4,
+        "low": 14.6,
+        "coldest": -1.9,
+        "precip": 0.5,
+        "snow": 3.8,
+        "wetDays": 4,
+        "snowDays": 4
+      }
+    }
+  },
   "apachejct": {
     "label": "Apache Junction",
     "option": "sonoran",

@@ -17,6 +17,9 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "app", "weather-data.ts")
 # key, label, option, lat, lon, elevation (ft)
 PLACES = [
     ("phoenix", "Phoenix airport area", "sonoran", 33.4342, -112.0116, 1130),
+    ("sedona", "Sedona", "sonoran", 34.8697, -111.7610, 4350),
+    ("cottonwood", "Cottonwood and Camp Verde", "sonoran", 34.7392, -112.0099, 3300),
+    ("flagstaff", "Flagstaff", "sonoran", 35.1983, -111.6513, 6900),
     ("apachejct", "Apache Junction", "sonoran", 33.4151, -111.5496, 1710),
     ("globe", "Globe", "sonoran", 33.3942, -110.7865, 3500),
     ("ajo", "Ajo and Organ Pipe", "sonoran", 32.3717, -112.8607, 1750),

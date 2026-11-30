@@ -1,6 +1,14 @@
 # Version manifest
 
-## 20261129 revision (branch arizona2: warm desert loop, version 2)
+## 20261129b revision (branch arizona2: Sedona to Bisbee, the family's adjusted plan)
+
+- Canonical artifact: `https://ibendavi.github.io/winter-trip-2026/arizona2/`
+- Canonical source: this project folder, branch `arizona2`
+- Complete editable source: yes
+- Predecessor: the first /arizona2/ build of the same day ("warm desert loop, version 2", commits `409b3a1` and `124e194`), archived locally in `versions/20261129_174846/` (`source/` and rendered `site/`). It reviewed the wrong plan and is superseded
+- Material differences: the page now presents the family's own adjusted plan (Sedona 4 nights, Ajo 2, Tucson 3, Bisbee 2, PHX both ways) in place of the Gold Canyon, Ajo, Tucson loop; "What changed" is replaced by a review of the plan (14 issues with an action each, 13 opportunities, 6 decisions); new day cards for Dec 19 to Jan 2; guide rebuilt by location (Sedona and the Verde Valley, the two long drives, Ajo and Organ Pipe, Tucson, I-19, Kartchner, Tombstone and Bisbee) with a new "At the house" list for each stay; stays show the family's four choices with the prices and availability read from the listings on Nov 29 (the Tucson house is unavailable and its replacements are listed), plus a fallback airport hotel; flight times for Dec 22 and Jan 2 as listed that day; weather table and day chips now use NOAA station normals, with the model kept for the El Niño difference; Sedona, Cottonwood and Flagstaff added to the weather data; moon and daylight tables recalculated for the new nights; new map geometry (12 legs) and pins; 7 new photos (Sedona, Montezuma Castle, Jerome, Musical Instrument Museum) and 6 removed; new title and social image; `PLAN-arizona2.md` removed from the branch (kept in the archive and in git history) and `PLAN-adjusted-20261129.md` added; `tools/check_links.py` added
+
+## 20261129 revision (branch arizona2: warm desert loop, version 2; superseded the same day)
 
 - Canonical artifact: `https://ibendavi.github.io/winter-trip-2026/arizona2/`
 - Canonical source: this project folder, branch `arizona2`

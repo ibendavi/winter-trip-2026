@@ -558,7 +558,7 @@ figcaption {
 .weather-group h3 { margin: 0 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 3vw, 42px); font-weight: 500; letter-spacing: -.03em; }
 .weather-group h3 span { margin-right: 10px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 850; letter-spacing: .17em; text-transform: uppercase; }
 .weather-table { border-top: 1px solid var(--ink); }
-.weather-table .comparison-row { grid-template-columns: 1.1fr .8fr .55fr .55fr .55fr 1.6fr .45fr; }
+.weather-table .comparison-row { grid-template-columns: 1.1fr .8fr 1.4fr .75fr .85fr .45fr; }
 .weather-table .comparison-row > div { min-height: 64px; padding: 16px 18px; font-size: 14px; }
 .weather-table .comparison-head > div { min-height: auto; font-size: 10px; }
 .weather-table [role="rowheader"] { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
@@ -741,10 +741,21 @@ figcaption {
   counter-increment: change;
 }
 .change-item::before { content: counter(change, decimal-leading-zero); padding-top: 4px; font-family: Georgia, serif; font-size: 22px; color: var(--ink-soft); }
-.change-item h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(23px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+.change-item h3,
+.change-item h4 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(23px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
 .change-body p { margin: 0 0 10px; font-size: 15px; }
 .change-body p:last-child { margin-bottom: 0; color: var(--ink-soft); }
 .change-body strong { display: inline-block; min-width: 62px; margin-right: 8px; font-size: 10px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; color: var(--utah-dark); }
+
+/* The review of the family's plan: issues, opportunities, decisions */
+.review-subhead { margin: clamp(64px, 8vw, 110px) 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 3.8vw, 54px); font-weight: 500; letter-spacing: -.035em; line-height: 1.02; }
+.review-subhead + .change-list { margin-top: 28px; }
+.review-list .change-body p { max-width: 820px; }
+.review-list .change-body p:last-child { color: var(--ink); font-weight: 650; }
+.review-list .change-body strong { min-width: 74px; }
+.guide-col-wide { grid-column: 1 / -1; }
+.guide-col-wide ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.guide-col-wide li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 
 .guide-section { padding: clamp(95px, 11vw, 165px) clamp(22px, 5vw, 76px); background: var(--paper); border-top: 1px solid var(--rule); }
 .guide-jump { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 8px; }
@@ -824,16 +835,18 @@ footer a { font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transf
   .hero { min-height: 850px; }
   .topline { display: flex; justify-content: space-between; }
   .nav-links { gap: 13px; }
-  .nav-links a:nth-child(1),
   .nav-links a:nth-child(3),
   .nav-links a:nth-child(5),
   .nav-links a:nth-child(6),
   .nav-links a:nth-child(7) { display: none; }
   .change-item { grid-template-columns: 42px 1fr; }
-  .change-item h3 { grid-column: 2; }
+  .change-item h3,
+  .change-item h4 { grid-column: 2; }
   .change-body { grid-column: 2; }
   .guide-head { grid-template-columns: 1fr; align-items: start; }
   .guide-columns { grid-template-columns: 1fr; }
+  .guide-col-wide ul { grid-template-columns: 1fr; }
+  .guide-col-wide li:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--rule); }
   .sky-table { overflow-x: auto; }
   .sky-row { min-width: 760px; }
   .booking-steps li { grid-template-columns: 1fr; gap: 8px; }

@@ -6,7 +6,7 @@ type Place = { key: string; label: string; lat: number; lon: number; elevationFt
 type Daily = { time: string[]; temperature_2m_max: number[]; temperature_2m_min: number[]; precipitation_sum: number[]; snowfall_sum: number[] };
 type Loaded = { dates: string[]; rows: Array<{ place: Place; daily: Daily | null }> };
 
-const TRIP_START = '2026-12-21';
+const TRIP_START = '2026-12-22';
 const TRIP_END = '2027-01-02';
 const HORIZON_DAYS = 15; // Open-Meteo serves about 16 days including today
 
@@ -95,7 +95,7 @@ export default function LiveForecast({ places }: { places: Place[] }) {
     const [, m, d] = (state.note ?? '').split('-').map(Number);
     return (
       <p className="forecast-note">
-        <strong>Live forecast:</strong> opens about {m}/{d}, when Dec 21 comes within 16 days. Until then, use the typical conditions above.
+        <strong>Live forecast:</strong> opens about {m}/{d}, when Dec 22 comes within 16 days. Until then, use the normal conditions in the table.
         Add <code>?forecastTest</code> to the address to preview the next 13 days.
       </p>
     );
