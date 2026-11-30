@@ -30,17 +30,17 @@ The dates, stays and order above are the family's and are not changed. What happ
 
 | Date | Plan | Night |
 |---|---|---|
-| Sat-Tue Dec 19-22 | Grandparents in Menlo Park. Book the Bay Area car and Dec 22 flights that land at PHX by 1 pm. | Menlo Park |
-| Tue Dec 22 | Meet at PHX, Costco rental, I-17 to Sedona by 5 (sunset 5:21). Shop in West Sedona. | Sedona 1/4 |
+| Sat-Tue Dec 19-22 | Grandparents in Menlo Park. Book the Bay Area car and Dec 22 flights that land at PHX by noon. | Menlo Park |
+| Tue Dec 22 | Meet at PHX, Costco rental, I-17 to Sedona by 4 (sunset 5:21). Shop in West Sedona. | Sedona 1/4 |
 | Wed Dec 23 | Courthouse Butte or Bell Rock in the sun. Chapel and Tlaquepaque (both closed Dec 25). Airport Mesa by 4:15: full moon rises 4:59. | Sedona 2/4 |
-| Thu Dec 24 | Montezuma Castle 9:00 and Well, lunch in Cottonwood, Tuzigoot or the Copper Art Museum. Jerome only before 2. Shop for Christmas. | Sedona 3/4 |
-| Fri Dec 25 | Trailheads free, no shuttle: Cathedral Rock by car before 8:30, or Fay Canyon and Doe Mountain. Jeep tour 10:30 or 1:00. Cook. | Sedona 4/4 |
+| Thu Dec 24 | Montezuma Castle 9:00, the Well, Tuzigoot before lunch (the monuments may close early), lunch in Cottonwood, Copper Art Museum. Jerome only before 2. Shop for two days. | Sedona 3/4 |
+| Fri Dec 25 | Trailheads free, no shuttle: Cathedral Rock by car before 8:30, or Fay Canyon and Doe Mountain. Jeep tour at 1:00 (or 10:30 with lunch at Page Springs). Cook. | Sedona 4/4 |
 | Sat Dec 26 | Leave 8:00. Musical Instrument Museum 10:00-1:15. Safeway at Buckeye. Ajo by 4:45 (sunset 5:34). | Ajo 1/2 |
-| Sun Dec 27 | Organ Pipe: visitor center 9:00, Ajo Mountain Drive, 2:00 patio talk, Desert View Trail at sunset. Dark sky until moonrise 10:04 pm. | Ajo 2/2 |
-| Mon Dec 28 | Leave 7:15. Desert Museum by 9:45 (raptor flight 10:30). Gates Pass. San Xavier (open to 4). House in southeast Tucson. | Tucson 1/3 |
+| Sun Dec 27 | Leave 8:15. Organ Pipe: visitor center 9:00, Ajo Mountain Drive, 2:00 patio talk, Desert View Trail at sunset. Dark sky until moonrise 10:04 pm. | Ajo 2/2 |
+| Mon Dec 28 | Leave 7:00. Desert Museum by 9:45 (raptor flight 10:30). Gates Pass. San Xavier (open to 4). Tucson house (a replacement: the one in the plan is taken). | Tucson 1/3 |
 | Tue Dec 29 | I-19: Titan Missile Museum 10:00, Tubac, Tumacácori. Hockey 6:30 pm. | Tucson 2/3 |
-| Wed Dec 30 | Sabino Canyon or Pima Air & Space. Mercado and Mission Garden. Dinner at The Coronet. ZooLights or the fire pit. | Tucson 3/3 |
-| Thu Dec 31 | Leave 7:45. Kartchner 9:00 Rotunda and Throne Room. Tombstone (1:00 gunfight). Bisbee by 3:15. New Year's Eve. | Bisbee 1/2 |
+| Wed Dec 30 | Sabino Canyon 9:00 shuttle or Pima Air & Space. Mercado and Mission Garden (closes at 2). Dinner at The Coronet. ZooLights or the hot tub. | Tucson 3/3 |
+| Thu Dec 31 | Leave 7:20. Kartchner 9:00 Rotunda and Throne Room. Tombstone (1:00 gunfight). Bisbee by 3:15. New Year's Eve. | Bisbee 1/2 |
 | Fri Jan 1 | Queen Mine 10:30. Erie Street. Whitewater Draw cranes. Museum, ghost walk. | Bisbee 2/2 |
 | Sat Jan 2 | Leave 9:00. 206 miles to the PHX Rental Car Center. Late flights from Terminal 4: BRO 4:17 pm, CMH 4:52 pm, BOS 5:13 pm. | Home |
 

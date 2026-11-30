@@ -28,7 +28,7 @@ export const days: Day[] = [
     drive: 'A local rental car',
     stay: 'Menlo Park · 3 nights',
     group: 'Grandparents',
-    description: 'Zahi, Romy and Shelly, and perhaps Maia, start with the grandparents. Two things to book for this leg: the Bay Area rental car, and morning flights to Phoenix on Tuesday Dec 22 that land by about 1 pm.',
+    description: 'Zahi, Romy and Shelly, and perhaps Maia, start with the grandparents. Two things to book for this leg: the Bay Area rental car, and morning flights to Phoenix on Tuesday Dec 22 that land by noon.',
   },
   {
     id: 'dec22',
@@ -37,8 +37,8 @@ export const days: Day[] = [
     drive: '≈ 123 mi · about 2 hr',
     stay: 'Sedona · night 1 of 4',
     group: 'All six',
-    description: 'Everyone meets at Phoenix Sky Harbor. Collect the Costco rental at the Rental Car Center, which the Sky Train reaches from every terminal, and drive north on I-17, then State Route 179 into Sedona past Bell Rock. Aim to reach the house by 5: sunset is at 5:21 and the last ten miles are the scenic ones. Shop in West Sedona, five minutes from the house, and end the day in the hot tub under a moon that is 99 percent full.',
-    detail: 'Book flights that land by noon. As listed on Nov 29, the nonstops from Columbus land at 8:58 am (American) and 11:55 am (Southwest), and from San Francisco at 10:10 am (United) and 11:27 am (American). The person named on the Costco booking has to be at the counter, so that flight sets the pickup time. I-17 climbs from 1,100 to over 4,000 ft and is the first road on the route to slow in a winter storm: check az511.gov before you leave the airport. Its reversible flex lanes run northbound on a Tuesday. Pie at Rock Springs Cafe (exit 242) costs 30 minutes. For dinner, Elote takes reservations only and released its Dec 22 tables in October, so look for a cancellation; Rascal and Picazzo’s near the house take walk-ins. A full-moon sound bath runs at The Lodge at Sedona at 5:30 pm.',
+    description: 'Everyone meets at Phoenix Sky Harbor. Collect the Costco rental at the Rental Car Center, which the Sky Train reaches from every terminal, and drive north on I-17, then State Route 179 into Sedona past Bell Rock. Aim to reach the house by 4: sunset is at 5:21 and the last ten miles are the scenic ones. Shop in West Sedona, five minutes from the house, and end the day in the hot tub under a moon that is 99 percent full.',
+    detail: 'Book flights that land by noon. As listed on Nov 29, the nonstops from Columbus land at 8:58 am (American) and 11:55 am (Southwest), and from San Francisco at 10:10 am (United) and 11:27 am (American). The person named on the Costco booking has to be at the counter, so that flight sets the pickup time. I-17 climbs from 1,100 to over 4,000 ft and is the first road on the route to slow in a winter storm: check az511.gov before you leave the airport. Its reversible flex lanes normally run northbound on a Tuesday. Pie at Rock Springs Cafe (exit 242) costs 45 minutes. For dinner, Elote takes reservations only and released its Dec 22 tables in October, so look for a cancellation; Rascal and Picazzo’s near the house take walk-ins. A full-moon sound bath runs at The Lodge at Sedona at 5:30 pm.',
     weather: 'sedona',
     navigate: { from: 'Phoenix Sky Harbor Rental Car Center, Phoenix, AZ', to: 'West Sedona, AZ' },
     links: [
@@ -68,14 +68,14 @@ export const days: Day[] = [
   {
     id: 'dec24',
     date: 'Thu · Dec 24',
-    title: 'Christmas Eve in the Verde Valley: Montezuma Castle, Cottonwood and Tuzigoot',
+    title: 'Christmas Eve in the Verde Valley: Montezuma Castle, Tuzigoot and Cottonwood',
     drive: '≈ 86 mi loop with Jerome · about 2¼ hr',
     stay: 'Sedona · night 3 of 4',
     group: 'All six',
-    description: 'A day of short walks and indoor stops, 1,000 ft lower than Sedona. Be at Montezuma Castle at 9:00 for the cliff dwelling, then see Montezuma Well. Eat lunch in Old Town Cottonwood or at Page Springs Cellars on Oak Creek. In the afternoon choose Tuzigoot, the hilltop pueblo covered by the same ticket, or the Arizona Copper Art Museum in Clarkdale. Shop for two days on the way back: the supermarkets are shut tomorrow.',
-    detail: 'Buy the America the Beautiful pass at Montezuma Castle: it covers this ticket and every federal site that follows. Jerome fits only before 2 pm, when its state historic park closes for Christmas Eve (so do Slide Rock, Dead Horse Ranch and Fort Verde), and it runs about 9 °F colder than Sedona. Out of Africa Wildlife Park in Camp Verde is the full-day alternative (9:30 to 5, $42.95). The castle’s 9:00 opening comes from one reading of the park’s data; older guides say 8:00. Reserve tonight’s dinner in the first week of December, or collect tamales from Tamaliza before it closes at 4. If the federal government shuts down after Dec 11, Montezuma Castle and Tuzigoot will be closed: do Out of Africa, Jerome and Cottonwood.',
+    description: 'A day of short walks and indoor stops, 1,000 ft lower than Sedona. Be at Montezuma Castle at 9:00 for the cliff dwelling, see Montezuma Well, and go on to Tuzigoot, the hilltop pueblo covered by the same ticket, before lunch: the monuments say they may close early today. Eat in Old Town Cottonwood or at Page Springs Cellars on Oak Creek. The afternoon is for the Arizona Copper Art Museum in Clarkdale, open to 4:30. Shop for two days on the way back: the supermarkets closed on Dec 25 last year.',
+    detail: 'Buy the America the Beautiful pass at Montezuma Castle: it covers this ticket and every federal site that follows. Jerome fits only before 2 pm, when its state historic park closes for Christmas Eve (so do Slide Rock, Dead Horse Ranch and Fort Verde), and it runs about 9 °F colder than Sedona. Out of Africa Wildlife Park in Camp Verde is the full-day alternative (9:30 to 5, $42.95). The castle’s 9:00 opening comes from one reading of the park’s data; older guides say 8:00. Reserve tonight’s dinner in the first week of December, or collect tamales from Tamaliza, listed as open to 4. If the federal government shuts down after Dec 11, expect Montezuma Castle and Tuzigoot to be closed, as in the last shutdown: do Out of Africa, Jerome and Cottonwood.',
     weather: 'cottonwood',
-    navigate: { from: 'West Sedona, AZ', to: 'West Sedona, AZ', via: ['Montezuma Castle National Monument, Camp Verde, AZ', 'Old Town Cottonwood, AZ', 'Tuzigoot National Monument, Clarkdale, AZ'] },
+    navigate: { from: 'West Sedona, AZ', to: 'West Sedona, AZ', via: ['Montezuma Castle National Monument, Camp Verde, AZ', 'Tuzigoot National Monument, Clarkdale, AZ', 'Old Town Cottonwood, AZ'] },
     links: [
       { label: 'Montezuma Castle hours', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
       { label: 'Arizona Copper Art Museum', url: 'https://www.arizonacopperartmuseum.com/' },
@@ -90,8 +90,8 @@ export const days: Day[] = [
     drive: '≈ 12 to 30 mi around Sedona',
     stay: 'Sedona · night 4 of 4',
     group: 'All six',
-    description: 'Nearly every staffed sight is closed, the shuttle does not run, and the forest trailheads are free: the best hiking day of the stay. Before 8:30 the strong walkers can drive to Cathedral Rock, whose lot is open to cars today only; everyone else walks Fay Canyon and climbs Doe Mountain at 9:30. Take a two-hour jeep tour at 10:30 or 1:00, the one organized outing that runs today. Late in the day, walk to the Amitabha Stupa or along the Baldwin Trail under Cathedral Rock, then cook dinner at the house.',
-    detail: 'Book the jeep tour now ($104.95 a person, ages 3 and up). Skip Cathedral Rock, Doe Mountain’s switchbacks and the Devil’s Bridge staircase if anything is wet or icy. Lunch out is possible at Page Springs Cellars (11 to 4; phone ahead for six). After sunset there are about 40 minutes of dark sky, from 6:53 pm until the moon rises at 7:31. Do the laundry and pack tonight: tomorrow’s drive is the longest of the trip.',
+    description: 'Nearly every staffed sight is closed, the shuttle does not run, and the forest trailheads are free: the best hiking day of the stay. Before 8:30 the strong walkers can drive to Cathedral Rock, whose lot is open to cars today only; everyone else walks Fay Canyon and climbs Doe Mountain at 9:30. Then take the two-hour jeep tour at 1:00, the one tour confirmed for today. Late in the day, walk to the Amitabha Stupa or along the Baldwin Trail under Cathedral Rock, then cook dinner at the house.',
+    detail: 'Book the jeep tour now ($104.95 a person, ages 3 and up). The other shape for the day is the 10:30 tour followed by lunch at Page Springs Cellars, 25 minutes away and open 11 to 4 (phone ahead for six); the 1:00 tour ends too late for that lunch. Skip Cathedral Rock, Doe Mountain’s switchbacks and the Devil’s Bridge staircase if anything is wet or icy. After sunset there are about 40 minutes of dark sky, from 6:53 pm until the moon rises at 7:31. Do the laundry and pack tonight: tomorrow’s drive is the longest of the trip.',
     weather: 'sedona',
     navigate: { from: 'West Sedona, AZ', to: 'Fay Canyon Trailhead, Sedona, AZ' },
     links: [
@@ -108,7 +108,7 @@ export const days: Day[] = [
     stay: 'Ajo · night 1 of 2',
     group: 'All six',
     description: 'The longest drive of the trip, so leave by 8:00. Go down I-17 to Phoenix and spend the late morning at the Musical Instrument Museum, 9 miles east of the freeway: three hours, with lunch in its café. Then take Loop 101 and I-10 west to Buckeye, buy food for Ajo at the Safeway at exit 120, and turn south on State Route 85 through Gila Bend. Reach Ajo by about 4:45, in time for dusk on its Spanish-revival plaza.',
-    detail: 'Be in Ajo before the 5:34 pm sunset, because State Route 85 is open range with a one-lane work zone south of Gila Bend, and before the grocery closes at 6. The alternative to the museum is Montezuma Castle at 9:10 (if you skipped it on Thursday), the 11:00 tour at Arcosanti and pie at Rock Springs, which reaches Ajo at about 5:15 and is tight; there is no room for both. The route crosses a new I-10 work zone in Buckeye, and southbound I-17 has no flex lanes on a Saturday: check az511.gov on Christmas evening. Fuel up in Gila Bend, the last station for 42 miles. Dinner in Ajo rests on Agave Grill (5 to 7:30) and Ajo Pie (until 8), both from listings: phone them, and carry a dinner you can eat in the room.',
+    detail: 'Be in Ajo before the 5:34 pm sunset, because State Route 85 is open range with a one-lane work zone south of Gila Bend, and before the grocery closes at 6. The alternative to the museum is Montezuma Castle at 9:10 (if you skipped it on Thursday), the 11:00 tour at Arcosanti and pie at Rock Springs, which reaches Ajo at about 5:15 and is tight; there is no room for both. The route crosses a new I-10 work zone in Buckeye, and southbound I-17 normally has no flex lanes on a Saturday: check az511.gov on Christmas evening. Fuel up in Gila Bend, the last station for 42 miles. Dinner in Ajo rests on Agave Grill (5 to 7:30) and Ajo Pie (until 8), both from listings: phone them, and carry a dinner you can eat in the room.',
     weather: 'ajo',
     navigate: { from: 'West Sedona, AZ', to: 'Sonoran Desert Inn & Conference Center, Ajo, AZ', via: ['Musical Instrument Museum, Phoenix, AZ', 'Safeway, 1535 N Verrado Way, Buckeye, AZ', 'Gila Bend, AZ'] },
     links: [
@@ -121,11 +121,11 @@ export const days: Day[] = [
     id: 'dec27',
     date: 'Sun · Dec 27',
     title: 'Organ Pipe Cactus National Monument, then three hours of dark sky',
-    drive: '≈ 33 mi each way · 40 min, plus the 21-mile Ajo Mountain Drive',
+    drive: '≈ 34 mi each way · 45 min, plus the 21-mile Ajo Mountain Drive',
     stay: 'Ajo · night 2 of 2',
     group: 'All six',
-    description: 'Leave Ajo by 8:45 with the day’s food and water. Stop at the Kris Eggle Visitor Center, open from 9, then drive the 21-mile Ajo Mountain Drive loop, the only place in the United States where organ pipe cactus grows wild among the saguaros: walk into Arch Canyon and picnic at Estes Canyon. Be back at the visitor center for the 2:00 ranger talk on the patio, and finish on the Desert View Trail for sunset at 5:34. The sky is fully dark by 7:02 and the moon does not rise until 10:04 pm.',
-    detail: 'Entry is $25 per vehicle, cards only, or the America the Beautiful pass. South Puerto Blanco Drive, Senita Basin and an 800 ft strip along the border have been closed since Nov 18, 2026 by a park order; Ajo Mountain Drive, North Puerto Blanco Drive as far as Pinkley Peak, and Alamo Canyon are open. The loop is gravel and asphalt: the park says an ordinary car driven with care is fine, but read your rental contract’s rule on unpaved roads. There is no food in the monument. For the stars, either bring a picnic supper and stay, or drive back for dinner (Ajo’s kitchens close by 7:30 to 8) and watch from the edge of town. State Route 85 is open range, so drive back slowly; a Border Patrol checkpoint stops northbound cars south of Why.',
+    description: 'Leave Ajo by 8:15 with the day’s food and water. Stop at the Kris Eggle Visitor Center when it opens at 9, then drive the 21-mile Ajo Mountain Drive loop, the only place in the United States where organ pipe cactus grows wild among the saguaros: walk into Arch Canyon and picnic at Estes Canyon. Be back at the visitor center for the 2:00 ranger talk on the patio, and finish on the Desert View Trail for sunset at 5:34. The sky is fully dark by 7:02 and the moon does not rise until 10:04 pm.',
+    detail: 'Entry is $25 per vehicle, cards only, or the America the Beautiful pass. South Puerto Blanco Drive, Senita Basin and an 800 ft strip along the border have been closed since Nov 18, 2026 by a park order; Ajo Mountain Drive, North Puerto Blanco Drive as far as Pinkley Peak, and Alamo Canyon are open. The loop is gravel and asphalt: the park says an ordinary car driven with care is fine, but read your rental contract’s rule on unpaved roads. There is no food in the monument. For the stars, either bring a picnic supper and stay, or drive back for dinner (Ajo’s kitchens close by 7:30 to 8) and watch from the edge of town. On Nov 29 the park posted an alert about feral dogs near Twin Peaks Campground and the visitor center, so stay together after dark. State Route 85 is open range: drive back slowly. A Border Patrol checkpoint stops northbound cars south of Why.',
     weather: 'ajo',
     navigate: { from: 'Ajo, AZ', to: 'Kris Eggle Visitor Center, Organ Pipe Cactus National Monument, AZ' },
     links: [
@@ -141,8 +141,8 @@ export const days: Day[] = [
     drive: '≈ 159 mi · about 3¼ hr',
     stay: 'Tucson · night 1 of 3',
     group: 'All six',
-    description: 'Leave Ajo by 7:15 and drive east on State Route 86 across the Tohono O’odham Nation to the Arizona-Sonora Desert Museum, arriving by 9:45. It is a zoo, botanical garden and natural history museum in one, mostly outdoors, and its Raptor Free Flight runs once a day at 10:30, Thursday to Monday: today is your only chance. Eat lunch there, drive over Gates Pass, and stop at Mission San Xavier del Bac, the white Spanish colonial church, before it closes at 4. Then check in at the Tucson house (see Stays: the one in your plan is taken, and the suggested replacement opens at 4 pm).',
-    detail: 'Fuel up in Ajo or Why and carry snacks: services on State Route 86 are thin and it is open range. A Border Patrol checkpoint stops eastbound traffic before Three Points; adults carry ID, and anyone who is not a US citizen carries a passport or green card. Museum admission is $29.95 for ages 13 and up, and weather can cancel the raptor flight (520-883-2702). The mission’s docent tours on Mondays are at 11:30 and 12:30 only, so you see the church without one; the 9:30 tour on Tuesday or Wednesday is the way to add it. Tonight: Arizona men’s basketball at McKale Center (tip-off probably 7 pm, not confirmed), ZooLights, or dinner at Tito & Pep or El Charro. Monday is a thin restaurant night.',
+    description: 'Leave Ajo by 7:00 and drive east on State Route 86 across the Tohono O’odham Nation to the Arizona-Sonora Desert Museum, arriving by 9:45. It is a zoo, botanical garden and natural history museum in one, mostly outdoors, and its Raptor Free Flight runs once a day at 10:30, Thursday to Monday: today is the day that fits your plan. Eat lunch there, drive over Gates Pass, and stop at Mission San Xavier del Bac, the white Spanish colonial church, before it closes at 4. Then check in at the Tucson house (see Stays: the one in your plan is taken, and the suggested replacement opens at 4 pm).',
+    detail: 'Breakfast is the inn’s, ordered by 8 pm on Sunday, or what you bought at Buckeye: the cafés open too late for this start. It is still twilight at 7:00 (sunrise 7:32) on open range, and a weekday work zone slows the road from Ajo toward Why to 25 mph. Fuel up the evening before and carry snacks: services on State Route 86 are thin. A Border Patrol checkpoint stops eastbound traffic before Three Points; adults carry ID, and anyone who is not a US citizen carries a passport or green card. Museum admission is $29.95 for ages 13 and up, and weather can cancel the raptor flight (520-883-2702); it also flies on Thursday, when you are at the cave. The mission’s docent tours on Mon Dec 28 are at 11:30 and 12:30 only, so you see the church without one; the 9:30 tour on Tuesday or Wednesday is the way to add it. Tonight: Arizona men’s basketball at McKale Center (tip-off probably 7 pm, not confirmed), ZooLights, or dinner at Tito & Pep or El Charro. Monday is a thin restaurant night.',
     weather: 'tucson',
     navigate: { from: 'Ajo, AZ', to: 'Tucson, AZ', via: ['Arizona-Sonora Desert Museum, Tucson, AZ', 'Mission San Xavier del Bac, Tucson, AZ'] },
     links: [
@@ -160,7 +160,7 @@ export const days: Day[] = [
     stay: 'Tucson · night 2 of 3',
     group: 'All six',
     description: 'A day trip that stays low and warm. Start at 10:00 with the 45-minute underground tour of the Titan Missile Museum, the only preserved Titan II silo. Continue to Tubac, an art village, for lunch, the galleries and the Presidio state park, then to Tumacácori National Historical Park, a ruined Franciscan mission ten minutes farther south. Be back by 4:30. Tonight the Tucson Roadrunners play hockey at 6:30 pm.',
-    detail: 'Book the Titan tour online (required, non-refundable, $19.50 for ages 13 and up, 55 stairs). Tubac Presidio is open 9 to 3, with last entry at 2. Tumacácori is $10 per adult, cards only, or the pass; its tortilla demonstration is on weekends only. Northbound I-19 has a Border Patrol checkpoint north of Tubac. For the docent tour at Mission San Xavier, stop at I-19 exit 92 at 9:30 and move the Titan tour to 11:00. Other choices tonight: LightsUp at the Botanical Gardens, ZooLights, or free trivia on the plaza at Hotel Congress at 7.',
+    detail: 'Book the Titan tour online (required, non-refundable, $19.50 for ages 13 and up, 55 stairs). Tubac Presidio is open 9 to 3, with last entry at 2. Tumacácori is $10 per adult, cards only, or the pass; its tortilla demonstration is on weekends only. Northbound I-19 has a Border Patrol checkpoint north of Tubac. For the docent tour at Mission San Xavier, stop at I-19 exit 92 at 9:30 and move the Titan tour to 11:30. Other choices tonight: LightsUp at the Botanical Gardens, ZooLights, or free trivia on the plaza at Hotel Congress at 7.',
     weather: 'tubac',
     navigate: { from: 'Tucson, AZ', to: 'Tucson, AZ', via: ['Titan Missile Museum, Green Valley, AZ', 'Tubac Presidio State Historic Park, Tubac, AZ', 'Tumacacori National Historical Park, AZ'] },
     links: [
@@ -177,8 +177,8 @@ export const days: Day[] = [
     drive: '≈ 30 mi around Tucson',
     stay: 'Tucson · night 3 of 3',
     group: 'All six',
-    description: 'Choose the morning by the weather. Outdoors: the Sabino Canyon shuttle at 9:00 or 10:00, with the DeGrazia gallery afterward. Indoors: Pima Air & Space Museum. Eat lunch at the Mercado San Agustín and walk through Mission Garden next door; from 1 pm the Tucson Jewish Museum & Holocaust Center is open in Barrio Viejo. Have dinner at The Coronet, which reopens today, then go to ZooLights or stay in with the hot tub: the moon does not rise until after midnight.',
-    detail: 'Reserve the Sabino shuttle time online ($15, plus $8 parking unless you have the pass). Pima Air & Space is $22.50 for ages 13 and up; its site shows two closing times, so go in the morning. Tonight is the last ZooLights night before New Year (entry 6:00 to 7:30, timed tickets bought ahead). Pack tonight: tomorrow starts at 7:30.',
+    description: 'Choose the morning by the weather. Outdoors: the Sabino Canyon shuttle at 9:00, with the DeGrazia gallery afterward. Indoors: Pima Air & Space Museum. Eat lunch at the Mercado San Agustín by 12:30 and walk through Mission Garden next door before it closes at 2; from 1 pm the Tucson Jewish Museum & Holocaust Center is open in Barrio Viejo. Have dinner at The Coronet, which reopens today, then go to ZooLights or stay in with the hot tub: the moon does not rise until after midnight.',
+    detail: 'Reserve the Sabino shuttle time online ($15, plus $8 parking unless you have the pass). Pima Air & Space is $22.50 for ages 13 and up; its site shows two closing times, so go in the morning. Tonight is the last ZooLights night before New Year (entry 6:00 to 7:30, timed tickets bought ahead). Pack tonight: tomorrow starts at 7:20.',
     weather: 'tucson',
     navigate: { from: 'Tucson, AZ', to: 'Mercado San Agustin, Tucson, AZ', via: ['Sabino Canyon Recreation Area, Tucson, AZ'] },
     links: [
@@ -195,8 +195,8 @@ export const days: Day[] = [
     drive: '≈ 106 mi · about 2 hr',
     stay: 'Bisbee · night 1 of 2',
     group: 'All six',
-    description: 'Leave Tucson by 7:30 for the 9:00 Rotunda and Throne Room tour at Kartchner Caverns, a living cave that stays at 70 °F. Drive on to Tombstone for lunch, the 1:00 gunfight at the O.K. Corral, the Courthouse museum and Boothill. Reach Bisbee, a steep old copper town, by about 3:15, park once, and walk. Eat early, then go out into the streets: last year there was a children’s ball drop at 9, a parade down Main Street at 10 and a fire show in City Park at 11:20. Finish in the hot tub; the moon does not rise until 1:00 am.',
-    detail: 'Book the cave now: on Nov 29 each Dec 31 tour had 10 to 20 seats, and the Big Room tour was sold out. Tickets are $30 each; arrive 30 minutes early; phones, cameras and bags stay in lockers. Kartchner bars clothes and shoes worn in any other cave or mine, which is why it comes before the Queen Mine. Buy O.K. Corral tickets online by Dec 30 ($10). The usual road from the cave to Tombstone (State Route 82) is reported to have a one-lane work zone at the San Pedro River bridge; going back to I-10 and down State Route 80 from Benson avoids it. No Bisbee restaurant has published a New Year’s Eve menu: phone Café Roka (520-432-5153) and Bisbee’s Table (520-432-6788) this week. This year’s street program is announced but not detailed. Midnight is near freezing.',
+    description: 'Leave Tucson by 7:20 for the 9:00 Rotunda and Throne Room tour at Kartchner Caverns, a living cave that stays at 70 °F. Drive on to Tombstone for lunch, the 1:00 gunfight at the O.K. Corral, the Courthouse museum and Boothill. Reach Bisbee, a steep old copper town, by about 3:15, park once, and walk. Eat early, then go out into the streets: last year there was a children’s ball drop at 9, a parade down Main Street at 10 and a fire show in City Park at 11:20. Finish in the hot tub; the moon does not rise until about 2:00 am.',
+    detail: 'Book the cave now: on Nov 29 each Dec 31 tour had 10 to 20 seats, and the Big Room tour had no room for six. Tickets are $30 each; arrive 30 minutes early; phones, cameras and bags stay in lockers. The park’s café is closed, so eat in Tombstone. Kartchner bars clothes and shoes worn in any other cave or mine, which is why it comes before the Queen Mine. Buy O.K. Corral tickets online by Dec 30 ($10). The usual road from the cave to Tombstone (State Route 82) is reported to have a one-lane work zone at the San Pedro River bridge; going back to I-10 and down State Route 80 from Benson avoids it. No Bisbee restaurant has published a New Year’s Eve menu: phone Café Roka (520-432-5153) and Bisbee’s Table (520-432-6788) this week. This year’s street program is announced but not detailed. Midnight is near freezing.',
     weather: 'bisbee',
     navigate: { from: 'Tucson, AZ', to: 'Bisbee, AZ', via: ['Kartchner Caverns State Park, Benson, AZ', 'O.K. Corral, Tombstone, AZ'] },
     links: [
@@ -213,8 +213,8 @@ export const days: Day[] = [
     drive: '≈ 44 mi round trip to Whitewater Draw',
     stay: 'Bisbee · night 2 of 2',
     group: 'All six',
-    description: 'A slow start. Eat breakfast at the Bisbee Breakfast Club, then ride the mine train into the Queen Mine at 10:30, in a hard hat and lamp. See Erie Street in Lowell, kept as it looked in the 1950s, and the Lavender Pit overlook beside it. Drive 45 minutes to Whitewater Draw, where more than 20,000 sandhill cranes spend the winter and stand in the shallows through the middle of the day. Back in town there is the mining museum until 4, a blues revue at the Bisbee Grand at 2, and the ghost walk at 7. Fill the tank tonight.',
-    detail: 'Reserve the mine tour ($18; arrive 30 minutes early; closed-toe shoes; it is cold underground). Tours on Jan 1 are at 9:00, 10:30, 12:00, 2:00 and 3:30. Whitewater Draw is free, with toilets and viewing platforms; the last miles are rural roads. Closed today: Ramsey Canyon Preserve and Slaughter Ranch, and probably the Chiricahua and Coronado visitor centers. Café Roka is open on Friday from 5 and needs a reservation. If Kartchner’s Big Room matters to you, it had seats for six today at 11:45, 1:45 and 2:45, an hour from Bisbee. Tomorrow you leave at 9:00, so pack tonight.',
+    description: 'A slow start. Eat breakfast at the Bisbee Breakfast Club, then ride the mine train into the Queen Mine at 10:30, in a hard hat and lamp. See Erie Street in Lowell, kept as it looked in the 1950s, and the Lavender Pit overlook beside it. Drive 45 minutes to Whitewater Draw, where more than 20,000 sandhill cranes spend the winter and stand in the shallows through the middle of the day. Back in town there is the mining museum until 4 and, if it runs, the ghost walk at 7. Fill the tank tonight.',
+    detail: 'Reserve the mine tour ($18; arrive 30 minutes early; closed-toe shoes; it is cold underground). Tours on Jan 1 are at 9:00, 10:30, 12:00, 2:00 and 3:30. Whitewater Draw is free, with toilets and viewing platforms; the last miles are rural roads. No Bisbee venue has posted New Year’s Day hours, so the breakfast club, the ghost walk and Café Roka (Friday from 5, reservation needed) rest on their standing hours: phone on Dec 31. A blues revue plays the Bisbee Grand at 2, if you skip the cranes. Closed today: Ramsey Canyon Preserve and Slaughter Ranch, and probably the Chiricahua and Coronado visitor centers. If Kartchner’s Big Room matters to you, it had seats for six today at 11:45, 1:45 and 2:45, an hour from Bisbee; go before the mine, not after it. Tomorrow you leave at 9:00, so pack tonight.',
     weather: 'bisbee',
     navigate: { from: 'Bisbee, AZ', to: 'Whitewater Draw Wildlife Area, McNeal, AZ' },
     links: [
@@ -259,18 +259,18 @@ export const issues: ReviewItem[] = [
   },
   {
     title: 'Six of the eleven nights are high and cold',
-    found: 'Sedona sits at 4,350 ft and Bisbee at 5,300. A normal December day is 58/33 °F in Sedona and 56/33 in Bisbee, and in the three strongest El Niño winters this window ran 6 to 8 degrees colder, with some snow at both. NOAA gives this winter’s El Niño about a 60 percent chance of becoming the strongest since 1950. Your bar for this trip was daytime highs around 50 °F: both stops clear it in a normal year and sit right on it in a strong El Niño year (about 50 and 49). Sedona is also the stop most exposed to winter storms.',
+    found: 'Sedona sits at 4,350 ft and Bisbee at 5,300. A normal December day is 58/33 °F in Sedona and 56/33 in Bisbee, and in the three strongest El Niño winters this window ran 7 to 8 degrees colder by day, with some snow at both. NOAA gives this winter’s El Niño about a 60 percent chance of becoming the strongest since 1950. Your bar for this trip was daytime highs around 50 °F: both stops clear it in a normal year and sit right on it in a strong El Niño year (about 50 and 49). Sedona is also the stop most exposed to winter storms.',
     action: 'Both houses have hot tubs. Plan the outdoor hours for 10 am to 3:30 pm, pack for freezing mornings and icy shade, and keep one indoor choice ready for each cold day (they are listed under each stop). NOAA’s 8 to 14 day outlook covers your Sedona days from Dec 14: read it before you pack.',
   },
   {
     title: 'Sedona: the flood closed the creek, and Christmas closes the rest',
-    found: 'After the Nov 1 flood, Crescent Moon (Red Rock Crossing), Red Rock State Park, Grasshopper Point, Call of the Canyon and the West Fork Trail are closed with no reopening dates, and State Route 89A to Flagstaff is cut at the switchbacks, where repairs cannot start before 2027. The Verde Canyon Railroad runs no scenic train until Dec 26. On Christmas Day the state parks, Montezuma Castle, Tuzigoot, Tlaquepaque and the trailhead shuttle all shut, and on Christmas Eve several sites close at 2 pm. Another storm on Dec 1 and 2 may add to the list.',
+    found: 'After the Nov 1 flood, Crescent Moon (Red Rock Crossing), Red Rock State Park, Grasshopper Point and Call of the Canyon are closed with no reopening dates, the West Fork Trail is closed by Forest Service order through Feb 28, 2027, and State Route 89A to Flagstaff is cut at the switchbacks, where repairs cannot start before 2027. The Verde Canyon Railroad runs no scenic train until Dec 26. On Christmas Day the state parks, Montezuma Castle, Tuzigoot, Tlaquepaque and the trailhead shuttle all shut, and on Christmas Eve several sites close at 2 pm. Another storm on Dec 1 and 2 may add to the list.',
     action: 'The day-by-day below is ordered around this: the Chapel and Tlaquepaque on Dec 23, the monuments on Dec 24, trails and a jeep tour on Dec 25. Recheck the closure list around Dec 20.',
   },
   {
     title: 'Dinner on Dec 24 and 25, and the groceries, need action in the first week of December',
     found: 'Elote and Hideaway House are closed on Dec 24 and 25, Cowboy Club and Red Rock Cafe on Dec 25. The Chamber’s Christmas Day dining list is still empty. Confirmed open on Dec 25: Page Springs Cellars (11 to 4) and the Asylum in Jerome. Every large grocery chain in Arizona closed on Christmas Day last year.',
-    action: 'Reserve Christmas Eve now: Mariposa, three minutes from the house, at 928-862-4444, or Cowboy Club. For Christmas Day, either book lunch at Page Springs Cellars or cook at the house. Shop by Thursday Dec 24.',
+    action: 'For Dec 24, book Cowboy Club, which is open, or phone Mariposa (928-862-4444), a few minutes from the house, whose plans are not posted. For Dec 25, either book lunch at Page Springs Cellars or cook at the house. Shop by Thursday Dec 24.',
   },
   {
     title: 'Dec 26 is the longest drive: Sedona to Ajo',
@@ -289,7 +289,7 @@ export const issues: ReviewItem[] = [
   },
   {
     title: 'Kartchner Caverns must be booked now, and must come before the Queen Mine',
-    found: 'On Nov 29 the Rotunda and Throne Room tours on Dec 31 had 10 to 20 seats each, and the Big Room tour was sold out from Dec 27 to 31. The cave bars clothes and shoes worn in any other cave or mine.',
+    found: 'On Nov 29 the Rotunda and Throne Room tours on Dec 31 had 10 to 20 seats each, and the Big Room tour had no room for six from Dec 27 to 31. The cave bars clothes and shoes worn in any other cave or mine.',
     action: 'Book six seats on the 9:00 tour for Thu Dec 31 today ($180). The Queen Mine follows on Jan 1.',
   },
   {
@@ -314,7 +314,7 @@ export const issues: ReviewItem[] = [
   },
   {
     title: 'A federal shutdown after Dec 11',
-    found: 'Federal funding runs out on Dec 11. In a shutdown, Montezuma Castle, Tuzigoot and Tumacácori close behind their gates and the Organ Pipe visitor center closes, though its roads stay open. In the last shutdown the FAA cut flights at Phoenix, Boston, Dallas and Houston after a few weeks.',
+    found: 'Federal funding runs out on Dec 11. In the October 2025 shutdown the gated park sites closed outright, so expect the same at Montezuma Castle, Tuzigoot and Tumacácori, and a closed visitor center at Organ Pipe with its roads left open. In that shutdown the FAA also cut flights at Phoenix, Boston, Dallas and Houston after a few weeks.',
     action: 'Nothing to do before Dec 11. If funding lapses, swap in the state and private sights listed under each stop, and watch your Jan 2 flights.',
   },
 ];
@@ -352,8 +352,8 @@ export const opportunities: ReviewItem[] = [
   },
   {
     title: 'The raptor flight fits the drive into Tucson',
-    found: 'The Arizona-Sonora Desert Museum flies its hawks and owls once a day at 10:30, Thursday to Monday only. Monday Dec 28 is the one raptor day in your Tucson stay, and the museum is on the road in from Ajo.',
-    action: 'Leave Ajo by 7:15 and reach the museum by 9:45.',
+    found: 'The Arizona-Sonora Desert Museum flies its hawks and owls once a day at 10:30, Thursday to Monday only. Monday Dec 28 is the raptor day that fits your stay (the other, Thursday, is the morning of the cave tour), and the museum is on the road in from Ajo.',
+    action: 'Leave Ajo by 7:00 and reach the museum by 9:45.',
   },
   {
     title: 'Two bookings you can still undo',
@@ -372,17 +372,17 @@ export const opportunities: ReviewItem[] = [
   },
   {
     title: 'A moonless New Year’s midnight',
-    found: 'On Dec 31 the moon does not rise until 1:00 am, and the Bisbee house has a private hot tub.',
+    found: 'On New Year’s Eve the moon does not rise until about 2:00 am, and the Bisbee house has a private hot tub.',
     action: 'Come back from the street party for the countdown.',
   },
   {
     title: 'The Big Room at Kartchner has seats on Jan 1',
-    found: 'The cave’s larger tour is sold out through Dec 31 but had seats for six on Jan 1 at 11:45, 1:45 and 2:45, an hour from Bisbee.',
+    found: 'The cave’s larger tour has no room for six through Dec 31 but had seats on Jan 1 at 11:45, 1:45 and 2:45, an hour from Bisbee.',
     action: 'Only if the cave is the highlight for you: it replaces the cranes, and the Queen Mine moves to 3:30.',
   },
   {
     title: 'Use the houses',
-    found: 'Sedona has a hot tub, a fire pit, a full kitchen and a washer and dryer. Both Tucson replacements have a hot tub and games. Bisbee has a grand piano and a hot tub.',
+    found: 'Sedona has a hot tub, a fire pit, a full kitchen and a washer and dryer. The Tucson replacements all have a hot tub. Bisbee has a grand piano and a hot tub.',
     action: 'Do the laundry on Christmas Day, and keep one evening free at each house.',
   },
 ];
@@ -417,7 +417,7 @@ export const decisions: Decision[] = [
   },
   {
     title: 'Six travelers or seven?',
-    options: 'Your listing links were searched for seven adults, and this page plans for six. A seventh person rules out a minivan, uses a sofa bed in the Sedona and Bisbee houses, and adds a seat to every booking here (Kartchner, the jeep tour, the dinners). Restaurant picks also assume no dietary rules; vegetarian and vegan choices are listed at each stop.',
+    options: 'Your listing links were searched for seven adults, and this page plans for six. A seventh person rules out a minivan, uses a sofa bed in the Sedona and Bisbee houses, and adds a seat to every booking here (Kartchner, the jeep tour, the dinners). Restaurant picks also assume no dietary rules; vegetarian and vegan choices are listed for Sedona and Tucson.',
     suggest: 'Settle the head count before you book the tours and tables.',
   },
 ];
@@ -451,29 +451,29 @@ export const guides: Guide[] = [
       { name: 'Cathedral Rock', text: 'Short and steep: about 1.2 miles round trip with 670 ft of climb, “more of a rock climb than a hike” in the Forest Service’s words. Only when the rock is dry. On Dec 23, 24 and 26 the lot is closed and you ride the free Route 15 shuttle from 1294 State Route 179 (every 15 minutes, 7:00 to 5:30). On Dec 25 there is no shuttle and the lot is open to cars: be there before 8:30.', url: 'https://sedonashuttle.com/routes/route-15/' },
       { name: 'Fay Canyon and Doe Mountain', text: 'Two short walks 15 minutes west of the house on paved Boynton Pass Road. Fay Canyon is flat, 2.1 miles round trip. Doe Mountain climbs 540 ft in 0.7 miles to a mesa with a view in every direction; its north-side switchbacks hold ice after a storm.', url: trail('fay-canyon-trail-no-53-red-rock') },
       { name: 'Devil’s Bridge', text: 'The natural arch everyone photographs: 4 miles round trip from the Mescal trailhead. The last rock staircase is shaded and ices over, so go on a dry day and start early.', url: trail('devils-bridge-trail-no-120') },
-      { name: 'Airport Mesa', text: 'The classic sunset view over West Sedona, five minutes from the house. The overlook lot is small and a fee of about $3 is reported; the full loop trail is 3.5 miles with no shade.', url: trail('airport-loop-trails-trail-no-210'), confirm: true },
+      { name: 'Airport Mesa', text: 'The classic sunset view over West Sedona, about ten minutes from the house. The overlook lot is small and a fee of about $3 is reported; the full loop trail is 3.5 miles with no shade.', url: trail('airport-loop-trails-trail-no-210'), confirm: true },
       { name: 'Chapel of the Holy Cross', text: 'A chapel built into the red rock in 1956. Open daily 9 to 5, with the last car admitted at 4:30; free. Listings say it closes on Christmas Day, and hours for Dec 24 are not posted: call 928-282-4069.', url: 'https://visitsedona.com/sedona-secret-7/spiritual/chapel-of-the-holy-cross/', confirm: true },
       { name: 'Tlaquepaque', text: 'An arts and crafts village built like a Mexican plaza, with galleries and several restaurants. Monday to Thursday 10 to 5, Friday to Sunday 10 to 6; closed on Christmas Day.', url: 'https://tlaq.com/hours' },
       { name: 'Baldwin Trail', text: 'An easy 1.6 miles each way under Cathedral Rock from the lowest trailhead in town, mostly in sun. It stands in for Red Rock Crossing, which is closed.', url: trail('baldwin-trail-no-191') },
-      { name: 'Montezuma Castle and Montezuma Well', text: 'A five-story cliff dwelling above Beaver Creek, seen from a short paved loop, 35 minutes south; the Well is a sinkhole lake 11 miles away, free. 9:00 to 4:45, closed Dec 25. $10 per adult, good for seven days and also valid at Tuzigoot.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
-      { name: 'Tuzigoot National Monument', text: 'A hilltop pueblo with a small museum above the Verde River at Clarkdale. 9:00 to 4:45, closed Dec 25. The Montezuma Castle ticket covers it.', url: 'https://www.nps.gov/tuzi/planyourvisit/hours.htm' },
+      { name: 'Montezuma Castle and Montezuma Well', text: 'A five-story cliff dwelling above Beaver Creek, seen from a short paved loop, 35 minutes south; the Well is a sinkhole lake 11 miles away, free. 9:00 to 4:45, closed Dec 25; the park says it may close early on Dec 24. $10 per adult, good for seven days and also valid at Tuzigoot.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
+      { name: 'Tuzigoot National Monument', text: 'A hilltop pueblo with a small museum above the Verde River at Clarkdale. 9:00 to 4:45, closed Dec 25, and it may close early on Dec 24: go before lunch. The Montezuma Castle ticket covers it.', url: 'https://www.nps.gov/tuzi/planyourvisit/hours.htm' },
       { name: 'Jerome', text: 'A copper town stacked on a steep hillside at 5,000 ft, 45 minutes away and about 9 °F colder than Sedona. The state historic park in the Douglas Mansion is $10 (9:00 to 4:30; 10 to 2 on Dec 24; closed Dec 25). The Gold King Mine ghost town is listed Wednesday to Monday 10 to 5, $12.', url: 'https://azstateparks.com/jerome', confirm: true },
       { name: 'Old Town Cottonwood and the Arizona Copper Art Museum', text: 'Tasting rooms and shops on one street. The copper museum in Clarkdale is the best indoor hour in the valley: daily 10 to 4:30, $11, closed on Christmas Day and New Year’s Day.', url: 'https://www.arizonacopperartmuseum.com/' },
-      { name: 'Slide Rock State Park', text: 'The one creek-side park still open: red-rock chutes on Oak Creek, to look at in December, not to swim in. 9 to 5, closing at 2 on Dec 24, closed Dec 25; $30 for a car of six. State Route 89A is closed 3 miles beyond it.', url: 'https://azstateparks.com/slide-rock' },
+      { name: 'Slide Rock State Park', text: 'The one creek-side park still open: red-rock chutes on Oak Creek, to look at in December, not to swim in. 9 to 5, closing at 2 on Dec 24, closed Dec 25; $30 for a car of six. State Route 89A is closed farther up the canyon, from milepost 387.', url: 'https://azstateparks.com/slide-rock' },
       { name: 'Out of Africa Wildlife Park', text: 'A safari tour and predator shows at Camp Verde, 35 minutes south. 9:30 to 5, with admissions closing at 4; $42.95 for ages 13 and up. Closed only on Thanksgiving and Christmas Day.', url: 'https://outofafricapark.com/visit/' },
-      { name: 'Closed this winter', text: 'Crescent Moon (Red Rock Crossing), Red Rock State Park, Grasshopper Point, Call of the Canyon and the West Fork Trail, all after the Nov 1 flood and with no reopening dates. State Route 89A to Flagstaff is cut at the switchbacks. The Verde Canyon Railroad runs only its one-hour Santa train until Dec 24; its first scenic trains are on Dec 26 at 9:30 and 3:30.', url: 'https://www.fs.usda.gov/r03/coconino/alerts/red-rock-ranger-district-affected-severe-flooding-many-closures-effect' },
+      { name: 'Closed this winter', text: 'Crescent Moon (Red Rock Crossing), Red Rock State Park, Grasshopper Point and Call of the Canyon, all after the Nov 1 flood and with no reopening dates. The West Fork Trail is closed by Forest Service order through Feb 28, 2027. State Route 89A to Flagstaff is cut at the switchbacks. The Verde Canyon Railroad runs only its one-hour Santa train until Dec 24; its first scenic trains are on Dec 26 at 9:30 and 3:30.', url: 'https://www.fs.usda.gov/r03/coconino/alerts/red-rock-ranger-district-affected-severe-flooding-many-closures-effect' },
     ],
     eat: [
       { name: 'Christmas Eve dinner', text: 'Open on Dec 24 with ordinary evening service, as far as posted: Cowboy Club, Mesa Grill, Creekside, René and Picazzo’s (walk-in only). Mariposa and Cucina Rustica opened on Dec 24 and 25 in an earlier season; their 2026 plans are not posted. Book in the first week of December.', url: 'https://visitsedona.com/dining-drinks/holiday-dining/', confirm: true },
       { name: 'Christmas Day', text: 'Confirmed open: Page Springs Cellars in Cornville, 25 minutes away, 11 to 4 (phone for a table of six), and the Asylum in Jerome. Cress on Oak Creek advertises a Christmas dinner with no date or price yet ($225 a person in 2023). Closed: Elote, Hideaway House, Cowboy Club and Red Rock Cafe. The sure plan is to cook.', url: 'https://pagespringscellars.com/' },
       { name: 'Elote Cafe', text: 'Sedona’s best-known table: modern Mexican, dinner only, reservations required and released 60 days ahead. Closed Sunday, Monday, Dec 24 and Dec 25, so your nights are Dec 22 and 23. Look for a cancellation on OpenTable, or phone for takeout from 3 pm at 928-203-0105.', url: 'https://elotecafe.com/reservations' },
-      { name: 'Mariposa', text: 'A Latin grill with a wall of windows, three minutes from the house in West Sedona. Lunch 11 to 2 and dinner from 4:30; reservations suggested at 928-862-4444.', confirm: true },
+      { name: 'Mariposa', text: 'A Latin grill with a wall of windows, a few minutes from the house in West Sedona. Lunch 11 to 2 and dinner from 4:30, by a listing; reservations suggested at 928-862-4444.', confirm: true },
       { name: 'Mesa Grill', text: 'At the airport on the mesa, with runway and red-rock views: breakfast, lunch and dinner, daily from 7:30 am. Reserve on OpenTable. It pairs with the Dec 23 moonrise.', url: 'https://mesagrillsedona.com/' },
       { name: 'The Hudson and Hideaway House', text: 'Both on State Route 179 with deck views. The Hudson: American, daily 11:30 to 9. Hideaway House: pizza and pasta, from 11, closed Dec 24 and 25.', url: 'https://www.thehudsonsedona.com/' },
       { name: 'Cowboy Club', text: 'Steaks, bison, elk and cactus fries in Uptown. Daily 11 to 9, closed only on Dec 25. Mostly walk-in; phone 928-282-4200 for the 5:00 or 6:30 slots.', url: 'https://www.cowboyclub.com/' },
       { name: 'Breakfast and bakeries', text: 'Coffee Pot (West Sedona, 101 omelettes, daily 6 to 2, waitlist only), Rascal (a modern diner, daily 7 am to 10 pm), Creekside (daily from 7:30), Miley’s Cafe in the Village of Oak Creek (6:30 to 3), and Layla’s Bakery for pastries and December stollen (Tuesday to Saturday 8 to 3).', url: 'https://www.coffeepotsedona.com/' },
       { name: 'Indian Gardens Cafe & Market', text: 'In lower Oak Creek Canyon on the way to Slide Rock, with a garden: breakfast and lunch plates daily 8 to 4, kitchen to 3.', url: 'https://www.indiangardens.com/' },
-      { name: 'Vegetarian and vegan', text: 'ChocolaTree (organic vegetarian; asks parties of six to reserve), Local Juicery (bowls and juices, daily 8 to 5) and Picazzo’s (pizza and pasta with vegan and gluten-free menus; no reservations).', url: 'https://chocolatree.com/' },
+      { name: 'Vegetarian and vegan', text: 'ChocolaTree (organic vegetarian; asks parties of six to reserve; closes at 4 on Tuesday and Wednesday), Local Juicery (bowls and juices, daily 8 to 5) and Picazzo’s (pizza and pasta with vegan and gluten-free menus; no reservations).', url: 'https://chocolatree.com/' },
       { name: 'Tamales and casual Mexican', text: 'Tamaliza sells tamales by the plate or the dozen, Tuesday to Sunday 9 to 4: an Arizona Christmas Eve dinner that needs no booking. Tortas de Fuego is the quick taco stop, daily 8 am to 9 pm. Hours for both come from listings.', confirm: true },
       { name: 'In the Verde Valley', text: 'Page Springs Cellars (a winery bistro on Oak Creek: Sunday to Wednesday 11 to 6, Thursday to Saturday 11 to 8), Merkin Hilltop Trattoria in Cottonwood, and the Asylum and the Haunted Hamburger in Jerome.', url: 'https://asylumrestaurant.com/' },
       { name: 'Groceries, three to five minutes from the house', text: 'Safeway (6 am to 10 pm), Whole Foods (7 am to 9 pm), Natural Grocers and Bashas’, all on the West Sedona strip. Shop by Thursday Dec 24: every large chain closed on Christmas Day last year.', url: 'https://local.safeway.com/safeway/az/sedona/2300-w-hwy-89a.html' },
@@ -486,11 +486,10 @@ export const guides: Guide[] = [
       { name: 'Full-moon meditation and sound bath', text: 'Tue Dec 22, 5:30 to 6:30 pm, at The Lodge at Sedona. No price listed; hello@meditatesedona.com.', url: visitSedonaEvents },
       { name: 'Christmas Day at the Amitabha Stupa', text: 'A guided meditation at the stupa, two minutes from the house, 3:30 to 5:00 pm on Dec 25. Preregister by email through the Visit Sedona listing.', url: visitSedonaEvents },
       { name: 'Magical Christmas Journey', text: 'The Verde Canyon Railroad’s one-hour Santa train from Clarkdale, evenings through Dec 24: $60, ages 2 to 10 $40 ($70 and $50 on Dec 24). It is aimed at small children.', url: 'https://verdecanyonrr.com/magical-christmas-journey/' },
-      { name: 'Oak Creek Arts and Crafts Show', text: 'Sat Dec 26, 10 to 5, at Bell Rock Plaza in the Village of Oak Creek, on your way out of town.', url: visitSedonaEvents },
       { name: 'Tlaquepaque lights', text: 'The tree was lit on Dec 4 and the luminaria evening is on Dec 19, before you arrive. How long the lights stay up is not stated.', url: 'https://tlaq.com/events/holiday-magic-2026/', confirm: true },
     ],
     special: [
-      { name: 'Jeep tour on Christmas Day', text: 'A Day in the West runs two-hour tours on Dec 25 at 10:30 and 1:00, and at 8:00, 10:30, 1:00 and 3:30 on the other days. $104.95 a person, ages 3 and up. Book now: it is the one organized activity open on Friday.', url: 'https://www.adayinthewest.com/' },
+      { name: 'Jeep tour on Christmas Day', text: 'A Day in the West runs two-hour tours on Dec 25 at 10:30 and 1:00, and at 8:00, 10:30, 1:00 and 3:30 on the other days. $104.95 a person, ages 3 and up. Book now: it is the one tour confirmed for Friday.', url: 'https://www.adayinthewest.com/' },
       { name: 'Pink Jeep: Broken Arrow', text: 'The famous slickrock route. Resellers quote about $97; its Christmas schedule and age limits could not be read from its site, so phone.', url: 'https://www.pinkadventuretours.com/', confirm: true },
       { name: 'Stargazing with telescopes', text: 'Evening Sky Tours in the Village of Oak Creek, at 7:30 and 9:00 pm: $117, ages 12 and under $76, refunded if clouds win. The operator advises against the nights just before a full moon, which rules out Dec 22 and 23, and the moon is still bright on Dec 24 and 25. For stars, wait for Organ Pipe.', url: 'https://eveningskytours.com/' },
       { name: 'Hot-air balloon at sunrise', text: 'Red Rock Balloons flies daily, weather permitting: three to four hours in all, $375 a person, minimum height 48 inches. It is cold at dawn.', url: 'https://www.redrockballoons.com/balloon-rides/' },
@@ -518,9 +517,9 @@ export const guides: Guide[] = [
     intro: 'Phoenix to Sedona is two hours up I-17. Sedona to Ajo is the longest day of the trip, about 240 miles and 4 to 4½ hours of driving, with room for one real stop.',
     todo: [
       { name: 'Musical Instrument Museum, Phoenix', text: 'Instruments from every country, heard through headphones as you walk, plus a room where you can play them. Daily 9 to 5; $24, ages 13 to 19 $15, ages 4 to 12 $10; parking free. Allow three hours. It is 9 miles east of I-17 on Loop 101, and busiest from 11 to 2.', url: 'https://mim.org/plan-your-visit/' },
-      { name: 'Montezuma Castle', text: 'At I-17 exit 289, 30 minutes into the Dec 26 drive, if you did not see it on Dec 24. It opens at 9:00, and 45 minutes is enough.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
+      { name: 'Montezuma Castle', text: 'At I-17 exit 289, 35 minutes into the Dec 26 drive, if you did not see it on Dec 24. It opens at 9:00, and 45 minutes is enough.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
       { name: 'Arcosanti', text: 'Paolo Soleri’s experimental desert town at exit 263. Tours run Thursday to Monday at 9, 11 and 2 ($25; ages 13 to 17 $13), so there are none on Tue Dec 22, and Dec 26 is not confirmed. Its café is closed.', url: 'https://arcosanti.org/visit/tours/', confirm: true },
-      { name: 'I-17', text: 'The widening is finished. Two reversible flex lanes run northbound Monday to Saturday, which helps on Dec 22, and southbound on Sundays, so on Sat Dec 26 southbound traffic has two regular lanes for 8 miles below Sunset Point. Flex-lane traffic cannot exit at the Sunset Point rest area. Winter storms have closed I-17 north of the Sedona exit; no closure south of it was found.', url: 'https://www.az511.gov/' },
+      { name: 'I-17', text: 'The widening is finished. Two reversible flex lanes normally run northbound Monday to Saturday, which helps on Dec 22, and southbound on Sundays, so on Sat Dec 26 southbound traffic has two regular lanes for 8 miles below Sunset Point. Flex-lane traffic cannot exit at the Sunset Point rest area. Winter storms have closed I-17 north of the Sedona exit; no closure south of it was found.', url: 'https://www.az511.gov/' },
       { name: 'Gila Bend and State Route 85', text: 'Gila Bend has the last fuel before Ajo, 42 miles on. South of it the road has a one-lane work zone with alternating traffic and is open range: be in Ajo before the 5:34 pm sunset.' },
     ],
     eat: [
@@ -536,7 +535,7 @@ export const guides: Guide[] = [
     special: [
       { name: 'Dec 26 with the museum', text: 'Leave Sedona at 8:00. Museum 10:00 to 1:15 with lunch. Loop 101 and I-10 to the Buckeye Safeway by 2:15. Gila Bend at 3:45. Ajo at 4:45.' },
       { name: 'Dec 26 with the monuments', text: 'Leave at 8:30. Montezuma Castle 9:10 to 9:50. Arcosanti’s 11:00 tour. Rock Springs at 1:00. Buckeye at 3:00. Ajo at 5:15, which is tight: drop one stop for margin.' },
-      { name: 'Dec 22, the simple way', text: 'Car by 1:45, pie at Rock Springs, Sedona by 5, then Safeway (open to 10 pm) or Whole Foods (to 9 pm) after you have seen the house.' },
+      { name: 'Dec 22, the simple way', text: 'Land by noon, car by 12:45, pie at Rock Springs, Sedona by 4, then Safeway (open to 10 pm) or Whole Foods (to 9 pm) after you have seen the house.' },
     ],
   },
   {
@@ -558,23 +557,23 @@ export const guides: Guide[] = [
     eat: [
       { name: 'Bring from Buckeye', text: 'A Saturday dinner that needs no restaurant, Sunday’s picnic lunch (there is no food inside the monument), a backup Sunday dinner, two breakfasts, snacks, ice, and at least six gallons of water.' },
       { name: 'Olsens Marketplace IGA', text: 'The only full grocery: Monday to Saturday 7 am to 6 pm, Sunday 8 to 5. You can top up on Saturday before 6 or on Sunday.', url: 'https://olsensiga.com/locations/ajo/' },
-      { name: 'Olsens Patio Cafe', text: 'Breakfast and burgers inside the grocery: Monday to Saturday 7 to 5:30, Sunday 8 to 4, grill from 10. The safe breakfast on both mornings.', url: 'https://olsensiga.com/patio-cafe/' },
+      { name: 'Olsens Patio Cafe', text: 'Breakfast and burgers inside the grocery: Monday to Saturday 7 to 5:30, Sunday 8 to 4, grill from 10. The safe breakfast on Sunday; on Monday you leave as it opens.', url: 'https://olsensiga.com/patio-cafe/' },
       { name: 'Agave Grill', text: 'The sit-down dinner in town, listed daily 5 to 7:30 pm. Phone 520-387-4235 for a table of six on both nights.', confirm: true },
-      { name: 'Ajo Pie', text: 'Pizza, listed Friday to Sunday 2 to 8 pm: 520-251-9520. It fits both of your evenings if the listing holds.', confirm: true },
-      { name: 'Granny’s Kitchen, Why', text: 'Eleven miles south, on the way to the monument and to Tucson: listed Sunday 7 to 2 and Monday 7 to 3, closed Saturday.', confirm: true },
-      { name: 'Coffee', text: 'Curley Coffee Roasters (Wednesday to Sunday 7 to 2, from an old page) and Oasis Coffee on the Plaza (listed Monday to Saturday 7:30 to 4, closed Sunday).', url: 'https://www.curleycoffee.com/pages/menu', confirm: true },
+      { name: 'Ajo Pie', text: 'Pizza, listed Friday to Sunday 2 to 8 pm, which fits both of your evenings. One listing marks it temporarily closed, so phone first: 520-251-9520.', confirm: true },
+      { name: 'Granny’s Kitchen, Why', text: 'Eleven miles south, on the way to the monument: listed Sunday 7 to 2, closed Saturday. It also opens at 7 on Monday, but a sit-down stop then costs you the raptor flight.', confirm: true },
+      { name: 'Coffee', text: 'Curley Coffee Roasters, Wednesday to Sunday 7 to 2 by an old page of its own, is the Sunday choice. Oasis Coffee on the Plaza is listed as closed on Sunday and opens on Monday after you leave.', url: 'https://www.curleycoffee.com/pages/menu', confirm: true },
       { name: 'Sonoran Desert Inn kitchen', text: 'The inn sells house-made frozen meals and makes breakfast if you order by 8:00 pm the evening before. Ask at check-in.', url: 'https://www.sonorancc.com/kitchen' },
     ],
     events: [
       { name: 'Ranger Patio Talks', text: 'Sun Dec 27 at 11:00 and at 2:00 on the visitor center patio: free, no sign-up, 45 minutes to an hour, and the topic changes each day. Programs can be cancelled for staffing or weather: 520-387-6849.', url: 'https://www.nps.gov/orpi/planyourvisit/calendar.htm' },
       { name: 'Dark sky on Dec 27', text: 'Sunset at 5:34 pm, full dark at 7:02, and a 77 percent moon that does not rise until 10:04. On Sat Dec 26 the sky is dark from 7:02 until moonrise at 8:55.' },
-      { name: 'Ranger evening program', text: 'Twin Peaks Campground amphitheater, Thursday to Saturday at 6 pm. One is listed for Sat Dec 26, but you reach Ajo at about 5 and the monument is 40 minutes farther. There is none on Sunday.', url: 'https://www.nps.gov/orpi/planyourvisit/calendar.htm' },
+      { name: 'Ranger evening program', text: 'Twin Peaks Campground amphitheater, Thursday to Saturday at 6 pm. One is listed for Sat Dec 26, but you reach Ajo at about 4:45 and the monument is 45 minutes farther. There is none on Sunday.', url: 'https://www.nps.gov/orpi/planyourvisit/calendar.htm' },
       { name: 'Saturday market on the Plaza', text: 'Saturdays 9 to noon from October to March. You arrive too late for it on Dec 26.', confirm: true },
     ],
     special: [
-      { name: 'Stargazing', text: 'Stay at the Desert View Trail or the campground picnic area after sunset on Dec 27, with a red light and warm layers, or walk to the edge of Ajo after dinner. Drive back slowly: State Route 85 is open range.' },
+      { name: 'Stargazing', text: 'Stay at the Desert View Trail or the campground picnic area after sunset on Dec 27, with a red light and warm layers, or walk to the edge of Ajo after dinner. The park’s Nov 29 alert reports feral dogs near the campground and the visitor center: keep the group together. Drive back slowly: State Route 85 is open range.', url: 'https://www.nps.gov/orpi/planyourvisit/conditions.htm' },
       { name: 'Kitt Peak National Observatory', text: 'Twelve miles off State Route 86 on Dec 28. Telescope tours at 10:00, 11:30 and 1:30 ($24.95; ages 8 to 16 $17.95). The summit is about 28 to 44 °F, and the stop takes the place of the raptor flight: choose one. Book online or call 520-318-8739.', url: 'https://kpno.noirlab.edu/tours-programs/daytime-tours/', confirm: true },
-      { name: 'Ajo Historical Society Museum and the mine lookout', text: 'The museum, in an old mission church, is listed as open Thursday to Sunday 12 to 4. The New Cornelia lookout gives a view into the open pit at any hour.', url: 'https://www.ajomuseum.com/visitors', confirm: true },
+      { name: 'The New Cornelia mine lookout', text: 'A view into the open pit at any hour, a short drive from the plaza. The Historical Society Museum near it is listed as open Thursday to Sunday 12 to 4, hours when you are on the road or in the monument.', url: 'https://www.ajomuseum.com/visitors', confirm: true },
     ],
     house: {
       title: 'At the inn',
@@ -593,7 +592,7 @@ export const guides: Guide[] = [
     todo: [
       { name: 'Arizona-Sonora Desert Museum', text: 'Open every day, 8:30 to 5; $29.95 for ages 13 and up. Raptor Free Flight at 10:30, Thursday to Monday, weather permitting: Mon Dec 28 is your day. Allow 3 to 4 hours. Reconfirm the flight at 520-883-2702.', url: 'https://www.desertmuseum.org/visit/', confirm: true },
       { name: 'Mission San Xavier del Bac', text: 'Church and museum open 9 to 4 daily, free. Docent tours of the grounds: Mon Dec 28 at 11:30 and 12:30; Dec 29 to 31 at 9:30, 10:30, 11:30 and 12:30.', url: 'https://www.patronatosanxavier.org/visit/' },
-      { name: 'Sabino Canyon Crawler', text: 'An open-air shuttle up the canyon, hourly 9 to 4. $15, ages 3 to 12 $8, plus $8 parking (free with the America the Beautiful pass). Reserve a time online.', url: 'https://www.sabinocanyoncrawler.com/' },
+      { name: 'Sabino Canyon Crawler', text: 'An open-air shuttle up the canyon, hourly 9 to 4. $15, ages 3 to 12 $8, plus $8 parking (normally covered by the America the Beautiful pass). Reserve a time online.', url: 'https://www.sabinocanyoncrawler.com/' },
       { name: 'Pima Air & Space Museum', text: 'A very large aircraft collection with indoor hangars for a cold day, on the southeast side near I-10. $22.50 for ages 13 and up; tram $10. Its site shows two closing times (5 and 3), so go in the morning.', url: 'https://pimaair.org/' },
       { name: 'Gates Pass', text: 'The classic overlook in the Tucson Mountains, on the road from the Desert Museum toward town.' },
       { name: 'DeGrazia Gallery in the Sun', text: 'An adobe gallery and chapel in the foothills, 10 to 4, $10. It pairs with Sabino Canyon.', url: 'https://degrazia.org/visit/' },
@@ -601,7 +600,7 @@ export const guides: Guide[] = [
       { name: 'Tucson Jewish Museum & Holocaust Center', text: 'In the first synagogue building in Arizona, in Barrio Viejo. Wednesday to Sunday 1 to 5, free: Wed Dec 30 fits.', url: 'https://www.tjmhc.org/visit' },
       { name: 'Colossal Cave', text: 'A dry cave at 70 °F near I-10, southeast of town. The 40-minute Classic tour is $24; the 1½-hour Ladder Tour is $60, for ages 12 and up. Reserve online.', url: 'https://colossalcave.com/tours/' },
       { name: 'Flandrau Science Center and Planetarium', text: 'Shows at 11:00, 12:30, 2:00 and 3:30, Tuesday to Sunday. $27, ages 3 to 15 $19.', url: 'https://flandrau.org/explore/planetarium-shows-times' },
-      { name: 'Not worth planning around', text: 'Old Tucson no longer sells daytime admission. The Gaslight Theatre is sold out online for every show from Dec 26 to Jan 3 (box office 520-886-9428 for returns). Mount Lemmon runs 25 to 30 °F colder than town.' },
+      { name: 'Not worth planning around', text: 'Old Tucson no longer sells daytime admission. The Gaslight Theatre is sold out online for every show from Dec 26 to Jan 3 (box office 520-886-9428 for returns). Mount Lemmon usually runs 25 to 30 °F colder than town.' },
     ],
     eat: [
       { name: 'Tito & Pep', text: 'Mesquite-fired modern Tucson cooking with good vegetable plates, daily 5 to 9. Books on OpenTable. A sound choice for Monday, when much else is shut.', url: 'https://www.titoandpep.com/' },
@@ -614,7 +613,7 @@ export const guides: Guide[] = [
       { name: 'Mi Nidito', text: 'South Tucson’s best-known Sonoran plates. No reservations, expect a wait; closed Monday and Tuesday. Holiday hours unknown: 520-622-5081.', confirm: true },
       { name: 'Tohono O’odham cooking', text: 'Café Santa Rosa (red chile fry-bread tacos; closed Mondays) and La Indita (closed Tuesdays).', url: 'https://www.cafesantarosa.net/' },
       { name: 'Tumerico', text: 'Vegetarian and vegan Latin cooking from a daily board. Closed Mondays.', url: 'https://www.tumerico.com/' },
-      { name: 'Breakfast and brunch', text: 'Prep & Pastry (7 to 3), Baja Café, 5 Points (closed Tuesday and Wednesday), and Teresa’s Mosaic (7 to 9 daily, takes reservations of any size, near I-10).', url: 'https://www.prepandpastry.com/locations' },
+      { name: 'Breakfast and brunch', text: 'Prep & Pastry (7 to 3), Baja Café, and Teresa’s Mosaic (7 to 9 daily, takes reservations of any size, near I-10). 5 Points is closed on Tuesday and Wednesday, your two mornings.', url: 'https://www.prepandpastry.com/locations' },
       { name: 'Bread, coffee, and tamales for the house', text: 'Barrio Bread (heritage-grain loaves, 9 to 1), Exo Roast Co. (mesquite latte), and La Mesa Tortillas for tamales and tortillas (closed Sunday and Monday, so Dec 29 and 30).', url: 'https://www.lamesatortillas.com/tamales-and-masa' },
     ],
     events: [
@@ -663,7 +662,7 @@ export const guides: Guide[] = [
       { name: 'Nothing dated for your day', text: 'Tubac’s Luminaria Nights was Dec 4 and 5. The arts center’s exhibitions run to Jan 3.', url: 'https://www.tubacpresidio.org/' },
     ],
     special: [
-      { name: 'Start with a docent tour at San Xavier', text: 'The mission is at I-19 exit 92. Tuesday tours are at 9:30, 10:30, 11:30 and 12:30; take the 9:30 and book the Titan tour for 11:00.', url: 'https://www.patronatosanxavier.org/visit/' },
+      { name: 'Start with a docent tour at San Xavier', text: 'The mission is at I-19 exit 92. Tuesday tours are at 9:30, 10:30, 11:30 and 12:30 and last an hour or more; take the 9:30 and book the Titan tour for 11:30.', url: 'https://www.patronatosanxavier.org/visit/' },
       { name: 'Pima Air & Space combination', text: 'The Titan Missile Museum and Pima Air & Space are sister museums. If the missile tour is the hit of the day, give the air museum Wednesday morning.', url: 'https://pimaair.org/' },
     ],
   },
@@ -699,10 +698,10 @@ export const guides: Guide[] = [
       { name: 'A Royale Masquerade', text: 'Bisbee Royale, 94 Main Street: doors at 6, jazz from 8:00 to 9:30, the Times Square ball drop on screen at 9:30 to 10:00, then a dance party to midnight. Masks and formal dress. The price is not shown ($55 on one listing); ask at 520-353-4369 whether minors are admitted.', url: 'https://www.eventbrite.com/e/a-royale-masquerade-swing-into-the-new-year-with-feliz-tickets-2004676182426', confirm: true },
       { name: 'Old Bisbee Ghost Tour', text: 'Nightly at 7 pm, 1¾ hours, $20, ages 6 and up. Outdoors and cold, with many stairs. Dec 31 and Jan 1 are not confirmed: 520-432-3308.', url: 'https://www.oldbisbeeghosttour.com/old-bisbee-ghost-tour', confirm: true },
       { name: 'New Year’s Day', text: 'The Bisbee Rhythm Revue plays blues at the Bisbee Grand at 2 pm ($5 suggested). Last year a costume parade left Walsh Avenue at noon; it is not announced yet. Kartchner’s guided First Day Hike is at 10 am.', url: 'https://www.bisbeegrandhotel.com/events' },
-      { name: 'A moonless midnight', text: 'On Dec 31 the sun sets at 5:28, the sky is dark by 6:54, and the moon rises at 1:00 am. On Jan 1 it rises at about 2:00 am.' },
+      { name: 'A moonless midnight', text: 'On Dec 31 the sun sets at 5:28, the sky is dark by 6:54, and the moon does not rise until about 2:00 am. On the night of Jan 1 it rises at about 3:00 am.' },
     ],
     special: [
-      { name: 'The Big Room at Kartchner', text: 'The larger of the two cave tours, sold out through Dec 31, had seats for six on Jan 1 at 11:45, 1:45 and 2:45. It is an hour from Bisbee.', url: 'https://azstateparks.com/reserve/kartchner/tours/' },
+      { name: 'The Big Room at Kartchner', text: 'The larger of the two cave tours has no room for six through Dec 31 but had seats on Jan 1 at 11:45, 1:45 and 2:45. It is an hour from Bisbee, and it has to come before the Queen Mine, not after it.', url: 'https://azstateparks.com/reserve/kartchner/tours/' },
       { name: 'Lavender Jeep Tours', text: 'Jeep tours of Bisbee and the pit from the Copper Queen lobby: $55 for an hour to $85 for two, by appointment at 520-432-5369. Holiday operation is not stated.', url: 'https://lavenderjeeptours.com/tour-details/', confirm: true },
       { name: 'Good Enough Mine Tour, Tombstone', text: 'A silver mine under the town, with tours from 10 to 4. Going after Kartchner, as you are, raises no problem with the cave’s clothing rule.', url: 'http://goodenoughsilvermine.com', confirm: true },
       { name: 'Airbnb Experiences', text: 'Three are listed around Bisbee: “Ride Through Old Bisbee’s Hidden Gems” ($44, 1½ hours, rated 5.0 from 17), “Explore a backyard alpaca ranch” in Hereford ($12, 1 hour, rated 4.94 from 140), and a 2½-hour horseback ride near Sierra Vista ($190). Dates were not checked.', url: 'https://www.airbnb.com/s/Bisbee--AZ/experiences', confirm: true },
@@ -710,7 +709,7 @@ export const guides: Guide[] = [
     house: {
       title: 'At the house',
       items: [
-        { name: 'Hot tub at midnight', text: 'A private hot tub and a barbecue patio. On New Year’s Eve the moon does not rise until 1:00 am.' },
+        { name: 'Hot tub at midnight', text: 'A private hot tub and a barbecue patio. On New Year’s Eve the moon does not rise until about 2:00 am.' },
         { name: 'A grand piano', text: 'In a 1901 house in the Historic District, a walk from the shops and from the street party.' },
         { name: 'Beds', text: 'Three bedrooms (a king; two singles; a double) plus sofa beds, and two bathrooms. For six, two people share the double or someone takes a sofa bed.' },
         { name: 'No fire pit', text: 'The listing says fires are not permitted because of a burn ban.' },
@@ -728,7 +727,7 @@ export type StayBlock = { id: string; dates: string; nights: string; area: strin
 export const stayBlocks: StayBlock[] = [
   {
     id: 'sedona',
-    dates: 'Dec 22–25',
+    dates: 'Dec 22–26',
     nights: '4 nights',
     area: 'West Sedona, Arizona',
     headline: 'A house under Thunder Mountain, with a hot tub and a fire pit.',
@@ -747,10 +746,10 @@ export const stayBlocks: StayBlock[] = [
   },
   {
     id: 'ajo',
-    dates: 'Dec 26–27',
+    dates: 'Dec 26–28',
     nights: '2 nights',
     area: 'Ajo, Arizona',
-    headline: 'The old school on the plaza: two units, booked online.',
+    headline: 'The old school near the plaza: two units, booked online.',
     days: ['dec26', 'dec27'],
     note: 'The inn’s booking page listed these for Dec 26 to 28 on Nov 29: Gallery Suite 3 (sleeps four) at $200 a night, rooms with two queen beds (up to four) at $155, a Kitchenette room with a king bed and a stovetop at $155, and one-bed rooms at $145. The Mesquite Family Suite and Gallery Suites 1 and 2 were not offered. For six, take Gallery Suite 3 with the Kitchenette room ($710 for both nights before tax), or two rooms with two queen beds ($620). If Ajo fills, the fallback is Gila Bend, 42 miles north.',
     options: [
@@ -780,10 +779,10 @@ export const stayBlocks: StayBlock[] = [
   },
   {
     id: 'tucson',
-    dates: 'Dec 28–30',
+    dates: 'Dec 28–31',
     nights: '3 nights',
     area: 'Tucson, Arizona',
-    headline: 'The house in your plan is taken. Two replacements, both with a hot tub.',
+    headline: 'The house in your plan is taken. Four that are open, each with a hot tub.',
     days: ['dec28', 'dec29', 'dec30'],
     note: 'On Nov 29 the listing in your plan showed every night from Dec 23 to Jan 2 as unavailable. A search for Dec 28 to 31, six guests, four or more bedrooms and a hot tub returned 24 houses in and around Tucson; these are the ones that fit best. Prices are for the three nights with all fees. Pins show the neighborhood, not the house.',
     options: [
@@ -829,7 +828,7 @@ export const stayBlocks: StayBlock[] = [
   },
   {
     id: 'bisbee',
-    dates: 'Dec 31–Jan 1',
+    dates: 'Dec 31–Jan 2',
     nights: '2 nights',
     area: 'Old Bisbee, Arizona',
     headline: 'A 1901 house with a hot tub, in the middle of New Year’s Eve.',
@@ -862,7 +861,7 @@ export const stayBlocks: StayBlock[] = [
   },
   {
     id: 'phoenix-airport',
-    dates: 'Jan 1',
+    dates: 'Jan 1–2',
     nights: 'only if you move the last night',
     area: 'Near Phoenix Sky Harbor',
     headline: 'The fallback: ten minutes from the luminarias and the airport.',
@@ -892,11 +891,11 @@ export const pins: Pin[] = [
   { id: 'cathedral', kind: 'sight', name: 'Cathedral Rock trailhead', coords: [34.8252, -111.7885], days: ['dec25'], text: 'Shuttle only on Dec 23, 24 and 26; open to cars on Dec 25. Steep, and only when dry. Pin is approximate.', url: 'https://sedonashuttle.com/routes/route-15/' },
   { id: 'fay', kind: 'sight', name: 'Fay Canyon and Doe Mountain trailheads', coords: [34.9018, -111.8577], days: ['dec25'], text: 'Two short walks on paved Boynton Pass Road, 15 minutes from the house. Pin is approximate.', url: trail('fay-canyon-trail-no-53-red-rock') },
   { id: 'stupa', kind: 'sight', name: 'Amitabha Stupa', coords: [34.8756, -111.8083], days: ['dec25'], text: 'A Buddhist stupa and peace park under Thunder Mountain, two minutes from the house. Meditation at 3:30 pm on Dec 25.' },
-  { id: 'sliderock', kind: 'sight', name: 'Slide Rock State Park (optional)', coords: [34.9438, -111.7532], days: [], text: 'The one creek-side park still open. State Route 89A is closed 3 miles beyond it.', url: 'https://azstateparks.com/slide-rock' },
-  { id: 'montezuma', kind: 'sight', name: 'Montezuma Castle', coords: [34.6131, -111.8367], days: ['dec24'], text: 'Cliff dwelling on a short paved loop. 9:00 to 4:45, closed Dec 25. Buy the America the Beautiful pass here.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
+  { id: 'sliderock', kind: 'sight', name: 'Slide Rock State Park (optional)', coords: [34.9438, -111.7532], days: [], text: 'The one creek-side park still open. State Route 89A is closed farther up the canyon, from milepost 387.', url: 'https://azstateparks.com/slide-rock' },
+  { id: 'montezuma', kind: 'sight', name: 'Montezuma Castle', coords: [34.6131, -111.8367], days: ['dec24'], text: 'Cliff dwelling on a short paved loop. 9:00 to 4:45, closed Dec 25; it may close early on Dec 24. Buy the America the Beautiful pass here.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
   { id: 'well', kind: 'sight', name: 'Montezuma Well', coords: [34.6491, -111.7523], days: ['dec24'], text: 'A sinkhole lake with cliff rooms on its rim. Free. Pin is approximate.', url: 'https://www.nps.gov/moca/planyourvisit/hours.htm' },
   { id: 'cottonwood', kind: 'sight', name: 'Old Town Cottonwood', coords: [34.7469, -112.027], days: ['dec24'], text: 'Lunch, tasting rooms and shops on one street.' },
-  { id: 'tuzigoot', kind: 'sight', name: 'Tuzigoot National Monument', coords: [34.7734, -112.0288], days: ['dec24'], text: 'Hilltop pueblo and museum. 9:00 to 4:45, closed Dec 25. Same ticket as Montezuma Castle.', url: 'https://www.nps.gov/tuzi/planyourvisit/hours.htm' },
+  { id: 'tuzigoot', kind: 'sight', name: 'Tuzigoot National Monument', coords: [34.7734, -112.0288], days: ['dec24'], text: 'Hilltop pueblo and museum. 9:00 to 4:45, closed Dec 25; it may close early on Dec 24, so go before lunch. Same ticket as Montezuma Castle.', url: 'https://www.nps.gov/tuzi/planyourvisit/hours.htm' },
   { id: 'copper', kind: 'sight', name: 'Arizona Copper Art Museum', coords: [34.771, -112.0569], days: ['dec24'], text: 'The indoor hour in the valley. Daily 10 to 4:30, $11.', url: 'https://www.arizonacopperartmuseum.com/' },
   { id: 'jerome', kind: 'sight', name: 'Jerome (before 2 pm on Dec 24)', coords: [34.7489, -112.1138], days: ['dec24'], text: 'A copper town on a steep hillside, about 9 °F colder than Sedona. Its state historic park closes at 2 on Christmas Eve.', url: 'https://azstateparks.com/jerome' },
   { id: 'pagesprings', kind: 'sight', name: 'Page Springs Cellars', coords: [34.7659, -111.8935], days: ['dec24', 'dec25'], text: 'Winery bistro on Oak Creek. Open Dec 24 from 11 to 5 and Dec 25 from 11 to 4. Pin is approximate.', url: 'https://pagespringscellars.com/' },
@@ -1095,7 +1094,7 @@ export const photos: Photo[] = [
     stop: 'Dec 31 · Kartchner Caverns',
     title: 'A living cave at 70 °F',
     alt: 'Flowstone and stalactites lit inside Kartchner Caverns',
-    note: 'This is the Big Room, sold out through Dec 31. Your tour is the Rotunda and Throne Room next door.',
+    note: 'This is the Big Room, full for a party of six through Dec 31. Your tour is the Rotunda and Throne Room next door.',
     credit: 'Mike Lewis',
     license: 'CC BY-SA 4.0',
     source: commons('Kartchner_Big_Room.jpg'),
@@ -1176,6 +1175,6 @@ export const skyNights: Array<{ date: string; place: string; dark: string; moonr
   { date: 'Mon Dec 28', place: 'Tucson', dark: '6:55 pm', moonrise: '11:01 pm', lit: '67%', note: 'A dark evening.' },
   { date: 'Tue Dec 29', place: 'Tucson', dark: '6:56 pm', moonrise: 'After midnight', lit: '57%', note: 'Dark all evening.' },
   { date: 'Wed Dec 30', place: 'Tucson', dark: '6:56 pm', moonrise: 'After midnight', lit: '46%', note: 'Last quarter. Dark all evening.' },
-  { date: 'Thu Dec 31', place: 'Bisbee', dark: '6:54 pm', moonrise: '1:00 am', lit: '36%', note: 'A moonless midnight.' },
-  { date: 'Fri Jan 1', place: 'Bisbee', dark: '6:55 pm', moonrise: 'About 2:00 am', lit: '27%', note: 'Dark all evening. New moon is Jan 7.' },
+  { date: 'Thu Dec 31', place: 'Bisbee', dark: '6:54 pm', moonrise: 'About 2:00 am', lit: '36%', note: 'A moonless midnight.' },
+  { date: 'Fri Jan 1', place: 'Bisbee', dark: '6:55 pm', moonrise: 'About 3:00 am', lit: '27%', note: 'Dark all evening. New moon is Jan 7.' },
 ];

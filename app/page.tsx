@@ -71,17 +71,17 @@ const ninoDates = [
   ['Dec 1–2', 'A winter storm crosses Arizona, with more flooding rain possible below the Mogollon Rim. Afterward, recheck Sedona’s closure list.'],
   ['Dec 7', 'The 16-day forecast reaches Dec 22. The live forecast on this page starts filling in.'],
   ['Dec 10', 'NOAA’s next El Niño update.'],
-  ['Dec 11', 'Federal funding runs out. In a shutdown, Montezuma Castle, Tuzigoot and Tumacácori close behind their gates, Organ Pipe’s visitor center closes while its roads stay open, and after a few weeks flights can be cut.'],
+  ['Dec 11', 'Federal funding runs out. In the last shutdown the gated park sites closed, so expect that at Montezuma Castle, Tuzigoot and Tumacácori, with Organ Pipe’s visitor center closed and its roads open; after a few weeks flights were cut too.'],
   ['Dec 14', 'NOAA’s 8 to 14 day outlook covers Dec 22 to 28 for the first time: your Sedona days and the drive to Ajo.'],
   ['Dec 17', 'NOAA’s updated outlooks for January and for the rest of the winter.'],
   ['Dec 20', 'Recheck every Sedona closure, the shuttle schedule and ADOT’s Christmas travel notice. Last look before the flights.'],
 ];
 
 const bookingSteps: Array<[string, string]> = [
-  ['Today', 'Book the stays, because one house has already been taken: Sedona ($2,180), a Tucson replacement (the Midtown house or the east-side one), Bisbee ($670, free to cancel until 4 pm on Dec 1), and two units at the inn in Ajo. Book the Jan 2 flights while the late departures have seats: 4:17 pm to Brownsville (or Southwest’s 4:10 pm to Harlingen), 4:52 pm to Columbus and 5:13 pm to Boston, all from Terminal 4 (issue 2).'],
-  ['This week', 'Book the Dec 22 morning flights into Phoenix, six seats on the 9:00 am Rotunda and Throne Room tour at Kartchner Caverns for Thu Dec 31 ($180), a jeep tour for Christmas Day at 10:30 or 1:00, and the Bay Area rental car. Check that the Costco vehicle is an extended-length SUV or a 12-passenger van, and name every driver.'],
-  ['By Dec 5', 'Reserve the dinners that run out: Christmas Eve in Sedona (Mariposa at 928-862-4444, or Cowboy Club), Christmas Day lunch at Page Springs Cellars if you want one, New Year’s Eve at Café Roka (520-432-5153) or Bisbee’s Table (520-432-6788), and Café Roka again for Jan 1. Look for a cancellation at Elote for Dec 22 or 23. Phone Agave Grill in Ajo (520-387-4235) for both nights.'],
-  ['By Dec 14', 'Buy the dated tickets: the Titan Missile Museum (Dec 29, 10:00), the Queen Mine (Jan 1), a Sabino Canyon shuttle time (Dec 30), ZooLights, hockey or basketball, and the Blazin’ M show if you choose it. O.K. Corral tickets go on sale online the day before.'],
+  ['Today', 'Stays, flights and the two tours that run out. Stays, because one house has already been taken: Sedona ($2,180), a Tucson replacement (the Midtown house or the east-side one), Bisbee ($670, free to cancel until 4 pm on Dec 1), and two units at the inn in Ajo. Flights on Jan 2 from Terminal 4: 4:17 pm to Brownsville (or Southwest’s 4:10 pm to Harlingen), 4:52 pm to Columbus and 5:13 pm to Boston (issue 2). Tours: six seats at 9:00 am on Thu Dec 31 for the Rotunda and Throne Room at Kartchner Caverns ($180), and a jeep tour on Christmas Day.'],
+  ['This week', 'Book the Dec 22 morning flights into Phoenix and the Bay Area rental car. Check that the Costco vehicle is an extended-length SUV or a 12-passenger van, set its return time to about 2 pm on Jan 2, and name every driver.'],
+  ['By Dec 5', 'Reserve the dinners that run out: Dec 24 in Sedona (Cowboy Club is open; ask Mariposa at 928-862-4444 whether it is), lunch on Dec 25 at Page Springs Cellars if you want one, New Year’s Eve at Café Roka (520-432-5153) or Bisbee’s Table (520-432-6788), and Café Roka again for Jan 1. Look for a cancellation at Elote for Dec 22 or 23. Phone Agave Grill in Ajo (520-387-4235) for both nights.'],
+  ['By Dec 14', 'Buy the dated tickets: the Titan Missile Museum (Dec 29, 10:00), the Queen Mine (Jan 1), a Sabino Canyon shuttle time (Dec 30, 9:00), ZooLights, hockey or basketball, and the Blazin’ M show if you choose it. O.K. Corral tickets are sold online only up to the day before: buy them by Dec 30.'],
   ['Dec 11 to 20', 'Watch four things: whether Congress extends federal funding past Dec 11; the Sedona closure list after the Dec 1 to 2 storm; NOAA’s 8 to 14 day outlook from Dec 14; and the live forecast on this page. On Dec 20, recheck the shuttle schedule and ADOT’s holiday notice.'],
   ['On the trip', 'Buy the America the Beautiful pass ($80) at Montezuma Castle on Dec 24 and hang it in the windshield at trailheads; to have it from the first day, order it from the USGS store now. Shop for Dec 25 by Dec 24, and for Ajo at Buckeye on Dec 26. Phone ahead wherever this page says Confirm.'],
 ];
@@ -109,12 +109,12 @@ const planCards: Array<{ title: string; items: string[] }> = [
     title: 'Pack for two climates',
     items: [
       'Sedona and Bisbee are winter (25 to 35 °F mornings, 50s by afternoon); Ajo and Tucson are spring (40s to mid 60s).',
-      'A warm jacket, hat and gloves for Sedona mornings, the moonrise, the dark-sky evening and midnight in Bisbee. Swimsuits for two hot tubs.',
+      'A warm jacket, hat and gloves for Sedona mornings, the moonrise, the dark-sky evening and midnight in Bisbee. Swimsuits for the hot tubs.',
       'Shoes with grip for slickrock, and closed-toe shoes for the Queen Mine.',
       'Whatever you wear into Kartchner must not have been in another cave or mine.',
-      'A headlamp each: the sun sets by 5:30 pm.',
+      'A headlamp each: the sun sets by 5:35 pm.',
       'Sun protection, six gallons of water for Organ Pipe, and a cooler for the food you carry to Ajo.',
-      'Something bright on trails outside the parks: it is hunting season on forest and state land.',
+      'Something bright on trails outside the parks: winter is usually hunting season on forest and state land.',
     ],
   },
   {
@@ -124,7 +124,7 @@ const planCards: Array<{ title: string; items: string[] }> = [
       'Sedona: stay out of Oak Creek (the Chamber warns of sewage contamination after the flood) and off wet or icy slickrock.',
       'Organ Pipe’s own advice: a gallon of water per person, no hitchhikers, and if you meet people in distress, keep your distance and report the place to 911.',
       'National park sites take cards only.',
-      'A federal shutdown after Dec 11 closes the gated park sites (Montezuma Castle, Tuzigoot, Tumacácori) and the Organ Pipe visitor center. State parks, the Sedona trailheads and the towns are not affected.',
+      'A federal shutdown after Dec 11 is likely to close the gated park sites (Montezuma Castle, Tuzigoot, Tumacácori) and the Organ Pipe visitor center, as the last one did. State parks, the Sedona trailheads and the towns are not affected.',
       'The Arizona Bowl is in Tucson on Jan 2: you pass the city on I-10 that morning.',
       'Stay out of washes when rain is forecast upstream, and never drive into running water.',
     ],
@@ -387,7 +387,7 @@ export default function Home() {
               <p className="kicker">If someone needs an earlier flight on Jan 2</p>
               <h3>Sleep the last night near the airport.</h3>
             </div>
-            <p>The late flights make your plan work as written. If any traveler has to leave Phoenix before about 3:30 pm, keep New Year’s Eve in Bisbee and move the last night to Phoenix. Ride the Queen Mine at 9:00 on Jan 1, drive north by Tombstone or the Big Room at Kartchner, and spend the evening at Las Noches de las Luminarias in the Desert Botanical Garden. You give up the cranes and a slow New Year’s Day; you gain a 15-minute drive on flight day and any flight time you like.</p>
+            <p>The late flights make your plan work as written. If any traveler has to leave Phoenix before about 3:30 pm, keep New Year’s Eve in Bisbee and move the last night to Phoenix. On Jan 1, either ride the Queen Mine at 9:00 and drive north through Tombstone, or skip the mine and take the 11:45 Big Room tour at Kartchner on the way (not both: the cave bars clothes worn in a mine). Spend the evening at Las Noches de las Luminarias in the Desert Botanical Garden. You give up the cranes and a slow New Year’s Day; you gain a 15-minute drive on flight day and any flight time you like.</p>
           </aside>
         </section>
 
@@ -573,7 +573,7 @@ export default function Home() {
             Normal highs and lows are NOAA’s 1991–2020 December normals for the nearest station; Kartchner has no station, so its row
             shows the model. The El Niño comparison uses ERA5-based reanalysis (a model of past weather on a grid about 10 to 25 km
             wide, adjusted to each stop’s elevation): it is the difference between the Dec 21 to Jan 2 windows of {weatherAnalogWinters.join(', ')},
-            the three events NOAA compares this one with, and the average of {weatherNormalWinters}. With only three winters, treat the
+            the three strongest El Niño winters since 1950, and the average of {weatherNormalWinters}. With only three winters, treat the
             differences as hints, not predictions. The model runs cold, by about 9 °F at Sedona, so its snow totals there are too high;
             NOAA publishes no snowfall normal for the Sedona station. Wet days have at least 0.04 inches of precipitation. Sun and moon
             times are calculated for each place in Arizona time and are good to a few minutes.

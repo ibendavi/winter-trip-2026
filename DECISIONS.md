@@ -18,7 +18,8 @@
   - Dec 25: hiking day (fee-free trailheads, no shuttle, Cathedral Rock lot open to cars) plus the one jeep operator confirmed for that day (A Day in the West, 10:30 and 1:00).
   - Dec 26: one stop on the Sedona to Ajo drive, the Musical Instrument Museum (indoors, 3 h, lunch); the monuments-plus-Arcosanti alternative is tight. Food for Ajo from the Safeway at Buckeye.
   - Dec 27 (Sunday): Organ Pipe with the 2:00 patio talk and three dark hours before the 10:04 pm moonrise.
-  - Dec 28: Desert Museum on the way into Tucson because the raptor flight (10:30, Thu-Mon) has no other day in the stay.
+  - Dec 28: Desert Museum on the way into Tucson because the raptor flight (10:30, Thu-Mon) fits no other day: Thu Dec 31 is the cave morning. Leave Ajo 7:00 (weekday 25 mph work zone toward Why; cafés open too late for breakfast).
+  - Fact-check pass (independent agent, against research 02 to 09 and `tools/sun_moon.py`) corrected: New Year's Eve moonrise is about 2:00 am, not 1:00 (the 1:00 am rise is on the morning of Dec 31); Montezuma Castle and Tuzigoot "may close early" on Dec 24, so Tuzigoot moved before lunch; the Big Room has "no room for six" on Dec 27-31, not sold out; West Fork is closed by order through Feb 28, 2027, separately from the flood; the fallback day cannot do the Queen Mine and then Kartchner; O.K. Corral online sales close the day before.
   - Dec 29 I-19 day (Tubac Presidio closed Mondays; Titan tours every half hour); Dec 30 city day (Coronet reopens Wednesday; last ZooLights Encore night).
   - Dec 31: Kartchner 9:00 Rotunda/Throne BEFORE the Queen Mine (Jan 1); Tombstone 1:00 gunfight; Bisbee by 3:15.
   - Jan 2: leave Bisbee 9:00. Rule used: departure minus 6 h 10 min (3 h 40 drive with a stop, 30 min car return and Sky Train, 2 h at the airport). Earliest late flight is 4:17 pm, so 10:07 is the latest start.
