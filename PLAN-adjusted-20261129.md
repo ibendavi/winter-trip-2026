@@ -1,5 +1,7 @@
 # The family's adjusted plan (given by the user on 2026-11-29)
 
+> Superseded on 2026-12-01 by `PLAN-itinerary-20261201.md`. The dates and the order of the stops still hold, but two of the houses named here are not the ones that were booked (Sedona is a house in the Village of Oak Creek, Tucson is an east-side house), and the day timings changed with the flights. Kept as the record of what was asked on Nov 29.
+
 This is the plan to work from. It replaces both the Utah trip and the earlier Phoenix-Tucson loop. The page at /arizona2/ presents THIS plan: https://ibendavi.github.io/winter-trip-2026/arizona2/ . The first /arizona2/ build (commits 409b3a1 and 124e194) was made from the wrong baseline (the old /arizona/ page) and is superseded; it is archived in `versions/20261129_174846/`.
 
 Party: Zahi, Ayelet, Shelly, Maia, Romy, Tal. All six travel. The lodging links were searched for 7 adults.

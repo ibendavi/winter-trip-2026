@@ -1,5 +1,13 @@
 # Version manifest
 
+## 20261201 revision (branch arizona2: the itinerary, with Plan B near Phoenix)
+
+- Canonical artifact: `https://ibendavi.github.io/winter-trip-2026/arizona2/`
+- Canonical source: this project folder, branch `arizona2`
+- Complete editable source: yes
+- Predecessor: the 20261129b revision below (commit `afab932`), archived locally in `versions/20261201_190855/` (`source/` and rendered `site/`)
+- Material differences: the page is now the day-by-day itinerary instead of a review of the plan. It is rebuilt around what the family actually booked (a dome house in the Village of Oak Creek instead of the West Sedona house, an east-side Tucson house instead of the suggested Midtown one, two rooms in Ajo, the Bisbee house, an Enterprise Premium SUV from noon Dec 22 to noon Jan 2) and around the flights chosen on Dec 1 (arrivals 10:04 to 11:27 am on Dec 22; departures from 3:45 pm on Jan 2). New sections: At a glance (one line per day, plus the five Plan B days); What is booked (a ledger with every cancellation deadline); Sedona or Plan B (dated steps, a rule, what each choice costs, four refundable houses near Phoenix read on Dec 1); a timetable, a "Book" line and a watch point in every day card; a Plan B block of five day cards from north Scottsdale; a dated to-do list. Removed: the review (14 issues, 13 opportunities, 6 decisions), the booking-order list, the stay alternatives that the bookings made moot, the fallback airport hotel. Changed: Sedona days re-based on the Village of Oak Creek; Tucson days re-based on the east side; Kartchner moved from 9:00 to 10:00; Jan 2 start moved from 9:00 to 8:00; map geometry regenerated (12 legs plus 5 Plan B legs in blue, a Plan B layer and day buttons); a Plan B guide block; the forecast section updated to the products in hand on Dec 1; source split into six data modules behind `app/trip-data.ts`
+
 ## 20261129b revision (branch arizona2: Sedona to Bisbee, the family's adjusted plan)
 
 - Canonical artifact: `https://ibendavi.github.io/winter-trip-2026/arizona2/`

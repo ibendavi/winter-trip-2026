@@ -3,22 +3,29 @@ import TripMap from './TripMap';
 import {
   daylight,
   days,
-  decisions,
+  glance,
+  glanceB,
   guides,
-  issues,
-  opportunities,
+  ledger,
   panorama,
   photos,
-  revised,
+  planBDays,
+  planBStay,
   skyNights,
   stationNormals,
   stayBlocks,
+  switchCosts,
+  switchMeaning,
+  switchRule,
+  switchSteps,
+  todo,
+  updated,
   weatherKeys,
   type Day,
-  type Decision,
+  type GlanceRow,
   type GuideItem,
   type Link,
-  type ReviewItem,
+  type StayBlock,
 } from './trip-data';
 import { placeWeather, weatherAnalogWinters, weatherNormalWinters, type PlaceWeather } from './weather-data';
 
@@ -51,51 +58,48 @@ function elNinoNote(place: PlaceWeather, key: string) {
 const ninoStats = [
   ['Niño-3.4 index in NOAA’s Nov 12 update (it was +2.1 °C in October)', '+2.5 °C'],
   ['Chance of a strong-to-very strong El Niño through Jan–Mar 2027', '> 79%'],
-  ['Chance this event beats every El Niño since 1950 (it was 70% in October)', '≈ 60%'],
+  ['Chance this event beats every El Niño since 1950', '≈ 60%'],
   ['Odds of a wetter than normal Dec–Feb at Ajo and Organ Pipe, Nov 19 outlook', '50–60%'],
 ];
 
+const forecastDeck =
+  'Every NOAA outlook that reaches Christmas leans slightly cold and wet for Arizona, at low confidence. These are odds for a week or a month, not a forecast for your days: the Plan B section says which product to read on which date.';
+
+const forecastNow = [
+  'December: the outlook updated on Nov 30 favors a wetter than normal month across Arizona (50 to 60 percent odds at Sedona and Phoenix) and now leans colder than normal (33 to 40 percent). In mid-November the temperature odds were even.',
+  'Dec 12 to 25: the week 3–4 outlook issued Nov 27 leans colder (33 to 40 percent) and wetter (40 to 50 percent). The next one, on Fri Dec 4, covers Dec 19 to Jan 1, the first to span the Sedona stay.',
+  'This week: the storm of Dec 1 and 2 brings Sedona about an inch of rain under a flood watch for Oak Creek, with the snow level above 7,000 ft, and a colder system follows on Dec 4 and 5. Sedona’s forecast highs for Dec 2 to 7 run 49 to 54 °F.',
+  'The winter as a whole: the Nov 19 outlook for December to February favors a wetter than normal season, 50 to 60 percent over Gila Bend, Ajo and Organ Pipe and about 50 percent at Phoenix and Tucson.',
+  'One closure lifted: Red Rock Crossing (the Crescent Moon picnic site) reopened at the end of November. Red Rock State Park, Grasshopper Point, Call of the Canyon and the West Fork trail are still closed after the Nov 1 flood.',
+];
+
+const weatherHistory = [
+  'A normal December day by NOAA’s station records: 66 to 67 °F at Phoenix, Tucson and Ajo, with lows in the 40s; 63 at Tumacácori; 61 at Tombstone; 60 in the Verde Valley around Cottonwood; 58 at Sedona and 56 at Bisbee, both with lows near 33; and 43/17 at Flagstaff.',
+  'In the three strongest El Niño winters, this window ran 5 to 8 degrees colder everywhere on the route, with more snow at Sedona and Bisbee and almost no extra rain at the low stops. Applied to the normals, that is about 50/26 at Sedona, 49/28 at Bisbee, 60/38 at Tucson and 62/39 at Ajo. 1982–83 was the coldest of the three.',
+  'Six of the eleven nights are at the two cold stops. Against a bar of daytime highs around 50 °F, Sedona and Bisbee clear it in a normal year and sit right on it in a strong El Niño year. A normal Sedona day is above 50 °F only from about 11 am to 4 pm. Plan B trades Sedona for Phoenix, where the same days run about 8 degrees warmer than Sedona’s normal.',
+];
+
 const ninoRows: Array<[string, string, string, string]> = [
-  ['Phoenix to Sedona on I-17', 'Dec 22', 'The climb from 1,100 to over 4,000 ft is the first road on the route to slow in a winter storm. Storms close I-17 north of the Sedona exit and back traffic up at it.', 'Leave the airport without a long stop, or wait out a storm cell in Phoenix: the house is yours for four nights.'],
-  ['Sedona', 'Dec 22–25', 'The cold stop: a normal day is 58/33 °F, and the three big El Niño winters ran about 8 °F colder, with snow that usually melts by evening. Wet or icy slickrock rules out Cathedral Rock, Doe Mountain and Devil’s Bridge, and more flooding could close more of Oak Creek.', 'Bell Rock Pathway and the Baldwin Trail between showers; the Chapel, Tlaquepaque, the Copper Art Museum, Tuzigoot’s museum, a jeep tour; the hot tub.'],
-  ['Sedona to Ajo', 'Dec 26', 'Snow or ice on the first 20 miles to I-17, rain and holiday traffic through Phoenix, and a work zone at Buckeye.', 'Leave once the road is treated and drop the museum stop.'],
+  ['Phoenix to the Village of Oak Creek on I-17', 'Dec 22', 'The climb from 1,100 ft to a summit of 4,718 ft is the first road on the route to slow in a winter storm. Storms usually close I-17 northbound at the Sedona exit, which backs traffic up at your turn.', 'Wait out a storm cell in Phoenix (the Musical Instrument Museum is 25 minutes from the airport) and drive up once the road is treated. The house is yours for four nights.'],
+  ['Sedona', 'Dec 22–25', 'The cold stop: a normal day is 58/33 °F, and the three big El Niño winters ran about 8 °F colder, with snow that usually melts by evening. Wet or icy slickrock rules out Cathedral Rock and the Bell Rock scramble, and more flooding could close more of Oak Creek.', 'Bell Rock Pathway and the walk from the door between showers; the Chapel, Tlaquepaque, the Copper Art Museum, Tuzigoot’s museum, a jeep tour; the hot tub. For a whole week of it, Plan B.'],
+  ['Sedona to Ajo', 'Dec 26', 'Snow or ice on the first miles to I-17, rain and holiday traffic through Phoenix, and a work zone at Buckeye.', 'Leave once the road is treated and shorten the museum stop.'],
   ['Ajo and Organ Pipe', 'Dec 26–27', 'The wettest corner of the route in NOAA’s outlook. The Ajo Mountain Drive is gravel and crosses washes.', 'Walk the Desert View and visitor center trails, drive North Puerto Blanco to Pinkley Peak, and go to both ranger talks.'],
   ['Ajo to Tucson', 'Dec 28', 'Flooded dips on State Route 86 after heavy rain. Rain or wind cancels the raptor flight.', 'Use State Route 85, I-8 and I-10 if State Route 86 is closed.'],
   ['Tucson and I-19', 'Dec 28–30', 'Cold more than wet: about 60/38 °F if this winter follows the three big El Niños.', 'Indoors: the Titan Missile Museum, the Pima Air & Space hangars, Colossal Cave at 70 °F, the Flandrau planetarium, hockey.'],
   ['Tombstone and Bisbee', 'Dec 31–Jan 1', 'High and cold at 4,500 to 5,300 ft: about 49/28 °F in an El Niño year, with a little snow. New Year’s Eve is outdoors.', 'Kartchner is 70 °F in any weather, the Queen Mine and the museum are under cover, and the house has a hot tub.'],
-  ['Bisbee to Phoenix', 'Jan 2', 'Ice on Mule Pass after a wet night, a crash on a two-lane stretch, or a shutdown thinning the flights.', 'The Sierra Vista bypass adds 25 minutes. Leave at 8:30 instead of 9:00 if anything is forecast.'],
-];
-
-const ninoDates = [
-  ['Nov 19 (done)', 'NOAA’s winter outlook: wetter than normal favored across southern Arizona, temperature at equal chances.'],
-  ['Dec 1–2', 'A winter storm crosses Arizona, with more flooding rain possible below the Mogollon Rim. Afterward, recheck Sedona’s closure list.'],
-  ['Dec 7', 'The 16-day forecast reaches Dec 22. The live forecast on this page starts filling in.'],
-  ['Dec 10', 'NOAA’s next El Niño update.'],
-  ['Dec 11', 'Federal funding runs out. In the last shutdown the gated park sites closed, so expect that at Montezuma Castle, Tuzigoot and Tumacácori, with Organ Pipe’s visitor center closed and its roads open; after a few weeks flights were cut too.'],
-  ['Dec 14', 'NOAA’s 8 to 14 day outlook covers Dec 22 to 28 for the first time: your Sedona days and the drive to Ajo.'],
-  ['Dec 17', 'NOAA’s updated outlooks for January and for the rest of the winter.'],
-  ['Dec 20', 'Recheck every Sedona closure, the shuttle schedule and ADOT’s Christmas travel notice. Last look before the flights.'],
-];
-
-const bookingSteps: Array<[string, string]> = [
-  ['Today', 'Stays, flights and the two tours that run out. Stays, because one house has already been taken: Sedona ($2,180), a Tucson replacement (the Midtown house or the east-side one), Bisbee ($670, free to cancel until 4 pm on Dec 1), and two units at the inn in Ajo. Flights on Jan 2 from Terminal 4: 4:17 pm to Brownsville (or Southwest’s 4:10 pm to Harlingen), 4:52 pm to Columbus and 5:13 pm to Boston (issue 2). Tours: six seats at 9:00 am on Thu Dec 31 for the Rotunda and Throne Room at Kartchner Caverns ($180), and a jeep tour on Christmas Day.'],
-  ['This week', 'Book the Dec 22 morning flights into Phoenix and the Bay Area rental car. Check that the Costco vehicle is an extended-length SUV or a 12-passenger van, set its return time to about 2 pm on Jan 2, and name every driver.'],
-  ['By Dec 5', 'Reserve the dinners that run out: Dec 24 in Sedona (Cowboy Club is open; ask Mariposa at 928-862-4444 whether it is), lunch on Dec 25 at Page Springs Cellars if you want one, New Year’s Eve at Café Roka (520-432-5153) or Bisbee’s Table (520-432-6788), and Café Roka again for Jan 1. Look for a cancellation at Elote for Dec 22 or 23. Phone Agave Grill in Ajo (520-387-4235) for both nights.'],
-  ['By Dec 14', 'Buy the dated tickets: the Titan Missile Museum (Dec 29, 10:00), the Queen Mine (Jan 1), a Sabino Canyon shuttle time (Dec 30, 9:00), ZooLights, hockey or basketball, and the Blazin’ M show if you choose it. O.K. Corral tickets are sold online only up to the day before: buy them by Dec 30.'],
-  ['Dec 11 to 20', 'Watch four things: whether Congress extends federal funding past Dec 11; the Sedona closure list after the Dec 1 to 2 storm; NOAA’s 8 to 14 day outlook from Dec 14; and the live forecast on this page. On Dec 20, recheck the shuttle schedule and ADOT’s holiday notice.'],
-  ['On the trip', 'Buy the America the Beautiful pass ($80) at Montezuma Castle on Dec 24 and hang it in the windshield at trailheads; to have it from the first day, order it from the USGS store now. Shop for Dec 25 by Dec 24, and for Ajo at Buckeye on Dec 26. Phone ahead wherever this page says Confirm.'],
+  ['Bisbee to Phoenix', 'Jan 2', 'Ice on Mule Pass after a wet night, a crash on the two-lane stretch of I-10, or a shutdown thinning the flights.', 'The Sierra Vista bypass adds about 18 minutes. Leave at 7:30 instead of 8:00 if anything is forecast.'],
 ];
 
 const planCards: Array<{ title: string; items: string[] }> = [
   {
-    title: 'Vehicle and driving',
+    title: 'The car and the driving',
     items: [
-      'Six people with two weeks of winter luggage need an extended-length SUV (8 seats, 7 bags) or a 12-passenger van. A minivan is rated for 5 bags. Check what class the Costco booking is.',
-      'Rental contracts often forbid unpaved roads. The exposure here is the Ajo Mountain Drive, and the road to Palatki if you book it: read the “prohibited use” clause.',
-      'The two long days are Dec 26 (about 240 miles) and Jan 2 (206 miles). Share the driving, and name every driver on the contract.',
-      'Fuel up at Gila Bend, at Ajo or Why before State Route 86, and in Casa Grande before the airport. Download offline maps: coverage drops at Organ Pipe and on State Route 86.',
+      'Booked: an Enterprise Premium SUV (Ford Expedition Max, Jeep Wagoneer L or similar) through Costco, from noon on Dec 22 to noon on Jan 2 at the Phoenix Rental Car Center. The renter shows the Costco card at the counter, and any second driver has to be there at pickup.',
+      'Rental contracts often forbid unpaved roads. The exposure here is the Ajo Mountain Drive: read the “prohibited use” clause at the counter.',
+      'The two long days are Dec 26 (about 231 miles from the Sedona house, 129 from the Plan B house) and Jan 2 (207 miles). Share the driving.',
+      'Fuel up in the village on Christmas evening, at Gila Bend, at Ajo or Why before State Route 86, in Bisbee on Jan 1, and at Elliot Road (I-10 exit 157) before the airport. Download offline maps: coverage drops at Organ Pipe and on State Route 86.',
       'State Routes 85 and 86 are open range. Avoid them after dark, or drive slowly.',
-      'Work zones reported in late November: I-10 at Buckeye, State Route 85 near Gila Bend and Ajo, the San Pedro bridge on State Route 82, I-10 in Tucson, and I-10 south of Phoenix at 55 mph. Check az511.gov each morning.',
+      'Work zones: I-10 at Buckeye, State Route 85 near Gila Bend and Ajo, the San Pedro bridge on State Route 82, I-10 in Tucson, and I-10 south of Phoenix at 55 mph. Check az511.gov each morning.',
     ],
   },
   {
@@ -108,7 +112,7 @@ const planCards: Array<{ title: string; items: string[] }> = [
   {
     title: 'Pack for two climates',
     items: [
-      'Sedona and Bisbee are winter (25 to 35 °F mornings, 50s by afternoon); Ajo and Tucson are spring (40s to mid 60s).',
+      'Sedona and Bisbee are winter (25 to 35 °F mornings, 50s by afternoon); Ajo and Tucson are spring (40s to mid 60s). Plan B near Phoenix is spring too.',
       'A warm jacket, hat and gloves for Sedona mornings, the moonrise, the dark-sky evening and midnight in Bisbee. Swimsuits for the hot tubs.',
       'Shoes with grip for slickrock, and closed-toe shoes for the Queen Mine.',
       'Whatever you wear into Kartchner must not have been in another cave or mine.',
@@ -125,44 +129,56 @@ const planCards: Array<{ title: string; items: string[] }> = [
       'Organ Pipe’s own advice: a gallon of water per person, no hitchhikers, and if you meet people in distress, keep your distance and report the place to 911.',
       'National park sites take cards only.',
       'A federal shutdown after Dec 11 is likely to close the gated park sites (Montezuma Castle, Tuzigoot, Tumacácori) and the Organ Pipe visitor center, as the last one did. State parks, the Sedona trailheads and the towns are not affected.',
-      'The Arizona Bowl is in Tucson on Jan 2: you pass the city on I-10 that morning.',
+      'The Arizona Bowl is in Tucson on Jan 2: you pass the city on I-10 at about 9:45 am, hours before the 2:30 pm kickoff.',
       'Stay out of washes when rain is forecast upstream, and never drive into running water.',
     ],
   },
 ];
 
 const sources: Array<[string, string]> = [
-  ['NOAA El Niño discussion, Nov 12 2026', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'],
-  ['NOAA seasonal outlook discussion, Nov 19 2026', 'https://www.cpc.ncep.noaa.gov/products/predictions/long_range/fxus05.html'],
-  ['NOAA week 3–4 outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/WK34/'],
+  ['NWS forecast for the Village of Oak Creek', 'https://forecast.weather.gov/MapClick.php?lat=34.787&lon=-111.737'],
+  ['NWS Flagstaff forecast discussion (covers Sedona)', 'https://forecast.weather.gov/product.php?site=FGZ&issuedby=FGZ&product=AFD'],
+  ['NOAA 6 to 10 day outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/610day/'],
   ['NOAA 8 to 14 day outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/814day/'],
-  ['NWS Flagstaff forecast (covers Sedona)', 'https://www.weather.gov/fgz/'],
+  ['NOAA week 3–4 outlook', 'https://www.cpc.ncep.noaa.gov/products/predictions/WK34/'],
+  ['NOAA El Niño discussion', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'],
   ['NWS Phoenix forecast', 'https://www.weather.gov/psr/'],
   ['NWS Tucson forecast', 'https://www.weather.gov/twc/'],
+  ['Arizona road conditions (511)', 'https://www.az511.gov/'],
   ['Sedona flood closures, Coconino National Forest', 'https://www.fs.usda.gov/r03/coconino/alerts/red-rock-ranger-district-affected-severe-flooding-many-closures-effect'],
   ['Sedona Shuttle holiday schedule', 'https://sedonashuttle.com/2026/11/19/2026-holiday-service-schedule/'],
-  ['Red Rock Ranger visitor center hours', 'https://www.fs.usda.gov/r03/coconino/offices/red-rock-ranger-visitor-center'],
   ['Organ Pipe alerts and closures', 'https://www.nps.gov/orpi/planyourvisit/conditions.htm'],
   ['Kartchner Caverns tour reservations', 'https://azstateparks.com/reserve/kartchner/tours/'],
-  ['Arizona road conditions (511)', 'https://www.az511.gov/'],
   ['Phoenix Sky Harbor: Early Bag Check', 'https://www.skyharbor.com/at-the-airport/services/early-bag-check'],
   ['America the Beautiful pass', 'https://www.nps.gov/planyourvisit/passes.htm'],
 ];
 
-function DayCard({ day, index }: { day: Day; index: number }) {
+function DayCard({ day, label }: { day: Day; label: string }) {
   const place = day.weather ? placeWeather[day.weather] : undefined;
   const station = day.weather ? stationNormals[day.weather] : undefined;
   const links: Link[] = day.links ?? [];
+  const pillClass = day.plan === 'A' ? 'plan-a' : day.plan === 'B' ? 'plan-b' : '';
   return (
     <li className="day-card" id={day.id}>
-      <div className="day-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
+      <div className="day-index" aria-hidden="true">{label}</div>
       <div className="day-date">{day.date}</div>
       <div className="day-main">
         <div className="day-heading">
           <h3>{day.title}</h3>
-          <span className={`group-pill ${day.group === 'All six' ? 'all-six' : ''}`}>{day.group}</span>
+          {day.tag && <span className={`group-pill ${pillClass}`}>{day.tag}</span>}
         </div>
+        {day.schedule && (
+          <ol className="day-schedule" aria-label={`Timetable for ${day.date}`}>
+            {day.schedule.map(([time, what]) => (
+              <li key={`${time}-${what}`}>
+                <span>{time}</span>
+                <p>{what}</p>
+              </li>
+            ))}
+          </ol>
+        )}
         <p>{day.description}</p>
+        {day.book && <p className="day-book"><strong>Book</strong>{day.book}</p>}
         {day.detail && <p className="day-detail">Watch point: {day.detail}</p>}
         {((place && station) || links.length > 0 || day.navigate) && (
           <div className="day-extras">
@@ -194,35 +210,27 @@ function DayCard({ day, index }: { day: Day; index: number }) {
   );
 }
 
-function ReviewList({ items }: { items: ReviewItem[] }) {
+function GlanceTable({ rows, label, planB }: { rows: GlanceRow[]; label: string; planB?: boolean }) {
   return (
-    <ol className="change-list review-list">
-      {items.map((item) => (
-        <li className="change-item" key={item.title}>
-          <h4>{item.title}</h4>
-          <div className="change-body">
-            <p><strong>Found</strong>{item.found}</p>
-            <p><strong>Do</strong>{item.action}</p>
+    <div className={`glance-table ${planB ? 'glance-b' : ''}`} role="table" aria-label={label}>
+      <div className="glance-row glance-head" role="row">
+        <div role="columnheader">Date</div>
+        <div role="columnheader">The day</div>
+        <div role="columnheader">Drive</div>
+        <div role="columnheader">Sleep</div>
+      </div>
+      {rows.map((row) => (
+        <div className="glance-row" role="row" key={row.id}>
+          <div role="rowheader">{row.date}</div>
+          <div role="cell">
+            <a href={`#${row.id}`}>{row.day}</a>
+            {row.note && <small>{row.note}</small>}
           </div>
-        </li>
+          <div role="cell">{row.drive}</div>
+          <div role="cell">{row.sleep}</div>
+        </div>
       ))}
-    </ol>
-  );
-}
-
-function DecisionList({ items }: { items: Decision[] }) {
-  return (
-    <ol className="change-list review-list">
-      {items.map((item) => (
-        <li className="change-item" key={item.title}>
-          <h4>{item.title}</h4>
-          <div className="change-body">
-            <p><strong>Options</strong>{item.options}</p>
-            <p><strong>Suggest</strong>{item.suggest}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+    </div>
   );
 }
 
@@ -249,105 +257,189 @@ function GuideList({ title, items, wide }: { title: string; items: GuideItem[]; 
   );
 }
 
+function StayBlockView({ block }: { block: StayBlock }) {
+  return (
+    <div className="stay-block">
+      <div className="stay-head">
+        <p className="kicker">{block.dates} · {block.nights}</p>
+        <h3>{block.headline}</h3>
+        <p className="stay-area">{block.area}</p>
+        {block.note && <p className="stay-note">{block.note}</p>}
+      </div>
+      <div className="stay-options">
+        {block.options.map((option) => (
+          <article className={`stay-card ${option.pick || option.suggest ? 'stay-pick' : ''}`} key={option.name}>
+            <p className="stay-tag">{option.tag ?? (option.pick ? 'Booked' : 'Alternative')}</p>
+            <h4>{option.name}</h4>
+            <p>{option.blurb}</p>
+            <p className="stay-status">{option.status}</p>
+            {option.url && (
+              <a href={option.url} target="_blank" rel="noreferrer">Listing ↗</a>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   const weatherPlaces = weatherKeys.filter((key) => placeWeather[key]).map((key) => ({ key, ...placeWeather[key] }));
+  const firstA = days.findIndex((day) => day.plan === 'A');
+  const lastA = days.reduce((last, day, index) => (day.plan === 'A' ? index : last), -1);
+  const before = days.slice(0, firstA);
+  const planA = days.slice(firstA, lastA + 1);
+  const after = days.slice(lastA + 1);
+  const dayNumber = (index: number) => String(index + 1).padStart(2, '0');
 
   return (
     <main>
       <a className="skip-link" href="#main-content">Skip to the trip</a>
 
       <p className="version-strip">
-        <span>The adjusted plan · reviewed {revised}</span>
-        <span>Nothing is booked yet except the car</span>
+        <span>The itinerary · updated {updated}</span>
+        <span>Four stays and the car are booked · flights not bought yet</span>
+      </p>
+      <p className="open-strip">
+        <strong>Still open</strong>
+        Buy the flights. Hold a free Plan B house. Book Kartchner at 10:00 on Dec 31 and Titan at 10:30 on Dec 29.
+        Settle the head count: the stays are booked for seven, the flights planned for six. Sedona or Plan B is
+        decided by 4:00 pm Arizona time on Thu Dec 17. <a href="#todo">The full list</a>
       </p>
 
       <section className="hero">
         <nav className="topline" aria-label="Trip navigation">
           <a href="#top" className="wordmark">Ben-David winter break</a>
           <div className="nav-links">
-            <a href="#review">Review</a>
             <a href="#itinerary">Days</a>
+            <a href="#planb">Plan B</a>
+            <a href="#glance">Glance</a>
+            <a href="#booked">Booked</a>
             <a href="#map">Map</a>
             <a href="#guide">Guide</a>
-            <a href="#stays">Stays</a>
             <a href="#weather">Weather</a>
-            <a href="#elnino">El Niño</a>
-            <a href="#plan">Book</a>
+            <a href="#todo">To do</a>
           </div>
           <span>Dec 22, 2026 · Jan 2, 2027</span>
         </nav>
 
         <div className="hero-copy" id="top">
-          <p className="kicker">Winter break 2026 · Arizona · the adjusted plan</p>
+          <p className="kicker">Winter break 2026 · Arizona · the itinerary</p>
           <h1>Sedona<br />to Bisbee.</h1>
           <p className="lede">
-            Eleven nights in Arizona: Christmas among the red rocks of Sedona, the cactus forest of Organ Pipe, Tucson, and
-            New Year’s Eve in the copper town of Bisbee. Six travelers, one rental car, in and out of Phoenix.
+            Eleven nights in Arizona, day by day: Christmas among the red rocks of Sedona, or near Phoenix if the weather
+            turns; the cactus forest of Organ Pipe; Tucson; and New Year’s Eve in the copper town of Bisbee.
           </p>
         </div>
 
         <div className="hero-facts" aria-label="Trip at a glance">
           <div><strong>11</strong><span>nights on the road</span></div>
-          <div><strong>≈ 1,250</strong><span>miles of driving</span></div>
-          <div><strong>4</strong><span>stays</span></div>
-          <div><strong>PHX</strong><span>fly in, fly out</span></div>
+          <div><strong>≈ 1,300</strong><span>miles of driving</span></div>
+          <div><strong>4 of 4</strong><span>stays booked</span></div>
+          <div><strong>Dec 17</strong><span>last free day to switch to Plan B</span></div>
         </div>
       </section>
 
       <div id="main-content">
-        <section className="brief-section" aria-labelledby="brief-heading">
-          <div className="section-label">The shape of it</div>
-          <div className="brief-copy">
-            <h2 id="brief-heading">Your plan, checked against the real December.</h2>
-            <p>
-              This page takes the adjusted plan as you wrote it: three days with the grandparents, then Phoenix to Sedona for
-              four nights over Christmas, two nights in Ajo for Organ Pipe, three in Tucson, and two in Bisbee over New Year,
-              with afternoon flights home from Phoenix on Jan 2. On {revised} each stop was checked against its hours, closures
-              and ticket availability for your dates. The review that follows lists what the check found: {issues.length} issues
-              with an action for each, {opportunities.length} things worth adding, and {decisions.length} decisions that are
-              yours. Then come the days, a guide to each stop, the stays, and the weather.
+        <section className="glance-section" id="glance" aria-labelledby="glance-heading">
+          <header className="nino-header">
+            <div>
+              <p className="route-number">At a glance</p>
+              <p className="kicker">Dec 19 · Jan 2</p>
+            </div>
+            <h2 id="glance-heading">The whole trip on one screen.</h2>
+            <p className="route-deck">
+              One line per day. Each line links to the full day further down, with a timetable, what to book, and the
+              things to watch.
             </p>
-          </div>
-          <div className="constraint-grid">
-            <div><strong>6</strong><span>travelers from Dec 22</span></div>
-            <div><strong>6 of 11</strong><span>nights above 4,000 ft</span></div>
-            <div><strong>4¼h</strong><span>longest drive, Dec 26</span></div>
-            <div><strong>3½h</strong><span>drive before the flights, Jan 2</span></div>
+          </header>
+          <GlanceTable rows={glance} label="The trip, one line per day" />
+
+          <h3 className="glance-sub">If you switch: Dec 22 to 26 near Phoenix</h3>
+          <p>
+            The same five days under Plan B. Everything from Ajo onward stays as it is. How and when to choose is in
+            the <a href="#planb">Plan B section</a>.
+          </p>
+          <GlanceTable rows={glanceB} label="Plan B, one line per day" planB />
+        </section>
+
+        <section className="booked-section" id="booked" aria-labelledby="booked-heading">
+          <header className="nino-header">
+            <div>
+              <p className="route-number">What is booked</p>
+              <p className="kicker">Stays · car · flights</p>
+            </div>
+            <h2 id="booked-heading">Booked, planned, and still open.</h2>
+            <p className="route-deck">
+              As of {updated}. The dates that matter are the cancellation deadlines: each one is the last moment a
+              plan can change for free. Times are Arizona time, which is two hours behind Columbus and Boston.
+            </p>
+          </header>
+          <div className="ledger">
+            {ledger.map((item) => (
+              <article className="ledger-card" key={item.what}>
+                <span className={`status-pill status-${item.status.toLowerCase()}`}>{item.status}</span>
+                <p className="ledger-when">{item.when}</p>
+                <h3>{item.what}</h3>
+                <p>{item.detail}</p>
+                {item.deadline && <p className="ledger-deadline">{item.deadline}</p>}
+                {item.url && <a href={item.url} target="_blank" rel="noreferrer">Listing ↗</a>}
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="changes-section" id="review" aria-labelledby="review-heading">
+        <section className="switch-section" id="planb" aria-labelledby="planb-heading">
           <header className="nino-header">
             <div>
-              <p className="route-number">The review</p>
-              <p className="kicker">Issues · opportunities · decisions</p>
+              <p className="route-number">Sedona or Plan B</p>
+              <p className="kicker">Dec 22 · 26 · how to choose</p>
             </div>
-            <h2 id="review-heading">The route works. One house needs replacing.</h2>
+            <h2 id="planb-heading">Sedona, unless the forecast says Phoenix.</h2>
             <p className="route-deck">
-              The order of the stops is sound and the late flights home exist for all three cities. The Tucson house in
-              the plan has been taken, so that stay needs a new choice. Only the car is booked, so every item here can
-              still be acted on. Each one comes from something checked on {revised}: a closure, a schedule, a seat
-              count, a listing, or the clock.
+              The Sedona house can be cancelled for free until 4:00 pm Arizona time on Thursday Dec 17. Hold a second
+              house near Phoenix that stays free to cancel until Dec 21, and you can choose with a real forecast in
+              hand at no cost.
             </p>
           </header>
 
-          <h3 className="review-subhead">{issues.length} issues, most important first</h3>
-          <ReviewList items={issues} />
+          <ol className="switch-steps">
+            {switchSteps.map((step) => (
+              <li key={step.when}>
+                <span>{step.when}{step.sub && <small>{step.sub}</small>}</span>
+                <p><strong>Look at</strong>{step.look}</p>
+                <p><strong>Then</strong>{step.then}</p>
+              </li>
+            ))}
+          </ol>
 
-          <h3 className="review-subhead">{opportunities.length} opportunities</h3>
-          <ReviewList items={opportunities} />
-
-          <h3 className="review-subhead" id="decisions">{decisions.length} decisions that are yours</h3>
-          <DecisionList items={decisions} />
-        </section>
-
-        <section className="map-section map-section-wide" id="map" aria-labelledby="map-heading">
-          <div className="section-intro light">
-            <p className="kicker">The detailed map</p>
-            <h2 id="map-heading">Every leg, stay, and stop.</h2>
-            <p>Switch layers on and off, or zoom to a single day. Tap any pin for the details and a link. Scroll-wheel zoom stays off so the page remains easy to navigate; use the map controls to zoom.</p>
+          <div className="switch-rule">
+            <p className="kicker">The rule</p>
+            {switchRule.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
           </div>
-          <TripMap />
+
+          <div className="switch-grid">
+            <div>
+              <p className="kicker">What the weather record says</p>
+              <ul className="switch-facts">
+                {switchMeaning.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="kicker">What each choice costs</p>
+              <ul className="switch-facts">
+                {switchCosts.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <StayBlockView block={planBStay} />
         </section>
 
         <section className="route-section utah-section" id="itinerary" aria-labelledby="itinerary-heading">
@@ -358,15 +450,14 @@ export default function Home() {
             </div>
             <h2 id="itinerary-heading">The itinerary.</h2>
             <p className="route-deck">
-              Your dates and stays, with a suggested shape for each day. Each card lists the drive, the night’s stay, a normal
-              December day at that stop, and the official links. Normal is a 30-year station average, not a forecast: the live
-              forecast fills in from about Dec 7. Drive times are estimates for a clear road.
+              Each day has a timetable, what to book for it, and a watch point. Times are a plan, not a promise: drive
+              times assume a clear road, and the weather chip is a 30-year December average, not a forecast.
             </p>
           </header>
 
           <div className="route-stats" aria-label="Route statistics">
-            <div><span>Planning distance</span><strong>≈ 1,250 mi</strong></div>
-            <div><span>Longest driving day</span><strong>240 mi, Dec 26</strong></div>
+            <div><span>Planning distance</span><strong>≈ 1,300 mi</strong></div>
+            <div><span>Longest driving day</span><strong>≈ 231 mi, Dec 26</strong></div>
             <div><span>Stays</span><strong>Sedona · Ajo · Tucson · Bisbee</strong></div>
             <div><span>Airport</span><strong>PHX, both ways</strong></div>
           </div>
@@ -377,18 +468,85 @@ export default function Home() {
           </figure>
 
           <ol className="timeline timeline-utah">
-            {days.map((day, index) => (
-              <DayCard key={day.id} day={day} index={index} />
+            {before.map((day, index) => (
+              <DayCard key={day.id} day={day} label={dayNumber(index)} />
             ))}
           </ol>
 
-          <aside className="compressed-plan">
+          <div className="plan-block-head" id="plan-a">
+            <p className="kicker">Plan A · booked · Dec 22 to 26</p>
             <div>
-              <p className="kicker">If someone needs an earlier flight on Jan 2</p>
-              <h3>Sleep the last night near the airport.</h3>
+              <h3>Christmas in Sedona.</h3>
+              <p>Four nights in the dome house off Jacks Canyon Road in the Village of Oak Creek, nine minutes from Bell Rock. This is the plan unless the Dec 17 check says otherwise.</p>
             </div>
-            <p>The late flights make your plan work as written. If any traveler has to leave Phoenix before about 3:30 pm, keep New Year’s Eve in Bisbee and move the last night to Phoenix. On Jan 1, either ride the Queen Mine at 9:00 and drive north through Tombstone, or skip the mine and take the 11:45 Big Room tour at Kartchner on the way (not both: the cave bars clothes worn in a mine). Spend the evening at Las Noches de las Luminarias in the Desert Botanical Garden. You give up the cranes and a slow New Year’s Day; you gain a 15-minute drive on flight day and any flight time you like.</p>
-          </aside>
+          </div>
+          <ol className="timeline timeline-utah timeline-block">
+            {planA.map((day, index) => (
+              <DayCard key={day.id} day={day} label={dayNumber(before.length + index)} />
+            ))}
+          </ol>
+
+          <div className="plan-block-head" id="plan-b">
+            <p className="kicker">Plan B · only if you switch · Dec 22 to 26</p>
+            <div>
+              <h3>Christmas in the Sonoran Desert.</h3>
+              <p>The same five days from a house in north Scottsdale: about 8 °F warmer than Sedona on a normal day and about 13 °F warmer on Sedona’s bad days, with more to do under a roof. From Dec 26 the two plans are the same trip again.</p>
+            </div>
+          </div>
+          <ol className="timeline timeline-utah timeline-block timeline-b">
+            {planBDays.map((day, index) => (
+              <DayCard key={day.id} day={day} label={`B${index + 1}`} />
+            ))}
+          </ol>
+
+          <div className="plan-block-head" id="plan-rest">
+            <p className="kicker">Both plans · Dec 27 to Jan 2</p>
+            <div>
+              <h3>Organ Pipe, Tucson, Bisbee, and home.</h3>
+              <p>Booked and the same whichever way Christmas goes.</p>
+            </div>
+          </div>
+          <ol className="timeline timeline-utah timeline-block">
+            {after.map((day, index) => (
+              <DayCard key={day.id} day={day} label={dayNumber(before.length + planA.length + index)} />
+            ))}
+          </ol>
+        </section>
+
+        <section className="plan-section" id="todo" aria-labelledby="todo-heading">
+          <header className="nino-header">
+            <div>
+              <p className="route-number">To do</p>
+              <p className="kicker">Bookings and checks · in date order</p>
+            </div>
+            <h2 id="todo-heading">What is left, and by when.</h2>
+            <p className="route-deck">
+              The stays and the car are done. What remains is the flights, one free hold for Plan B, and the tours and
+              tables that sell out. Confirm hours and prices with the official sites linked throughout.
+            </p>
+          </header>
+
+          <ol className="booking-steps">
+            {todo.map((group) => (
+              <li key={group.when}>
+                <span>{group.when}</span>
+                <div className="todo-items">
+                  {group.items.map((item) => (
+                    <p key={item}>{item}</p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="map-section map-section-wide" id="map" aria-labelledby="map-heading">
+          <div className="section-intro light">
+            <p className="kicker">The detailed map</p>
+            <h2 id="map-heading">Every leg, stay, and stop.</h2>
+            <p>Switch layers on and off, or zoom to a single day. Plan B is drawn in blue. Tap any pin for the details and a link. Scroll-wheel zoom stays off so the page remains easy to navigate; use the map controls to zoom.</p>
+          </div>
+          <TripMap />
         </section>
 
         <section className="guide-section" id="guide" aria-labelledby="guide-heading">
@@ -399,9 +557,9 @@ export default function Home() {
             </div>
             <h2 id="guide-heading">What to do, eat, and catch at each stop.</h2>
             <p className="route-deck">
-              More than fits in the days, so you can choose. Items marked Confirm come from standing hours, a listing or
-              last year’s schedule: check them before you rely on them. Everything else was read from the venue or agency
-              for your dates on {revised}.
+              More than fits in the days, so you can swap things in. Items marked Confirm come from standing hours, a
+              listing or last year’s schedule: check them before you rely on them. The rest was read from the venue or
+              agency for your dates on Nov 29 or {updated}.
             </p>
           </header>
 
@@ -435,39 +593,17 @@ export default function Home() {
           <header className="nino-header">
             <div>
               <p className="route-number">Where you sleep</p>
-              <p className="kicker">Four stays · your choices and the alternatives</p>
+              <p className="kicker">Four stays · all booked</p>
             </div>
-            <h2 id="stays-heading">The four places in your plan.</h2>
+            <h2 id="stays-heading">The four places you booked.</h2>
             <p className="route-deck">
-              What each listing says, with the price and availability read on {revised} for six guests on your dates.
-              Three of your four choices are open. The Tucson house is not, and its replacements are listed with it.
-              At these prices the eleven nights come to about $5,250 with the Midtown house or $4,600 with the
-              east-side one, before tax in Ajo.
+              What each listing says about the place, and the terms on your reservation. Pins on the map show the
+              neighborhood, not the house. The Plan B houses are in the <a href="#planb">Plan B section</a>.
             </p>
           </header>
 
           {stayBlocks.map((block) => (
-            <div className="stay-block" key={block.id}>
-              <div className="stay-head">
-                <p className="kicker">{block.dates} · {block.nights}</p>
-                <h3>{block.headline}</h3>
-                <p className="stay-area">{block.area}</p>
-                {block.note && <p className="stay-note">{block.note}</p>}
-              </div>
-              <div className="stay-options">
-                {block.options.map((option) => (
-                  <article className={`stay-card ${option.pick || option.suggest ? 'stay-pick' : ''}`} key={option.name}>
-                    <p className="stay-tag">{option.tag ?? (option.pick ? 'Your choice' : 'Alternative')}</p>
-                    <h4>{option.name}</h4>
-                    <p>{option.blurb}</p>
-                    <p className="stay-status">{option.status}</p>
-                    {option.url && (
-                      <a href={option.url} target="_blank" rel="noreferrer">Website ↗</a>
-                    )}
-                  </article>
-                ))}
-              </div>
-            </div>
+            <StayBlockView block={block} key={block.id} />
           ))}
         </section>
 
@@ -480,7 +616,8 @@ export default function Home() {
             <h2 id="weather-heading">What to expect at each stop.</h2>
             <p className="route-deck">
               No forecast reaches Dec 22 yet. Until the 16-day forecast opens around Dec 7, these are NOAA’s December normals
-              for each stop and how the three strongest El Niño winters differed. The live forecast loads below once it exists.
+              for each stop and how the three strongest El Niño winters differed. The live forecast loads below once it exists,
+              with Sedona and Phoenix side by side for the Plan B decision.
             </p>
           </header>
 
@@ -521,9 +658,9 @@ export default function Home() {
             <div>
               <p className="kicker">What the history says</p>
               <ul className="nino-list">
-                <li>A normal December day by NOAA’s station records: 66 to 67 °F at Phoenix, Tucson and Ajo, with lows in the 40s; 63 at Tumacácori; 61 at Tombstone; 60 in the Verde Valley around Cottonwood; 58 at Sedona and 56 at Bisbee, both with lows near 33; and 43/17 at Flagstaff.</li>
-                <li>In the three strongest El Niño winters, this window ran 5 to 8 degrees colder everywhere on the route, with more snow at Sedona and Bisbee and almost no extra rain at the low stops. Applied to the normals, that is about 50/26 at Sedona, 49/28 at Bisbee, 60/38 at Tucson and 62/39 at Ajo. 1982–83 was the coldest of the three.</li>
-                <li>Six of your eleven nights are at the two cold stops. Against your bar of daytime highs around 50 °F, Sedona and Bisbee clear it in a normal year and sit right on it in a strong El Niño year. A normal Sedona day is above 50 °F only from about 11 am to 4 pm.</li>
+                {weatherHistory.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
               </ul>
             </div>
             <div>
@@ -574,9 +711,9 @@ export default function Home() {
             shows the model. The El Niño comparison uses ERA5-based reanalysis (a model of past weather on a grid about 10 to 25 km
             wide, adjusted to each stop’s elevation): it is the difference between the Dec 21 to Jan 2 windows of {weatherAnalogWinters.join(', ')},
             the three strongest El Niño winters since 1950, and the average of {weatherNormalWinters}. With only three winters, treat the
-            differences as hints, not predictions. The model runs cold, by about 9 °F at Sedona, so its snow totals there are too high;
-            NOAA publishes no snowfall normal for the Sedona station. Wet days have at least 0.04 inches of precipitation. Sun and moon
-            times are calculated for each place in Arizona time and are good to a few minutes.
+            differences as hints, not predictions. The model runs cold, by about 9 °F at Sedona, so its snow totals there are too high.
+            Wet days have at least 0.04 inches of precipitation. Sun and moon times are calculated for each place in Arizona time and are
+            good to a few minutes. The Sedona day counts in the Plan B section come from the daily records of the Sedona weather station.
           </p>
         </section>
 
@@ -584,13 +721,10 @@ export default function Home() {
           <header className="nino-header">
             <div>
               <p className="route-number">The forecast</p>
-              <p className="kicker">NOAA Climate Prediction Center · Nov 12, Nov 19 and Nov 27, 2026</p>
+              <p className="kicker">NOAA Climate Prediction Center · as of {updated}</p>
             </div>
-            <h2 id="nino-heading">El Niño kept strengthening. The outlook now tilts southern Arizona wet.</h2>
-            <p className="route-deck">
-              NOAA’s November update puts the event at +2.5 °C and still growing. Its winter outlook favors a wetter than normal
-              December to February across southern Arizona. These are odds for three months, not a forecast for 12 days.
-            </p>
+            <h2 id="nino-heading">A strong El Niño winter, read stop by stop.</h2>
+            <p className="route-deck">{forecastDeck}</p>
           </header>
 
           <div className="route-stats nino-stats" aria-label="El Niño forecast figures">
@@ -603,17 +737,16 @@ export default function Home() {
             <div>
               <p className="kicker">What NOAA says now</p>
               <ul className="nino-list">
-                <li>The Nov 19 outlook for December to February favors a wetter than normal winter: 50 to 60 percent odds over Gila Bend, Ajo and Organ Pipe, about 50 percent at Phoenix and Tucson, and 40 to 50 percent at Tombstone and Bisbee. Temperature is at equal chances across Arizona.</li>
-                <li>The nearer outlook is cooler. The week 3–4 outlook issued Nov 27, for Dec 12 to 25, leans colder than normal (33 to 50 percent odds) and wetter across Arizona. That window ends on your last day in Sedona.</li>
-                <li>The autumn has already been wet. The storm of Oct 30 to Nov 1 flooded Oak Creek and closed Sedona’s creek-side parks, and another storm crosses the state on Dec 1 and 2.</li>
-                <li>In the three big El Niño winters, this window was 5 to 8 degrees colder than normal here, with almost no extra rain at the low stops. Pack for cold first, rain second.</li>
+                {forecastNow.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
               </ul>
             </div>
             <div>
               <p className="kicker">How to use it</p>
               <div className="prose-stack">
                 <p>A strong El Niño tilts the storm track south. It does not schedule storms, and most winter rain arrives in a few large systems with dry stretches between them.</p>
-                <p>Your plan is exposed in four places: the two days on I-17 (Dec 22 and 26), the walking days in Sedona, New Year’s Eve outdoors in Bisbee, and the long drive on Jan 2. Each has a fallback in the table that follows.</p>
+                <p>The plan is exposed in four places: the two days on I-17 (Dec 22 and 26), the walking days in Sedona, New Year’s Eve outdoors in Bisbee, and the long drive on Jan 2. Each has a fallback in the table that follows, and Sedona has a whole Plan B.</p>
               </div>
             </div>
           </div>
@@ -634,35 +767,19 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <div className="nino-dates">
-            <p className="kicker">When to look again</p>
-            <ol>
-              {ninoDates.map(([date, text]) => (
-                <li key={date}><span>{date}</span><p>{text}</p></li>
-              ))}
-            </ol>
-          </div>
         </section>
 
         <section className="plan-section" id="plan" aria-labelledby="plan-heading">
           <header className="nino-header">
             <div>
-              <p className="route-number">The plan</p>
-              <p className="kicker">Bookings · rules · packing</p>
+              <p className="route-number">Practical notes</p>
+              <p className="kicker">Car · checkpoints · packing · rules</p>
             </div>
-            <h2 id="plan-heading">What to book, in the order it runs out.</h2>
+            <h2 id="plan-heading">The things that apply every day.</h2>
             <p className="route-deck">
-              Only the car is booked and Christmas week is three weeks away, so the scarce things come first. Confirm hours
-              and prices with the official sites linked throughout.
+              The car, the checkpoints, what to pack for two climates, and the rules that catch visitors out.
             </p>
           </header>
-
-          <ol className="booking-steps">
-            {bookingSteps.map(([when, text]) => (
-              <li key={when}><span>{when}</span><p>{text}</p></li>
-            ))}
-          </ol>
 
           <div className="plan-grid">
             {planCards.map((card) => (
@@ -710,7 +827,7 @@ export default function Home() {
           <div>
             <p className="kicker">Planning sources</p>
             <h2 id="sources-heading">Use live official conditions, not this page, on travel day.</h2>
-            <p>Mileage and drive times are rounded estimates for a clear road, without weather or holiday traffic. This page reviews the family’s adjusted plan for Dec 22, 2026 to Jan 2, 2027, as checked on {revised}. Hours, closures, prices and seat counts were read from official and venue sites on that date and will change; items marked Confirm were not verified for your exact dates. Flight times are those listed by Google Flights on that date for Dec 22 and Jan 2; airlines retime flights, so confirm when you book. Lodging prices and availability were read from the listings on that date, for six guests, and can change within hours. The forecast section reflects NOAA products issued Nov 12, Nov 19 and Nov 27, 2026. This page asks search engines not to list it, but anyone with the link can read it.</p>
+            <p>Mileage and drive times are rounded estimates for a clear road, without weather or holiday traffic. This page is the family’s itinerary for Dec 22, 2026 to Jan 2, 2027, as updated on {updated}. Hours, closures, prices and seat counts were read from official and venue sites on Nov 29 and {updated} and will change; items marked Confirm were not verified for your exact dates. Flight times are the ones the family planned to buy on {updated}; airlines retime flights, so check them when you book. The Plan B houses were open and free to cancel when read on {updated}; that can change within hours. This page asks search engines not to list it, but anyone with the link can read it.</p>
           </div>
           <div className="source-links">
             {sources.map(([label, href]) => (
@@ -722,7 +839,7 @@ export default function Home() {
 
       <footer>
         <div>
-          <p className="kicker">Sedona to Bisbee · the adjusted plan</p>
+          <p className="kicker">Sedona to Bisbee · the itinerary</p>
           <p>A working family plan for winter break 2026.</p>
         </div>
         <a href="#top">Back to top ↑</a>

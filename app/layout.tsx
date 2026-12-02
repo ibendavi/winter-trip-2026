@@ -4,7 +4,7 @@ import './globals.css';
 const basePath = process.env.BASE_PATH ?? '/winter-trip-2026';
 
 const description =
-  'A family winter road trip in Arizona, Dec 22, 2026 to Jan 2, 2027: Christmas in Sedona, Organ Pipe Cactus National Monument, Tucson, Kartchner Caverns, Tombstone, and New Year in Bisbee. A review of the plan with issues, opportunities and decisions, plus things to do, places to eat, events, stays, a detailed map, weather, and the NOAA El Niño outlook.';
+  'A family winter road trip in Arizona, Dec 22, 2026 to Jan 2, 2027: Christmas in Sedona (or near Phoenix if the weather turns), Organ Pipe Cactus National Monument, Tucson, Kartchner Caverns, Tombstone, and New Year in Bisbee. The day-by-day itinerary with timetables, what is booked, a Plan B, things to do, places to eat, a detailed map, and the weather.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ibendavi.github.io'),

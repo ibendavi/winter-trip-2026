@@ -925,3 +925,96 @@ footer a { font-size: 12px; font-weight: 850; letter-spacing: .12em; text-transf
   .hero-choice,
   .atlas-image img { transition: none; }
 }
+
+/* Itinerary edition (Dec 1, 2026): at a glance, what is booked, Plan B, day schedules, what is left to do */
+.glance-section { padding: clamp(80px, 9vw, 130px) clamp(22px, 5vw, 76px); background: var(--paper); border-bottom: 1px solid var(--rule); }
+.glance-table { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--ink); }
+.glance-row { display: grid; grid-template-columns: 118px minmax(0, 2.3fr) minmax(0, .9fr) minmax(0, 1fr); gap: 0 24px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 15px; align-items: baseline; }
+.glance-head { padding: 10px 0; font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.glance-row [role="rowheader"] { font-weight: 800; white-space: nowrap; }
+.glance-row a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.glance-row small { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 12px; }
+.glance-sub { margin: clamp(44px, 5vw, 70px) 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; }
+.glance-sub + p { max-width: 820px; margin: 12px 0 0; }
+.glance-sub + p + .glance-table,
+.glance-sub + .glance-table { margin-top: 22px; }
+.glance-b .glance-row { padding-left: 12px; padding-right: 12px; background: rgba(47, 111, 159, .08); }
+
+.booked-section { padding: clamp(80px, 9vw, 130px) clamp(22px, 5vw, 76px); background: var(--paper-deep); }
+.ledger { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.ledger-card { padding: 22px; display: flex; flex-direction: column; gap: 9px; background: rgba(255, 255, 255, .5); border: 1px solid var(--rule); }
+.ledger-card h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 500; letter-spacing: -.02em; line-height: 1.12; }
+.ledger-card p { margin: 0; font-size: 14px; }
+.ledger-card a { margin-top: auto; font-size: 12px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.ledger-when { font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.ledger-card .ledger-deadline { padding-left: 10px; border-left: 3px solid var(--utah); font-size: 13px; font-weight: 700; }
+.status-pill { align-self: flex-start; padding: 4px 8px; border: 1px solid var(--ink); font-size: 9px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.status-booked { background: var(--oregon); border-color: var(--oregon); color: #f5f8f3; }
+.status-planned { background: var(--sun); border-color: var(--sun); }
+.status-open { background: transparent; }
+
+.switch-section { padding: clamp(95px, 11vw, 165px) clamp(22px, 5vw, 76px); background: var(--yellowstone-paper); }
+.switch-steps { margin: clamp(50px, 6vw, 84px) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.switch-steps li { padding: 24px 0; display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); gap: 14px 34px; border-bottom: 1px solid var(--rule); }
+.switch-steps li > span { font-family: Georgia, "Times New Roman", serif; font-size: 24px; letter-spacing: -.02em; line-height: 1.12; }
+.switch-steps li > span small { display: block; margin-top: 6px; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 750; letter-spacing: .04em; color: var(--ink-soft); }
+.switch-steps p { margin: 0; font-size: 15px; }
+.switch-steps strong { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; color: var(--yellowstone-dark); }
+.switch-rule { margin-top: clamp(50px, 6vw, 84px); padding: clamp(26px, 3.4vw, 44px); background: var(--yellowstone-dark); color: #f4f8fb; }
+.switch-rule .kicker { color: rgba(244, 248, 251, .75); }
+.switch-rule p:not(.kicker) { max-width: 980px; margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(20px, 2vw, 27px); letter-spacing: -.01em; line-height: 1.32; }
+.switch-rule p:last-child { margin-bottom: 0; }
+.switch-grid { margin-top: clamp(50px, 6vw, 84px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 5vw, 80px); }
+.switch-facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.switch-facts li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.switch-section .stay-block { border-top-color: var(--ink); }
+.switch-section .stay-pick { background: #eef3f7; border-color: var(--yellowstone); }
+.switch-section .stay-pick .stay-tag { color: var(--yellowstone-dark); }
+.switch-section .stay-note { border-left-color: var(--yellowstone); }
+
+.day-schedule { max-width: 720px; margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.day-schedule li { padding: 7px 0; display: grid; grid-template-columns: 86px 1fr; gap: 14px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.day-schedule li span { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.day-schedule li p { margin: 0; }
+.day-main > p.day-book { font-size: 13px; }
+.day-book strong { margin-right: 8px; font-size: 10px; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; color: var(--utah-dark); }
+.group-pill.plan-a { background: var(--utah); border-color: var(--utah); color: #fff8ef; }
+.group-pill.plan-b { background: var(--yellowstone); border-color: var(--yellowstone); color: #f4f8fb; }
+.plan-block-head { padding: 34px 0 20px; display: grid; grid-template-columns: .55fr 1.45fr; gap: 28px; align-items: end; border-bottom: 1px solid var(--ink); }
+.plan-block-head h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(30px, 3.4vw, 48px); font-weight: 500; letter-spacing: -.03em; line-height: 1.02; }
+.plan-block-head p { max-width: 780px; margin: 0; }
+.timeline.timeline-block { border-top: 0; }
+.timeline-b { background: rgba(47, 111, 159, .09); }
+.timeline-b .day-card { padding-left: 16px; padding-right: 16px; }
+.timeline-utah.timeline-b .day-detail { border-color: var(--yellowstone); }
+.timeline-b .day-book strong { color: var(--yellowstone-dark); }
+.timeline-b .weather-chip { border-left-color: var(--yellowstone); }
+
+.todo-items p { max-width: 860px; margin: 0 0 11px; }
+.todo-items p:last-child { margin-bottom: 0; }
+
+/* What is still open, directly under the version strip so nobody has to scroll for it */
+.open-strip { margin: 0; padding: 12px clamp(22px, 5vw, 76px); background: var(--sun); color: var(--ink); font-size: 14px; line-height: 1.45; }
+.open-strip strong { margin-right: 10px; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.open-strip a { font-weight: 700; text-underline-offset: 3px; }
+.legend-line.alt { border-top: 3px dashed #7fb2d9; }
+.trip-pin-alt { background: #7fb2d9; border-radius: 3px; }
+
+@media (max-width: 1040px) {
+  .switch-steps li { grid-template-columns: 160px 1fr; }
+  .switch-steps li > p:last-child { grid-column: 2; }
+  .switch-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .glance-row { grid-template-columns: 92px 1fr; gap: 2px 14px; }
+  .glance-head { display: none; }
+  .glance-row > div:nth-child(3),
+  .glance-row > div:nth-child(4) { grid-column: 2; color: var(--ink-soft); font-size: 13px; }
+  .switch-steps li { grid-template-columns: 1fr; gap: 10px; }
+  .switch-steps li > p:last-child { grid-column: auto; }
+  .plan-block-head { grid-template-columns: 1fr; gap: 10px; }
+  .day-schedule li { grid-template-columns: 74px 1fr; gap: 10px; }
+  .timeline-b .day-card { padding-left: 10px; padding-right: 10px; }
+  .nav-links a:nth-child(4) { display: none; }
+}
